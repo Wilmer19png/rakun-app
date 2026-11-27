@@ -8,7 +8,21 @@ import '../../cotizaciones/domain/js.dart';
 import 'metas.dart';
 
 const sinCampana = '__sin__';
-const _sumas = ['visitors', 'leads', 'won', 'sold', 'impressions', 'reach', 'clicks', 'link_clicks', 'video_3s', 'thruplay', 'meta_leads', 'messages', 'whatsapp'];
+const _sumas = [
+  'visitors',
+  'leads',
+  'won',
+  'sold',
+  'impressions',
+  'reach',
+  'clicks',
+  'link_clicks',
+  'video_3s',
+  'thruplay',
+  'meta_leads',
+  'messages',
+  'whatsapp',
+];
 final _esId = RegExp(r'^\d{10,}$');
 bool esIdMeta(Object? v) => _esId.hasMatch('${v ?? ''}');
 
@@ -42,7 +56,22 @@ Map<String, Map<String, dynamic>> unirFilas(List<Map<String, dynamic>> filas) {
       rows[k] = {...r, 'campaign': plano(r['campaign']), 'ad': plano(r['ad']), 'list': <Map<String, dynamic>>[]};
       continue;
     }
-    for (final f in ['visitors', 'views', 'leads', 'won', 'sold', 'impressions', 'reach', 'clicks', 'link_clicks', 'video_3s', 'thruplay', 'meta_leads', 'messages', 'whatsapp']) {
+    for (final f in [
+      'visitors',
+      'views',
+      'leads',
+      'won',
+      'sold',
+      'impressions',
+      'reach',
+      'clicks',
+      'link_clicks',
+      'video_3s',
+      'thruplay',
+      'meta_leads',
+      'messages',
+      'whatsapp',
+    ]) {
       prev[f] = limpio(n0(prev[f]) + n0(r[f]));
     }
     if (r['spend'] != null) prev['spend'] = limpio(n0(prev['spend']) + n0(r['spend']));
@@ -51,11 +80,18 @@ Map<String, Map<String, dynamic>> unirFilas(List<Map<String, dynamic>> filas) {
 }
 
 /// Los anuncios que llegaron con el ID de Meta en vez del nombre (hay que traducirlos con meta_insights).
-List<String> idsSinNombre(Map<String, Map<String, dynamic>> rows) => [for (final r in rows.values) if (esIdMeta(r['ad'])) '${r['ad']}'];
+List<String> idsSinNombre(Map<String, Map<String, dynamic>> rows) => [
+  for (final r in rows.values)
+    if (esIdMeta(r['ad'])) '${r['ad']}',
+];
 
 /// Pasos 2–4 de loadAds: traduce los IDs, une lo de Meta que no cruzó por nombre de campaña, y agrega
 /// las solicitudes (leads con utm) a cada anuncio. nombres = filas de meta_insights (ad_id, ad_name, campaign_name).
-List<Map<String, dynamic>> armarAnuncios(Map<String, Map<String, dynamic>> rows, {List<Map<String, dynamic>> nombres = const [], List<Map<String, dynamic>> leads = const []}) {
+List<Map<String, dynamic>> armarAnuncios(
+  Map<String, Map<String, dynamic>> rows, {
+  List<Map<String, dynamic>> nombres = const [],
+  List<Map<String, dynamic>> leads = const [],
+}) {
   for (final r in rows.values.where((r) => esIdMeta(r['ad'])).toList()) {
     final n = nombres.where((x) => x['ad_id'] == r['ad']).firstOrNull;
     if (n != null) r.addAll({'ad': n['ad_name'], 'campaign': n['campaign_name'], 'from_id': true});
@@ -76,7 +112,10 @@ List<Map<String, dynamic>> armarAnuncios(Map<String, Map<String, dynamic>> rows,
   }
   for (final x in leads.where((x) => jsVerdad(x['utm_source']) && (jsVerdad(x['utm_campaign']) || jsVerdad(x['utm_content'])))) {
     final k = _clave(x['utm_campaign'], x['utm_content']);
-    rows.putIfAbsent(k, () => {'campaign': plano(x['utm_campaign']), 'ad': plano(x['utm_content']), 'visitors': 0, 'leads': 0, 'list': <Map<String, dynamic>>[]});
+    rows.putIfAbsent(
+      k,
+      () => {'campaign': plano(x['utm_campaign']), 'ad': plano(x['utm_content']), 'visitors': 0, 'leads': 0, 'list': <Map<String, dynamic>>[]},
+    );
     (rows[k]!['list'] as List).add(x);
   }
   final ads = rows.values.toList();
@@ -177,7 +216,16 @@ DateTime? venceDe(Map f, String? inicio) {
   final hora = horaCorta(due);
   final fecha = diaCorto(due);
   final dias = _dias(_inicioDelDia(due), _inicioDelDia(now));
-  if (ms < 0) return (dias == 0 ? 'Venció hoy' : dias == -1 ? 'Atrasada' : 'Atrasada ${-dias} d', '$fecha · $hora', 'late');
+  if (ms < 0)
+    return (
+      dias == 0
+          ? 'Venció hoy'
+          : dias == -1
+          ? 'Atrasada'
+          : 'Atrasada ${-dias} d',
+      '$fecha · $hora',
+      'late',
+    );
   if (dias == 0) {
     return (ms < 3600000 ? 'Quedan ${_max1(jsRound(ms / 60000).toInt())} min' : 'Quedan ${jsRound(ms / 3600000).toInt()} h', 'hoy · $hora', 'today');
   }
@@ -199,7 +247,13 @@ String grupoDe(Map f, DateTime? due, {DateTime? ahora}) {
 const _semana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 int _diaJs(DateTime d) => d.weekday % 7; // getDay(): 0 = domingo
 
-Map<String, dynamic> reglaCompleta(Object? r) => {'sla': 15, 'from': 8, 'to': 19, 'days': [1, 2, 3, 4, 5, 6], ...((r as Map?)?.cast<String, dynamic>() ?? const {})};
+Map<String, dynamic> reglaCompleta(Object? r) => {
+  'sla': 15,
+  'from': 8,
+  'to': 19,
+  'days': [1, 2, 3, 4, 5, 6],
+  ...((r as Map?)?.cast<String, dynamic>() ?? const {}),
+};
 
 bool _enHorario(Map r, DateTime d) => (r['days'] as List).contains(_diaJs(d)) && d.hour >= n0(r['from']) && d.hour < n0(r['to']);
 
@@ -222,7 +276,8 @@ bool _enHorario(Map r, DateTime d) => (r['days'] as List).contains(_diaJs(d)) &&
   String tiempo(int m) => m < 120 ? '$m min' : '${jsRound(m / 60).toInt()} h';
   return (
     n: n,
-    texto: '$n ${n == 1 ? 'lead esperando' : 'leads esperando'} · el más viejo: ${viejo['name']}${jsVerdad(viejo['utm_content']) ? ' (${plano(viejo['utm_content'])})' : ''}, hace ${tiempo(mins)}${abierto ? '' : ' · fuera de horario'}',
+    texto:
+        '$n ${n == 1 ? 'lead esperando' : 'leads esperando'} · el más viejo: ${viejo['name']}${jsVerdad(viejo['utm_content']) ? ' (${plano(viejo['utm_content'])})' : ''}, hace ${tiempo(mins)}${abierto ? '' : ' · fuera de horario'}',
     due: falta >= 0 ? ('$falta min', 'para responder', 'today') : ('Pasado ${tiempo(-falta)}', 'límite: ${limpio(n0(r['sla']))} min', 'late'),
   );
 }
@@ -252,7 +307,12 @@ int pendientes(Iterable<Map> fu) => fu.where((f) => f['done_at'] == null && f['k
 
 /// La plantilla de lanzamiento de campaña (TEMPLATE de la web).
 const plantillaLanzamiento = <Map<String, Object?>>[
-  {'kind': 'config', 'camp_day': 0, 'title': 'Llenar el formulario de /marca y confirmar que llega el evento Lead al píxel en el Administrador de eventos', 'note': 'Administrador de eventos → Probar eventos'},
+  {
+    'kind': 'config',
+    'camp_day': 0,
+    'title': 'Llenar el formulario de /marca y confirmar que llega el evento Lead al píxel en el Administrador de eventos',
+    'note': 'Administrador de eventos → Probar eventos',
+  },
   {'kind': 'revision', 'camp_day': 3, 'title': 'CPM, CTR del enlace y gancho (3 s ÷ impresiones) por anuncio'},
   {'kind': 'revision', 'camp_day': 7, 'title': 'Leads por anuncio · apagar los que gastaron más de \$19.000 sin lead'},
   {
@@ -261,7 +321,16 @@ const plantillaLanzamiento = <Map<String, Object?>>[
     'title': 'Calificados, agendados y cierres',
     'steps': ['Contar calificados, agendados y cierres en 01 Solicitudes', 'Crear conjunto de remarketing (\$3.000–\$5.000/día) en pausa'],
   },
-  {'kind': 'regla', 'title': 'Responder cada lead en menos de 15 min dentro de tu horario', 'rule': {'sla': 15, 'from': 8, 'to': 19, 'days': [1, 2, 3, 4, 5, 6]}},
+  {
+    'kind': 'regla',
+    'title': 'Responder cada lead en menos de 15 min dentro de tu horario',
+    'rule': {
+      'sla': 15,
+      'from': 8,
+      'to': 19,
+      'days': [1, 2, 3, 4, 5, 6],
+    },
+  },
 ];
 
 const tiposTarea = {'tarea': 'Tarea', 'revision': 'Revisión', 'regla': 'Regla', 'config': 'Configuración'};
@@ -275,20 +344,20 @@ const ordenesCampana = {'recientes': 'Activas y recientes', 'gasto': 'Más gasto
 List<Campana> ordenarCampanas(List<Campana> gs, String por, List<String> fijadas, {DateTime? ahora}) {
   int activa(Campana c) => estadoDeCampana(c, ahora: ahora) == 'Activa' ? 1 : 0;
   int cmp(Campana a, Campana b) => switch (por) {
-        'gasto' => (n0(b.t['spend']) - n0(a.t['spend'])).sign.toInt(),
-        'formularios' => () {
-            final x = (n0(b.t['leads']) - n0(a.t['leads'])).sign.toInt();
-            return x != 0 ? x : (n0(b.t['spend']) - n0(a.t['spend'])).sign.toInt();
-          }(),
-        'nombre' => compararEs(a.nombre, b.nombre),
-        _ => () {
-            final x = activa(b) - activa(a);
-            if (x != 0) return x;
-            final y = (b.ultimo ?? '').compareTo(a.ultimo ?? '');
-            if (y != 0) return y;
-            return (b.primero ?? '').compareTo(a.primero ?? '');
-          }(),
-      };
+    'gasto' => (n0(b.t['spend']) - n0(a.t['spend'])).sign.toInt(),
+    'formularios' => () {
+      final x = (n0(b.t['leads']) - n0(a.t['leads'])).sign.toInt();
+      return x != 0 ? x : (n0(b.t['spend']) - n0(a.t['spend'])).sign.toInt();
+    }(),
+    'nombre' => compararEs(a.nombre, b.nombre),
+    _ => () {
+      final x = activa(b) - activa(a);
+      if (x != 0) return x;
+      final y = (b.ultimo ?? '').compareTo(a.ultimo ?? '');
+      if (y != 0) return y;
+      return (b.primero ?? '').compareTo(a.primero ?? '');
+    }(),
+  };
   return ordenEstable(gs, (a, b) {
     if (a.sinNombre != b.sinNombre) return a.sinNombre ? 1 : -1;
     final pa = fijadas.indexOf(a.nombre), pb = fijadas.indexOf(b.nombre);
