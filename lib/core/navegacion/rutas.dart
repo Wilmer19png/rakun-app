@@ -9,6 +9,8 @@ import '../../features/auth/presentation/login_page.dart';
 import '../../features/auth/presentation/recuperar_page.dart';
 import '../../features/auth/presentation/sin_acceso_page.dart';
 import '../../features/clientes/presentation/clientes_page.dart';
+import '../../features/cotizaciones/presentation/cotizacion_page.dart';
+import '../../features/cotizaciones/presentation/cotizaciones_page.dart';
 import '../../features/diagnostico/presentation/en_vivo_page.dart';
 import '../../features/documentos/presentation/documentos_page.dart';
 import '../../features/galeria/presentation/galeria_page.dart';
@@ -101,6 +103,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/hoy/tarea/:id', builder: (_, s) => TareaPage(id: s.pathParameters['id']!)),
       GoRoute(path: '/hoy/revisar/:id', builder: (_, s) => RevisarPage(id: s.pathParameters['id']!)),
       GoRoute(path: '/proyectos/:id', builder: (_, s) => FichaProyectoPage(id: s.pathParameters['id']!)),
+      GoRoute(
+        path: '/cotizaciones/:id',
+        builder: (_, s) => CotizacionPage(
+          id: s.pathParameters['id']!,
+          clienteId: s.uri.queryParameters['cliente'],
+          solicitudId: s.uri.queryParameters['solicitud'],
+          titulo: s.uri.queryParameters['titulo'],
+          mundo: s.uri.queryParameters['mundo'],
+        ),
+      ),
       GoRoute(path: '/solicitudes/:id', builder: (_, s) => FichaSolicitudPage(id: s.pathParameters['id']!)),
       ShellRoute(
         builder: (context, state, child) => AppShell(ubicacion: state.matchedLocation, child: child),
@@ -136,5 +148,6 @@ Widget paginaDesdeMas(String clave) => switch (clave) {
       'parrillas' => const ParrillaPage(),
       'mensajes' => const MensajesPage(),
       'documentos' => const DocumentosPage(),
+      'cotizaciones' => const CotizacionesPage(),
       _ => SeccionPendientePage(seccion: clave, desdeMas: true),
     };
