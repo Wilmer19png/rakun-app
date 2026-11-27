@@ -124,6 +124,12 @@ Columnas: **Función** · **Tablas / RPC / almacenamiento** · **Permiso** (inte
 | Con el pago: comisiones, estado "anticipo"/"pagada"; con el **primero**, crea un proyecto por bloque con sus entregables y ofrece crear acceso | `commissions`, `quotes`, `projects`, `deliverables`, `invitar` | ídem | **Igual** (ver H5: no es atómico) | P2 |
 | Marcar como rechazada · Eliminar (borrador o rechazada) | `quotes` | ídem · eliminar: `admin` | **Igual** | P2 |
 
+✅ **Hecho en la app (2026-11-27, rama `fase-6/cotizaciones`)**, todas las funciones de la tabla. Las cuentas son las de la
+web con prueba de paridad (960 juegos de comisiones idénticos). **Registrar pago** va en un solo paso con
+`register_quote_payment` (fase20.sql, H5): la web lo usa igual (rama rakun-web `fase-20/pago-en-un-paso`, sin publicar).
+Diferencias: el buscador de líneas es a pantalla completa; el «Descargar PDF» abre la página web; el comprobante se toma
+con Foto, Galería o Archivo; la fecha de hoy es la de Colombia (H4). **Falta:** «Cotizar» desde la solicitud y Dinero del proyecto.
+
 #### 04 · Parrillas (`admin-parrilla.js`) · ✅ en la app (Fase 6, 2026-11-10)
 | Función | Datos | Permiso | Decisión | Prio |
 |---|---|---|---|---|
