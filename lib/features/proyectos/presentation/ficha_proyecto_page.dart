@@ -19,10 +19,11 @@ import '../../../design_system/tokens.dart';
 import '../../parrillas/data/parrilla_repo.dart';
 import '../data/proyectos_repo.dart';
 import '../domain/proyecto.dart';
+import 'dinero_proyecto.dart';
 import 'entregable_hoja.dart';
 
 /// Ficha de un proyecto (viewProject de la web): etapa (la ve el cliente), estado, a cargo,
-/// fechas, enlace a su cotización y sus entregables. «Dinero del proyecto» llega con P2.
+/// fechas, enlace a su cotización, sus entregables y (quien ve plata) el Dinero del proyecto.
 class FichaProyectoPage extends ConsumerStatefulWidget {
   const FichaProyectoPage({super.key, required this.id});
   final String id;
@@ -32,6 +33,8 @@ class FichaProyectoPage extends ConsumerStatefulWidget {
 }
 
 class _FichaProyectoPageState extends ConsumerState<FichaProyectoPage> {
+  bool _dinero = false; // pestaña «Dinero» (solo quien ve plata)
+
   Future<void> _cambiar(Map<String, Object?> campos, String aviso) async {
     final m = ScaffoldMessenger.of(context);
     try {
@@ -92,7 +95,7 @@ class _FichaProyectoPageState extends ConsumerState<FichaProyectoPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(p.clienteNombre ?? '', style: RkType.bodyMedio.copyWith(color: c.texto))),
-      floatingActionButton: editar ? RkFab(etiqueta: 'Nuevo entregable', onPressed: () => mostrarEntregable(context, proyecto: p, orden: entregables.length)) : null,
+      floatingActionButton: editar && !_dinero ? RkFab(etiqueta: 'Nuevo entregable', onPressed: () => mostrarEntregable(context, proyecto: p, orden: entregables.length)) : null,
       body: RefreshIndicator(
         color: RkColors.rosa,
         onRefresh: () async {
@@ -195,6 +198,20 @@ class _FichaProyectoPageState extends ConsumerState<FichaProyectoPage> {
                 label: const Text('IR A LA PARRILLA'),
               ),
             ),
+          if (veDinero(perfil))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(RkSpace.g, 16, RkSpace.g, 0),
+              child: SegmentedButton<bool>(
+                showSelectedIcon: false,
+                style: SegmentedButton.styleFrom(shape: const RoundedRectangleBorder(), minimumSize: const Size(0, 48)),
+                segments: [ButtonSegment(value: false, label: Text('Entregables ${entregables.length}')), const ButtonSegment(value: true, label: Text('Dinero'))],
+                selected: {_dinero},
+                onSelectionChanged: (x) => setState(() => _dinero = x.first),
+              ),
+            ),
+          if (_dinero && veDinero(perfil))
+            DineroProyecto(proyectoId: p.id)
+          else ...[
           RkGrupo('Entregables', cuenta: entregables.length),
           if (entAsync.hasError && entAsync.value == null)
             RkError(mensaje: textoDeError(entAsync.error), onReintentar: () => ref.invalidate(entregablesProvider(widget.id)))
@@ -218,6 +235,7 @@ class _FichaProyectoPageState extends ConsumerState<FichaProyectoPage> {
               padding: const EdgeInsets.fromLTRB(RkSpace.g, 16, RkSpace.g, 0),
               child: OutlinedButton(onPressed: () => _plantilla(p, entregables.length), child: Text('CARGAR PLANTILLA DE ${p.mundo.nombre.toUpperCase()}')),
             ),
+          ],
           const SizedBox(height: 112), // aire para que el botón + no tape lo último
         ]),
       ),

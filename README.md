@@ -381,6 +381,18 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   y sin invitación → «Anticipo pagado», saldo $1.289.000 y el proyecto «Redes · PRUEBA APP cliente» con sus 6 entregables
   (fechas correctas). El segundo pago ya no ofrece crear proyectos. Todo cae al borrar `PRUEBA APP cliente`.
 
+### 2026-11-27 · Fase 6 · «Cotizar» desde la solicitud y Dinero del proyecto (rama fase-6/dinero)
+- **Cotizar:** en la ficha de la solicitud, «Hacer cliente» + «Cotizar» (como el diseño). Crea el cliente si no existe,
+  pasa la solicitud a Propuesta (si estaba antes) y abre una cotización nueva con el plan y el mundo que pidió.
+- **Dinero del proyecto:** pestaña «Dinero» en la ficha (solo quien ve plata): cobra el cliente (en Redes, el mes con el
+  descuento proporcional), pagos al equipo, comisión del manager, queda RAKÜN; lo sugerido por 09 → Tarifas y pagos;
+  «Llenar los pagos vacíos con lo sugerido»; editar el pago de cada tarea; «Registrar pago del mes N» en un solo paso
+  (fase20.sql); pagos del cliente y comisiones. Cuentas en `lib/features/proyectos/domain/dinero.dart` (4 pruebas).
+- **Probado en emulador:** en «Redes · PRUEBA APP cliente»: cobra $1.290.000, pagado $1.000, comisión del mes $0 (Wilmer
+  ve todas: el pago de prueba no creó comisión), sugerido Manager $129.000 · Edición $720.000 (cuadra a mano), y
+  «Llenar pagos» puso $720.000 en «Ediciones del mes». «Cotizar» en la solicitud «PRUEBA APP · sincronización» creó el
+  cliente `PRUEBA APP · sincronización` y la pasó a Propuesta; la cotización no se guardó (no se tocó).
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.
@@ -389,4 +401,4 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 - ✅ Fase 3 · diseño **aprobado** el 2026-11-09 (etiqueta `v0.1-diseno-aprobado`). Sistema oficial en `DESIGN.md`.
 - ✅ Fase 4 · base de la app (etiqueta `v0.2-base`), probada con la cuenta real de Wilmer.
 - ✅ Fase 5 · en vivo (etiqueta `v0.3-sync`, medido < 1 s). La parte web queda en rama local de rakun-web, sin publicar.
-- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos (falta «Cotizar» desde la solicitud y Dinero del proyecto) · sigue Métricas · Tarifario.
+- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos · ✅ Cotizar desde la solicitud · ✅ Dinero del proyecto · sigue Métricas · Tarifario.

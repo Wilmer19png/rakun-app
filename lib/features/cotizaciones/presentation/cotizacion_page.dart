@@ -99,7 +99,7 @@ class _CotizacionPageState extends ConsumerState<CotizacionPage> {
       if (!mounted) return;
       setState(() {
         q = m;
-        _guardado = m['id'] == null ? 'Sin guardar · elige el cliente' : '✓ Guardada';
+        _guardado = m['id'] != null ? '✓ Guardada' : (jsVerdad(m['client_id']) ? 'Sin guardar' : 'Sin guardar · elige el cliente');
       });
     } catch (e) {
       if (mounted) setState(() => _error = e);
