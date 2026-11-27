@@ -128,7 +128,9 @@ Columnas: **Función** · **Tablas / RPC / almacenamiento** · **Permiso** (inte
 web con prueba de paridad (960 juegos de comisiones idénticos). **Registrar pago** va en un solo paso con
 `register_quote_payment` (fase20.sql, H5): la web lo usa igual (rama rakun-web `fase-20/pago-en-un-paso`, sin publicar).
 Diferencias: el buscador de líneas es a pantalla completa; el «Descargar PDF» abre la página web; el comprobante se toma
-con Foto, Galería o Archivo; la fecha de hoy es la de Colombia (H4). **Falta:** «Cotizar» desde la solicitud y Dinero del proyecto.
+con Foto, Galería o Archivo; la fecha de hoy es la de Colombia (H4). ✅ «Cotizar» desde la solicitud y ✅ Dinero del
+proyecto (pestaña «Dinero» en la ficha: cobra, pagos al equipo, comisión, queda RAKÜN, lo sugerido, llenar pagos vacíos,
+pago de cada tarea, pago del mes de Redes en un solo paso, pagos y comisiones) también hechos (2026-11-27).
 
 #### 04 · Parrillas (`admin-parrilla.js`) · ✅ en la app (Fase 6, 2026-11-10)
 | Función | Datos | Permiso | Decisión | Prio |

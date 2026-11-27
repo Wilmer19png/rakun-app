@@ -17,6 +17,7 @@ import '../../../design_system/componentes.dart';
 import '../../../design_system/tipografia.dart';
 import '../../../design_system/tokens.dart';
 import '../../clientes/presentation/acceso_hoja.dart';
+import '../../cotizaciones/data/cotizaciones_repo.dart';
 import '../data/solicitudes_repo.dart';
 import '../domain/solicitud.dart';
 
@@ -129,6 +130,29 @@ class _FichaState extends ConsumerState<FichaSolicitudPage> {
         context,
         PersonaAcceso(nombre: '${cliente['name']}', correo: '${cliente['email']}', telefono: cliente['phone'] as String?, clienteId: '${cliente['id']}'),
       );
+    } catch (e) {
+      if (mounted) _aviso(textoDeError(e));
+    }
+  }
+
+  /// quoteLead de admin.js: crea el cliente si no existe, pasa la solicitud a «Propuesta» (si estaba antes)
+  /// y abre una cotización nueva con lo que pidió.
+  Future<void> _cotizar(Solicitud s) async {
+    try {
+      final repo = ref.read(solicitudesRepoProvider);
+      final cliente = await repo.asegurarCliente(s);
+      if (const [EstadoSolicitud.nueva, EstadoSolicitud.contactado, EstadoSolicitud.reunion].contains(s.estado)) {
+        await repo.cambiar(s.id, {'status': 'propuesta'});
+      }
+      ref.read(revisionesProvider.notifier).subir(['leads', 'clients']);
+      if (!mounted) return;
+      final q = Uri(queryParameters: {
+        'cliente': '${cliente['id']}',
+        'solicitud': s.id,
+        'titulo': (s.plan ?? '').trim().isEmpty ? 'Cotización' : s.plan!.trim(),
+        if (s.mundo != null) 'mundo': s.mundo!.name,
+      }).query;
+      context.push('/cotizaciones/nueva?$q');
     } catch (e) {
       if (mounted) _aviso(textoDeError(e));
     }
@@ -273,12 +297,23 @@ class _FichaState extends ConsumerState<FichaSolicitudPage> {
         ),
         const SizedBox(height: 32),
       ]),
-      bottomNavigationBar: hacerCliente || puede(perfil, 'clientes', editar: true)
+      bottomNavigationBar: hacerCliente || puede(perfil, 'clientes', editar: true) || puedeCotizar(perfil)
           ? SafeArea(
               child: Container(
                 padding: const EdgeInsets.fromLTRB(RkSpace.g, 10, RkSpace.g, 10),
                 decoration: BoxDecoration(color: c.s2, border: Border(top: BorderSide(color: c.linea2))),
-                child: FilledButton(onPressed: hacerCliente ? () => _hacerCliente(s) : null, child: Text(sinRed ? 'SIN CONEXIÓN' : 'HACER CLIENTE')),
+                child: Row(children: [
+                  // como el diseño: «Hacer cliente» con borde y «Cotizar» lleno (si ve la plata y edita Proyectos)
+                  Expanded(
+                    child: puedeCotizar(perfil)
+                        ? OutlinedButton(onPressed: hacerCliente ? () => _hacerCliente(s) : null, child: Text(sinRed ? 'SIN CONEXIÓN' : 'HACER CLIENTE'))
+                        : FilledButton(onPressed: hacerCliente ? () => _hacerCliente(s) : null, child: Text(sinRed ? 'SIN CONEXIÓN' : 'HACER CLIENTE')),
+                  ),
+                  if (puedeCotizar(perfil)) ...[
+                    const SizedBox(width: 8),
+                    Expanded(child: FilledButton(onPressed: sinRed ? null : () => _cotizar(s), child: const Text('COTIZAR'))),
+                  ],
+                ]),
               ),
             )
           : null,
