@@ -10,6 +10,7 @@ import '../../features/auth/presentation/recuperar_page.dart';
 import '../../features/auth/presentation/sin_acceso_page.dart';
 import '../../features/clientes/presentation/clientes_page.dart';
 import '../../features/diagnostico/presentation/en_vivo_page.dart';
+import '../../features/documentos/presentation/documentos_page.dart';
 import '../../features/galeria/presentation/galeria_page.dart';
 import '../../features/hoy/presentation/hoy_page.dart';
 import '../../features/hoy/presentation/tarea_page.dart';
@@ -134,5 +135,6 @@ Widget paginaDesdeMas(String clave) => switch (clave) {
       'agenda' => const AgendaPage(),
       'parrillas' => const ParrillaPage(),
       'mensajes' => const MensajesPage(),
+      'documentos' => const DocumentosPage(),
       _ => SeccionPendientePage(seccion: clave, desdeMas: true),
     };
