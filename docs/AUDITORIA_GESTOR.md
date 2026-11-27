@@ -157,6 +157,11 @@ Columnas: **Función** · **Tablas / RPC / almacenamiento** · **Permiso** (inte
 | Subir archivo (hasta 25 MB, privado) **o** guardar un enlace | Storage `documentos/<cliente>/…`, `documents` | `can(documentos, editar)` | **Adaptada**: **cámara**, galería o archivos | P2 |
 | Eliminar (borra también el archivo) | Storage, `documents` | editar | **Igual** | P2 |
 
+✅ **Hecho en la app (2026-11-27, rama `fase-6/documentos`).** Las 5 funciones, sin quitar ninguna. Diferencias:
+«Escanear» con el escáner de Google (bordes y recorte; varias páginas → un PDF), además de Galería y Archivos; el mes
+para agrupar sale de la fecha de Colombia (la web usa la hora universal, así que un documento subido el 31 a las 8 p. m.
+aparece en el mes siguiente); búsqueda por nombre; confirmación al eliminar con el mismo texto de la web.
+
 #### 08 · Nuestro trabajo (`admin-trabajo.js`)
 | Función | Datos | Permiso | Decisión | Prio |
 |---|---|---|---|---|

@@ -1,0 +1,174 @@
+{
+  "origen": "rakun-web/app/content.js",
+  "casos": {
+    "safeFileName": [
+      [
+        "Contrato firmado.pdf",
+        "Contrato-firmado.pdf"
+      ],
+      [
+        "Cotización Ñandú 2026 (final).PDF",
+        "Cotizacion-Nandu-2026-final-.PDF"
+      ],
+      [
+        "foto de mamá.jpg",
+        "foto-de-mama.jpg"
+      ],
+      [
+        "",
+        "archivo"
+      ],
+      [
+        null,
+        "archivo"
+      ],
+      [
+        "a   b///c.png",
+        "a-b-c.png"
+      ],
+      [
+        "ÁÉÍÓÚ áéíóú ü ç.docx",
+        "AEIOU-aeiou-u-c.docx"
+      ],
+      [
+        "--raro--nombre--.txt",
+        "-raro-nombre-.txt"
+      ],
+      [
+        "😀 emoji.png",
+        "-emoji.png"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf"
+      ],
+      [
+        "IMG_20261127_101010.HEIC",
+        "IMG_20261127_101010.HEIC"
+      ],
+      [
+        "archivo",
+        "archivo"
+      ]
+    ],
+    "fileSize": [
+      [
+        0,
+        ""
+      ],
+      [
+        null,
+        ""
+      ],
+      [
+        1,
+        "1 KB"
+      ],
+      [
+        500,
+        "1 KB"
+      ],
+      [
+        1023,
+        "1 KB"
+      ],
+      [
+        1024,
+        "1 KB"
+      ],
+      [
+        1536,
+        "2 KB"
+      ],
+      [
+        2047,
+        "2 KB"
+      ],
+      [
+        1048575,
+        "1024 KB"
+      ],
+      [
+        1048576,
+        "1.0 MB"
+      ],
+      [
+        1258291,
+        "1.2 MB"
+      ],
+      [
+        3984588,
+        "3.8 MB"
+      ],
+      [
+        26214400,
+        "25.0 MB"
+      ]
+    ],
+    "DOC_CATS": [
+      [
+        "estrategia",
+        "Estrategias"
+      ],
+      [
+        "contrato",
+        "Contratos"
+      ],
+      [
+        "recibo",
+        "Recibos de pago"
+      ],
+      [
+        "guion",
+        "Guiones"
+      ],
+      [
+        "brief",
+        "Briefs"
+      ],
+      [
+        "entregable",
+        "Entregables"
+      ],
+      [
+        "reporte",
+        "Reportes"
+      ],
+      [
+        "material",
+        "Material del cliente"
+      ]
+    ],
+    "DOC_STATUS": [
+      [
+        "por_firmar",
+        "Por firmar"
+      ],
+      [
+        "firmado",
+        "Firmado"
+      ],
+      [
+        "pagado",
+        "Pagado"
+      ],
+      [
+        "por_aprobar",
+        "Por aprobar"
+      ],
+      [
+        "aprobado",
+        "Aprobado"
+      ],
+      [
+        "entregado",
+        "Entregado"
+      ],
+      [
+        "recibido",
+        "Recibido"
+      ]
+    ],
+    "MAX_FILE": 26214400
+  }
+}

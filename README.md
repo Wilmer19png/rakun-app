@@ -342,6 +342,28 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   solo para el equipo de `PRUEBA APP proyecto` (solo Wilmer), se fijó y se **borró**. No quedó nada. Arreglado: el
   teclado volvía a abrirse solo al cerrar un menú. Tras la revisión de Wilmer: «Para» ahora se ve como campo elegible (borde y flecha).
 
+### 2026-11-27 · Fase 19 de la web comprobada y preguntas de negocio
+- **Qué se hizo:** Wilmer corrió `supabase/fase19_comprobar.sql` en producción → «H1 OK · H2 OK · H3 OK · H7 OK · H10 OK».
+  La consulta se ajustó porque no había nadie del equipo sin Proyectos ni plata: ahora usa cualquier persona del equipo
+  y le quita esos permisos solo durante la prueba (todo se deshace).
+- **Decisiones de Wilmer:** el descuento de una cotización **sigue todos los meses** en Redes, repartido en proporción
+  (Redes $1.000.000 + Web $2.000.000 con $300.000 de descuento → Redes paga $900.000 cada mes); la comisión del manager
+  se calcula **sin** descuento, como antes. La ronda extra se sigue decidiendo a ojo.
+- **Dónde:** rakun-web, rama local `fase-19/hallazgos` (commit fff7e6f), **sin publicar**. Probado con Node en 5 casos.
+
+### 2026-11-27 · Fase 6 · 07 Documentos (rama fase-6/documentos) · empieza P2
+- **Qué se hizo:** Más → Documentos: filtro por cliente, carpetas con su cuenta, mes y orden (más recientes, más
+  antiguos, A–Z), agrupado por mes, búsqueda; cada fila con tipo (PDF, JPEG, LINK…), cliente, proyecto, fecha, peso,
+  quién lo subió, «lo ve el cliente» y estado. Abrir = enlace temporal de 5 minutos. Opciones: estado, «lo ve el cliente»
+  y eliminar (borra también el archivo). Subir: **Escanear**, Galería, Archivos (máx. 25 MB, privado) o guardar un enlace.
+- **Paquete nuevo:** `google_mlkit_document_scanner` 0.7.2 (pub.dev, 10-nov-2026): el escáner de Google para el botón
+  «Escanear» del diseño aprobado. La primera vez Android descarga el módulo (unos segundos).
+- **Probado:** 158 pruebas (8 de Documentos, con paridad contra `content.js` original: nombres de archivo, pesos,
+  carpetas, estados y límite). **Emulador con datos reales:** se abrió un documento real (Chrome con el enlace de 5 min);
+  se escaneó una hoja, se guardó como «PRUEBA APP documento» en `PRUEBA APP cliente` (solo equipo), se le cambió el
+  estado y se **eliminó** desde la app: la fila ya no está. El archivo se borra con la misma orden de la web; no pude
+  listar Storage desde aquí para verlo; si quedara, estaría en `documentos/<id de PRUEBA APP cliente>/` (Storage no se borra en cascada).
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.
@@ -350,4 +372,4 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 - ✅ Fase 3 · diseño **aprobado** el 2026-11-09 (etiqueta `v0.1-diseno-aprobado`). Sistema oficial en `DESIGN.md`.
 - ✅ Fase 4 · base de la app (etiqueta `v0.2-base`), probada con la cuenta real de Wilmer.
 - ✅ Fase 5 · en vivo (etiqueta `v0.3-sync`, medido < 1 s). La parte web queda en rama local de rakun-web, sin publicar.
-- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo.** Sigue: APK de prueba y ALTO para opinión de Wilmer.
+- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · sigue Cotizaciones y pagos · Métricas · Tarifario.
