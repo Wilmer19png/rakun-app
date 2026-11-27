@@ -16,13 +16,13 @@ class InfoSeccion {
 }
 
 /// Secciones que ya funcionan en la app (Fase 6); las demás muestran "Llega con P1/P2".
-const seccionesListas = {'solicitudes', 'clientes', 'proyectos', 'agenda', 'parrillas', 'mensajes', 'documentos'};
+const seccionesListas = {'solicitudes', 'clientes', 'proyectos', 'agenda', 'parrillas', 'mensajes', 'documentos', 'cotizaciones'};
 
 final infoSecciones = <String, InfoSeccion>{
   'solicitudes': InfoSeccion('01', 'Solicitudes', 'P1', (p) => puede(p, 'solicitudes')),
   'clientes': InfoSeccion('02', 'Clientes', 'P1', (p) => puede(p, 'clientes')),
   'proyectos': InfoSeccion('03', 'Proyectos', 'P1', (p) => puede(p, 'proyectos')),
-  'cotizaciones': InfoSeccion('03', 'Cotizaciones', 'P2', (p) => puede(p, 'proyectos') && veDinero(p)),
+  'cotizaciones': InfoSeccion('03', 'Cotizaciones', 'P2', (p) => puede(p, 'proyectos', editar: true) && veDinero(p)),
   'parrillas': InfoSeccion('04', 'Parrillas', 'P1', (p) => puede(p, 'parrillas')),
   'agenda': InfoSeccion('05·06', 'Agenda', 'P1', (p) => puede(p, 'grabaciones') || puede(p, 'reuniones')),
   'documentos': InfoSeccion('07', 'Documentos', 'P2', (p) => puede(p, 'documentos')),

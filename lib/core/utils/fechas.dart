@@ -21,3 +21,10 @@ String diaSemanaYNumero(DateTime d) => '${_dias[d.weekday - 1]} ${d.day}';
 
 /// "13 nov 2026" (fechas de inicio y cierre de un proyecto)
 String fechaLarga(DateTime d) => '${d.day} ${_meses[d.month - 1]} ${d.year}';
+
+/// todayCO (arreglo H4): la fecha de hoy en Colombia (UTC−5, sin horario de verano), "2026-11-27",
+/// sin importar la zona del teléfono ni la hora universal.
+String hoyColombia([DateTime? ahora]) {
+  final d = (ahora ?? reloj()).toUtc().subtract(const Duration(hours: 5));
+  return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+}

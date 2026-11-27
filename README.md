@@ -364,6 +364,23 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   estado y se **eliminó** desde la app: la fila ya no está. El archivo se borra con la misma orden de la web; no pude
   listar Storage desde aquí para verlo; si quedara, estaría en `documentos/<id de PRUEBA APP cliente>/` (Storage no se borra en cascada).
 
+### 2026-11-27 · Fase 6 · 03 Cotizaciones y pagos (rama fase-6/cotizaciones)
+- **Qué se hizo:** Más → Cotizaciones: pestañas Borrador / Enviada / Aceptada / Anticipo / Archivo, con lo pagado y si el
+  cliente la abrió. Editor que se guarda solo: cliente, nombre, validez, quién atiende; bloques (Redes, Producción, Página),
+  líneas desde planes, cambios al plan, carta del club, librería, tarifas o línea libre; **cambiar partes de un plan**;
+  descuento, IVA, forma de pago y cuotas; enviar (WhatsApp, correo, compartir); rechazar y eliminar; **registrar pago**
+  (con el primero se crean los proyectos con sus entregables).
+- **Cuentas iguales a la web:** `lib/features/cotizaciones/domain` porta quote-calc, piezas, quote-plan, quote-sources, pagos y
+  comisiones. Los datos de fábrica se generan desde la web (`node tool/generar_catalogo.mjs`). Paridad:
+  `node test/paridad/generar_cotizaciones.mjs` ejecuta el JS original → 40 cotizaciones, 42 planes con cambios y 960 juegos de
+  comisiones idénticos (con el descuento proporcional y el arreglo H6).
+- **Pago en un solo paso (H5):** rakun-web `supabase/fase20.sql` (`register_quote_payment`), probado primero en una base de
+  práctica (PGlite) y corrido por Wilmer en producción. La web lo usa igual (rama `fase-20/pago-en-un-paso`, sin publicar).
+- **Probado en emulador con datos reales (con permiso de Wilmer):** «PRUEBA APP cotización» (COT-2026-009) en
+  `PRUEBA APP cliente`: plan con la grabación quitada ($1.990.000 → $1.290.000), enviada, y un pago de $1.000 sin comprobante
+  y sin invitación → «Anticipo pagado», saldo $1.289.000 y el proyecto «Redes · PRUEBA APP cliente» con sus 6 entregables
+  (fechas correctas). El segundo pago ya no ofrece crear proyectos. Todo cae al borrar `PRUEBA APP cliente`.
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.
@@ -372,4 +389,4 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 - ✅ Fase 3 · diseño **aprobado** el 2026-11-09 (etiqueta `v0.1-diseno-aprobado`). Sistema oficial en `DESIGN.md`.
 - ✅ Fase 4 · base de la app (etiqueta `v0.2-base`), probada con la cuenta real de Wilmer.
 - ✅ Fase 5 · en vivo (etiqueta `v0.3-sync`, medido < 1 s). La parte web queda en rama local de rakun-web, sin publicar.
-- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · sigue Cotizaciones y pagos · Métricas · Tarifario.
+- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos (falta «Cotizar» desde la solicitud y Dinero del proyecto) · sigue Métricas · Tarifario.
