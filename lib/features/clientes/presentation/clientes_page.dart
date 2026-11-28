@@ -17,6 +17,7 @@ import '../../../design_system/tokens.dart';
 import '../data/clientes_repo.dart';
 import '../domain/cliente.dart';
 import 'acceso_hoja.dart';
+import 'eliminar_cliente_hoja.dart';
 import 'nuevo_cliente_hoja.dart';
 
 enum _Filtro { todos, conAcceso, sinAcceso }
@@ -231,7 +232,7 @@ class _Fila extends StatelessWidget {
 }
 
 /// Ficha del cliente en una hoja: contacto a un toque y su acceso al portal.
-/// Eliminar cliente es P3 (sigue en la web, con su confirmación fuerte).
+/// Eliminar cliente (solo admin) con la misma confirmación fuerte de la web.
 Future<void> mostrarFichaCliente(BuildContext context, Cliente x) => mostrarHoja<void>(
       context,
       titulo: x.titulo,
@@ -295,6 +296,17 @@ class _Ficha extends ConsumerWidget {
           ),
       ] else if (sinRed)
         Text('Sin conexión: el acceso se crea cuando vuelva la red.', style: RkType.small.copyWith(color: c.texto3)),
+      if ((perfil?.esAdmin ?? false) && !sinRed) ...[
+        const SizedBox(height: 24),
+        TextButton(
+          onPressed: () async {
+            final hoja = Navigator.of(context);
+            final si = await mostrarEliminarCliente(context, x);
+            if (si == true && hoja.canPop()) hoja.pop();
+          },
+          child: Text('ELIMINAR CLIENTE', style: RkType.mono12.copyWith(color: c.rosaTexto)),
+        ),
+      ],
     ]);
   }
 }

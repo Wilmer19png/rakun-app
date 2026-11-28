@@ -34,6 +34,22 @@ class ClientesRepo {
       rethrow;
     }
   }
+
+  /// deleteClient de admin.js: cuánto de lo suyo se borra con él.
+  Future<Map<String, int>> loQueSeBorra(String id) async {
+    const tablas = ['projects', 'posts', 'documents', 'shoots', 'meetings'];
+    final r = await Future.wait([for (final t in tablas) _sb.from(t).select('id').eq('client_id', id).count(CountOption.exact)]);
+    return {for (var i = 0; i < tablas.length; i++) tablas[i]: r[i].count};
+  }
+
+  /// Primero los archivos privados (la base de datos no puede borrarlos sola) y luego la RPC
+  /// `delete_client` (fase5.sql; solo admin), igual que la web.
+  Future<void> eliminar(String id) async {
+    final files = await _sb.from('documents').select('storage_path').eq('client_id', id).not('storage_path', 'is', null);
+    final rutas = [for (final f in files) '${f['storage_path']}'];
+    if (rutas.isNotEmpty) await _sb.storage.from('documentos').remove(rutas);
+    await _sb.rpc('delete_client', params: {'target': id});
+  }
 }
 
 class CorreoRepetido implements Exception {
