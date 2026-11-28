@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/features/cotizaciones/domain/js.dart';
+import 'package:app/features/hoy/domain/seguimiento_mio.dart';
 import 'package:app/features/metricas/domain/campanas.dart';
 import 'package:app/features/metricas/domain/metas.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -108,6 +109,21 @@ void main() {
       expect(pista, e['hint'], reason: f['id'] as String);
     }
     expect(pendientes(tareas), j['pend']);
+  });
+
+  test('00 · Hoy: el seguimiento asignado a mí (orden, aviso y la línea «Hoy»)', () {
+    final mio = j['mio'] as Map;
+    final abiertas = mapas(j['tareas']).where((f) => f['done_at'] == null).toList();
+    final inicios = <String, String>{};
+    for (final x in mapas(mio['inicios'])) {
+      inicios.putIfAbsent('${x['campaign_name']}', () => '${x['day']}');
+    }
+    final s = SeguimientoMio.armar(abiertas, inicios, mapas(j['leads']));
+    expect([for (final r in s.tareas) [r.f['id'], r.due?.toUtc().toIso8601String()]],
+        [for (final e in mio['list'] as List) [e[0], e[1] == null ? null : DateTime.parse(e[1] as String).toUtc().toIso8601String()]]);
+    expect([for (final f in s.reglas) f['id']], mio['rules']);
+    expect(s.aviso(ahora: ahora), mio['badge']);
+    expect(s.lineaHoy(ahora: ahora), mio['hoy']);
   });
 }
 

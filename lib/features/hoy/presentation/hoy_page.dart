@@ -23,7 +23,9 @@ import '../../agenda/presentation/programar_hoja.dart';
 import '../../proyectos/domain/proyecto.dart';
 import '../../solicitudes/data/solicitudes_repo.dart';
 import '../../solicitudes/domain/solicitud.dart';
+import '../../metricas/domain/campanas.dart' show estadoDeRegla, etiquetaVenceTarea, tipoTarea;
 import '../data/hoy_repo.dart';
+import '../domain/seguimiento_mio.dart';
 import '../domain/tarea.dart';
 import 'entregar_hoja.dart';
 
@@ -46,6 +48,7 @@ class _HoyPageState extends ConsumerState<HoyPage> {
     ref.invalidate(mensajesSinVerProvider);
     ref.invalidate(gananciasProvider);
     ref.invalidate(agendaDeHoyProvider);
+    ref.invalidate(seguimientoMioProvider);
     await ref.read(tareasProvider.future);
   }
 
@@ -89,6 +92,43 @@ class _HoyPageState extends ConsumerState<HoyPage> {
         onTipo: (v) => setState(() => _tipo = v),
       ),
     ];
+
+    // lo del seguimiento de campañas (11 Métricas) asignado a mí, como en Mis pendientes de la web
+    final mio = terminados ? const SeguimientoMio() : (ref.watch(seguimientoMioProvider).value ?? const SeguimientoMio());
+    if (!mio.vacio) {
+      hijos.add(RkGrupo('Seguimiento de campañas', cuenta: mio.total));
+      final linea = mio.lineaHoy(ahora: ahora);
+      if (linea != null) {
+        hijos.add(Padding(
+          padding: const EdgeInsets.fromLTRB(RkSpace.g, 8, RkSpace.g, 4),
+          child: Text.rich(
+            TextSpan(children: [TextSpan(text: 'HOY  ', style: RkType.mono11.copyWith(color: c.rosaTexto)), TextSpan(text: linea)]),
+            style: RkType.small.copyWith(color: c.texto),
+          ),
+        ));
+      }
+      for (final f in mio.reglas) {
+        final s = estadoDeRegla(f, mio.leads, ahora: ahora);
+        final partes = s.texto.split(' · ');
+        hijos.add(_FilaSeguimiento(
+          tipo: 'Regla',
+          titulo: s.n > 0 ? partes.first : '${f['title']}',
+          detalle: s.n > 0 ? partes.skip(1).join(' · ') : s.texto,
+          due: s.due,
+          onTap: () => context.go('/solicitudes'),
+        ));
+      }
+      for (final r in mio.tareas) {
+        final f = r.f;
+        hijos.add(_FilaSeguimiento(
+          tipo: tipoTarea(f),
+          titulo: '${f['title']}',
+          detalle: '${f['campaign'] ?? 'RAKÜN'}${r.due == null && f['camp_day'] != null ? ' · día ${f['camp_day']} (la campaña aún no arranca)' : ''}',
+          due: etiquetaVenceTarea(r.due, null, ahora: ahora),
+          onTap: () => context.go('/mas/seccion/metricas'),
+        ));
+      }
+    }
 
     if (datos == null) {
       hijos.add(async.hasError
@@ -156,7 +196,7 @@ class _HoyPageState extends ConsumerState<HoyPage> {
     }
     if (ganancias.hayAlgo) hijos.add(_LoQueGanas(g: ganancias));
 
-    final todoAlDia = datos != null && !terminados && tareas.isEmpty && nuevas.isEmpty && mensajes.isEmpty && (agenda == null || (agenda.hoy.isEmpty && agenda.pedidas.isEmpty));
+    final todoAlDia = datos != null && !terminados && tareas.isEmpty && nuevas.isEmpty && mensajes.isEmpty && mio.vacio && (agenda == null || (agenda.hoy.isEmpty && agenda.pedidas.isEmpty));
     if (todoAlDia) {
       hijos.add(const RkVacio(antes: 'Todo', rosa: 'al día.', texto: 'No tienes pendientes ni revisiones. Cuando te asignen un entregable o llegue una solicitud, aparece aquí.'));
     }
@@ -386,6 +426,39 @@ class _FilaTarea extends StatelessWidget {
               else
                 const SizedBox(width: 12),
             ]),
+    );
+  }
+}
+
+/// Una fila del seguimiento de campañas asignado a mí (cp__mine-row de la web).
+class _FilaSeguimiento extends StatelessWidget {
+  const _FilaSeguimiento({required this.tipo, required this.titulo, required this.detalle, required this.due, required this.onTap});
+  final String tipo, titulo, detalle;
+  final (String, String, String) due; // (grande, pequeño, clase: late | today | '')
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = RkColors.of(context);
+    final (grande, chico, cls) = due;
+    final tarde = cls == 'late';
+    return RkFila(
+      titulo: titulo,
+      onTap: onTap,
+      subtitulo: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(mayus(tipo), style: RkType.mono11.copyWith(color: c.texto3)),
+        Text(detalle, maxLines: 2, overflow: TextOverflow.ellipsis),
+      ]),
+      final_: Padding(
+        padding: const EdgeInsets.only(left: 8, right: 12),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            if (tarde) ...[Container(width: 6, height: 6, color: RkColors.rosa), const SizedBox(width: 6)],
+            Text(grande, style: RkType.mono12.copyWith(color: tarde ? c.rosaTexto : (cls == 'today' ? c.texto : c.texto2), fontWeight: tarde ? FontWeight.w600 : null)),
+          ]),
+          Text(chico, style: RkType.mono11.copyWith(color: c.texto3)),
+        ]),
+      ),
     );
   }
 }

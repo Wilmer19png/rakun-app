@@ -8,6 +8,7 @@ import '../../../core/supabase/sesion.dart';
 import '../../../core/sync/datos.dart';
 import '../../../core/sync/en_vivo.dart';
 import '../../proyectos/domain/proyecto.dart';
+import '../domain/seguimiento_mio.dart';
 import '../domain/tarea.dart';
 
 /// Lecturas y escrituras de 00 · Hoy, con las mismas consultas que admin-entregables.js.
@@ -73,6 +74,31 @@ class HoyRepo {
 
   Future<void> marcarVisto(String mensaje, String yo) => _sb.from('message_reads').insert({'message_id': mensaje, 'user_id': yo});
 
+  /// myFollowups: lo del seguimiento de campañas asignado a mí y sin hacer (con los leads nuevos si hay
+  /// reglas y el primer día con gasto de cada campaña, para el «día N»).
+  Future<SeguimientoMio> seguimiento(String yo) async {
+    final filas = List<Map<String, dynamic>>.from(await _sb.from('followups').select().eq('assignee_id', yo).isFilter('done_at', null));
+    if (filas.isEmpty) return const SeguimientoMio();
+    var leads = <Map<String, dynamic>>[];
+    if (filas.any((f) => f['kind'] == 'regla')) {
+      leads = List<Map<String, dynamic>>.from(await _sb
+          .from('leads')
+          .select('id, name, status, created_at, utm_campaign, utm_content')
+          .eq('status', 'nueva')
+          .order('created_at', ascending: true)
+          .limit(100));
+    }
+    final camps = {for (final f in filas) if (f['camp_day'] != null && f['due_at'] == null && '${f['campaign'] ?? ''}'.isNotEmpty) '${f['campaign']}'}.toList();
+    final inicios = <String, String>{};
+    if (camps.isNotEmpty) {
+      final r = await _sb.from('meta_insights').select('campaign_name, day').inFilter('campaign_name', camps).gt('spend', 0).order('day', ascending: true).limit(500);
+      for (final x in r) {
+        inicios.putIfAbsent('${x['campaign_name']}', () => '${x['day']}');
+      }
+    }
+    return SeguimientoMio.armar(filas, inicios, leads);
+  }
+
   Future<Map<String, Object?>> ganancias(String yo) async {
     final r = await Future.wait([
       _sb.from('deliverables').select('pay_amount, status').eq('assignee_id', yo).not('pay_amount', 'is', null).isFilter('paid_at', null),
@@ -113,7 +139,20 @@ final cuantosPendientesProvider = FutureProvider<int>((ref) async {
   final perfil = await ref.watch(perfilProvider.future);
   if (perfil == null || !puede(perfil, 'pendientes')) return 0;
   final d = await conCache<int>(ref, 'hoy-pendientes', () => ref.read(hoyRepoProvider).pendientes(perfil.id), (crudo) => (crudo as List? ?? const []).length);
-  return d.valor;
+  final mio = ref.watch(seguimientoMioProvider).value;
+  return d.valor + (mio?.aviso() ?? 0);
+});
+
+/// Lo del seguimiento de campañas asignado a mí. Como la web: si falla, no se muestra.
+final seguimientoMioProvider = FutureProvider<SeguimientoMio>((ref) async {
+  ref.watch(revisionesProvider.select((r) => (r['followups'] ?? 0) + (r['leads'] ?? 0)));
+  final perfil = await ref.watch(perfilProvider.future);
+  if (perfil == null || !perfil.esEquipo) return const SeguimientoMio();
+  try {
+    return await ref.read(hoyRepoProvider).seguimiento(perfil.id);
+  } catch (_) {
+    return const SeguimientoMio();
+  }
 });
 
 final tareaProvider = FutureProvider.family<Datos<Tarea>, String>((ref, id) async {

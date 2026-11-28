@@ -348,6 +348,10 @@ class _FormTareaState extends ConsumerState<_FormTarea> {
   Future<void> _guardar() async {
     final titulo = _titulo.text.trim();
     if (titulo.length < 2) return setState(() => _msg = 'Escribe qué hay que hacer.');
+    final dia = int.tryParse(_dia.text) ?? 0;
+    if (_tipo != 'regla' && _cuando == 'dia' && (dia < 0 || dia > 365)) {
+      return setState(() => _msg = 'El día de la campaña va de 0 a 365.');
+    }
     final prev = {for (final s in _estadoPasos) '${s['t']}': s['done'] == true};
     final fila = <String, Object?>{
       'title': titulo,
@@ -376,7 +380,7 @@ class _FormTareaState extends ConsumerState<_FormTarea> {
       ref.invalidate(metricasProvider);
       if (mounted) Navigator.pop(context);
     } catch (e) {
-      setState(() => (_guardando = false, _msg = RegExp('followups').hasMatch('$e') ? 'Falta correr supabase/fase14.sql en Supabase.' : textoDeError(e)));
+      setState(() => (_guardando = false, _msg = RegExp(r'relation.*followups.*does not exist|PGRST205').hasMatch('$e') ?'Falta correr supabase/fase14.sql en Supabase.' : textoDeError(e)));
     }
   }
 
