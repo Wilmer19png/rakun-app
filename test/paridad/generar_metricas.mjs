@@ -124,6 +124,20 @@ const seg = tareas.map((f) => {
 });
 const pend = C.pendingCount(tareas);
 
+/* ---------- 00 · Mis pendientes: lo asignado a mí (myFollowups con un sb de mentira) ---------- */
+const inicios = [{ campaign_name: 'RAKÜN | Leads', day: '2026-11-20' }, { campaign_name: 'RAKÜN | Leads', day: '2026-11-22' }];
+const abiertas = tareas.filter((f) => !f.done_at);
+const sbMio = { from: (t) => chain(t === 'followups' ? abiertas : t === 'leads' ? leads : t === 'meta_insights' ? inicios : []) };
+const mine = await C.myFollowups(sbMio, { id: 'yo' });
+const caja = C.myFollowupsHTML(mine);
+const mio = {
+  inicios,
+  list: mine.list.map(({ f, due }) => [f.id, due ? due.toISOString() : null]),
+  rules: mine.rules.map((f) => f.id),
+  badge: C.myFollowupsBadge(mine),
+  hoy: caja.match(/<p class="cp__today">([\s\S]*?)<\/p>/)?.[1].replace(/<span class="mono">Hoy<\/span>/, '').replace(/<[^>]+>/g, '').replace(/&laquo;|&raquo;/g, '').trim() || null,
+};
+
 rmSync(tmp, { recursive: true, force: true });
-writeFileSync(new URL('./metricas.json', import.meta.url), `${JSON.stringify({ origen: 'rakun-web (rama fase-20)', ahora: new RealDate(AHORA).toISOString(), calc, formatos, guardados, conRangos, rangos, filas, leads, nombres, ads, grupos: resumen(grupos), ordenes, tareas, seg, pend })}\n`);
+writeFileSync(new URL('./metricas.json', import.meta.url), `${JSON.stringify({ origen: 'rakun-web (rama fase-20)', ahora: new RealDate(AHORA).toISOString(), calc, formatos, guardados, conRangos, rangos, filas, leads, nombres, ads, grupos: resumen(grupos), ordenes, tareas, seg, pend, mio })}\n`);
 console.log(`metricas.json: ${calc.length} totales · ${formatos.length} formatos · ${ads.length} anuncios · ${grupos.length} campañas · ${Object.keys(ordenes).length} órdenes · ${seg.length} tareas`);
