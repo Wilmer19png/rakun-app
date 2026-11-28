@@ -25,6 +25,7 @@ import '../../features/proyectos/presentation/proyectos_page.dart';
 import '../../features/seccion/presentation/seccion_pendiente_page.dart';
 import '../../features/solicitudes/presentation/ficha_solicitud_page.dart';
 import '../../features/solicitudes/presentation/solicitudes_page.dart';
+import '../../features/tarifario/presentation/tarifario_page.dart';
 import '../permisos/permisos.dart';
 import '../supabase/sesion.dart';
 import 'shell.dart';
@@ -151,5 +152,6 @@ Widget paginaDesdeMas(String clave) => switch (clave) {
       'documentos' => const DocumentosPage(),
       'cotizaciones' => const CotizacionesPage(),
       'metricas' => const MetricasPage(),
+      'tarifario' => const TarifarioPage(),
       _ => SeccionPendientePage(seccion: clave, desdeMas: true),
     };

@@ -227,6 +227,11 @@ editar cuentas de Meta y su token. **Pendiente:** el seguimiento asignado a cada
 | "Tu pago": lo que gana quien mira, según las tarifas | `app_settings.pagos`, `pagos.js` | `can(tarifario)` | **Igual** (lógica con pruebas) | P2 |
 | Piezas de cada plan y si la suma da lo publicado | `app_settings.piezas` | `can(tarifario)` | **Igual** (consulta) | P2 |
 
+✅ **Hecho en la app (2026-11-28, rama `fase-6/tarifario`).** Las 3 funciones, con paridad contra loadProducts, el «Tu pago»
+de admin-tarifario.js y planChecks (3 pruebas). Al tocar un producto: precios, «Tu pago» por partes, «Armar cotización»
+(si puede cotizar), WhatsApp y Copiar resumen. No había pantalla de Tarifario en el prototipo: se armó con los componentes
+aprobados (pestañas, buscador, lista, hoja).
+
 ### 2.3 Lo que la app agrega
 - **Llamar** a un toque (Solicitudes, Clientes, Agenda).
 - **Abrir en Maps** la dirección de una grabación.

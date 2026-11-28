@@ -408,6 +408,16 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   con sus conjuntos y anuncios, «Día 40», y su seguimiento con la regla asignada a Santiago) y Clientes (ninguna cuenta
   conectada: estado vacío). Arreglado de paso: las rejillas dejaban un espacio en blanco arriba (también en la parrilla).
 
+### 2026-11-28 · Fase 6 · 12 Tarifario (rama fase-6/tarifario) · P2 completo
+- **Qué se hizo:** Más → Tarifario: todo lo que se vende (planes de Redes, carta del club, web y producción) con pestañas y
+  buscador; «Tu pago» (lo que se lleva quien mira según 09 → Tarifas y pagos; el admin ve lo que se le paga al manager);
+  «Piezas de cada plan» con el aviso de si la suma cuadra con lo publicado. Al tocar un producto: precios, «Tu pago» por
+  partes, «Armar cotización», WhatsApp y Copiar.
+- **Paridad:** `node test/paridad/generar_tarifario.mjs` → 3 pruebas idénticas (productos de fábrica y publicados, «Tu pago»
+  de 4 personas con distintas partes, piezas de cada plan).
+- **Probado en emulador con datos reales:** precios publicados, «Tu pago» (Equilibrio: edición $720.000, grabación $420.000)
+  y las piezas («✓ Cuadra con el precio publicado»). No había pantalla en el prototipo: se usó el sistema aprobado.
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.
@@ -416,4 +426,4 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 - ✅ Fase 3 · diseño **aprobado** el 2026-11-09 (etiqueta `v0.1-diseno-aprobado`). Sistema oficial en `DESIGN.md`.
 - ✅ Fase 4 · base de la app (etiqueta `v0.2-base`), probada con la cuenta real de Wilmer.
 - ✅ Fase 5 · en vivo (etiqueta `v0.3-sync`, medido < 1 s). La parte web queda en rama local de rakun-web, sin publicar.
-- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos · ✅ Cotizar desde la solicitud · ✅ Dinero del proyecto · ✅ Métricas · sigue Tarifario.
+- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos · ✅ Cotizar desde la solicitud · ✅ Dinero del proyecto · ✅ Métricas · ✅ Tarifario. **P2 completo.** Sigue: P3 (edición pesada) y Fase 7 (calidad).
