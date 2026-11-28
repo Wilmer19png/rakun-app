@@ -393,6 +393,21 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   «Llenar pagos» puso $720.000 en «Ediciones del mes». «Cotizar» en la solicitud «PRUEBA APP · sincronización» creó el
   cliente `PRUEBA APP · sincronización` y la pasó a Propuesta; la cotización no se guardó (no se tocó).
 
+### 2026-11-28 · Fase 6 · 11 Métricas (rama fase-6/metricas)
+- **Qué se hizo:** Más → Métricas con las pestañas del diseño: **RAKÜN** (visitas, solicitudes, WhatsApp, cotizaciones,
+  vendido y cobrado; por anuncio con su costo por solicitud; páginas, «¿Qué buscas?», embudo, de dónde llegan, WhatsApp
+  por página/botón/anuncio, planes pedidos y vendidos), **Campañas** (8 indicadores con semáforo de forma y color, la «i»
+  con su explicación, campañas → conjuntos → anuncios → quién llenó el formulario, orden y fijadas, y el **seguimiento**:
+  tareas, revisiones del día N, la regla de responder en 15 min, plantilla de lanzamiento) y **Clientes** (resultados de
+  su cuenta de Meta). La «?» abre el glosario; el admin cambia los rangos y puede «Actualizar ahora». Conectar cuentas de
+  Meta y su token queda en la web (decisión de la auditoría).
+- **Paridad:** metricas.json: 7 totales · 88 formatos · 7 anuncios · 4 campañas · 12 órdenes · 16 tareas ejecuta metas.js, admin-meta.js y admin-campanas.js originales con
+  un reloj fijo y la hora de Colombia → 8 pruebas idénticas (métricas, formatos, rangos, anuncios, campañas, orden,
+  vencimientos, regla de leads, pista de la revisión).
+- **Probado en emulador con datos reales:** RAKÜN (219 visitas, 2 solicitudes, vendido ,4 M), Campañas (la campaña real
+  con sus conjuntos y anuncios, «Día 40», y su seguimiento con la regla asignada a Santiago) y Clientes (ninguna cuenta
+  conectada: estado vacío). Arreglado de paso: las rejillas dejaban un espacio en blanco arriba (también en la parrilla).
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.
@@ -401,4 +416,4 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 - ✅ Fase 3 · diseño **aprobado** el 2026-11-09 (etiqueta `v0.1-diseno-aprobado`). Sistema oficial en `DESIGN.md`.
 - ✅ Fase 4 · base de la app (etiqueta `v0.2-base`), probada con la cuenta real de Wilmer.
 - ✅ Fase 5 · en vivo (etiqueta `v0.3-sync`, medido < 1 s). La parte web queda en rama local de rakun-web, sin publicar.
-- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos · ✅ Cotizar desde la solicitud · ✅ Dinero del proyecto · sigue Métricas · Tarifario.
+- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos · ✅ Cotizar desde la solicitud · ✅ Dinero del proyecto · ✅ Métricas · sigue Tarifario.

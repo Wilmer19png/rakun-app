@@ -139,6 +139,7 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
       Padding(
         padding: const EdgeInsets.all(RkSpace.g),
         child: GridView.count(
+          padding: EdgeInsets.zero,
           crossAxisCount: 2,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

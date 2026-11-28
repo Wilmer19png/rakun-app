@@ -393,6 +393,7 @@ class _Calendario extends StatelessWidget {
         ]),
         const SizedBox(height: 6),
         GridView.count(
+          padding: EdgeInsets.zero,
           crossAxisCount: 7,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

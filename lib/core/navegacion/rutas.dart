@@ -18,6 +18,7 @@ import '../../features/hoy/presentation/hoy_page.dart';
 import '../../features/hoy/presentation/tarea_page.dart';
 import '../../features/mas/presentation/mas_page.dart';
 import '../../features/mensajes/presentation/mensajes_page.dart';
+import '../../features/metricas/presentation/metricas_page.dart';
 import '../../features/parrillas/presentation/parrilla_page.dart';
 import '../../features/proyectos/presentation/ficha_proyecto_page.dart';
 import '../../features/proyectos/presentation/proyectos_page.dart';
@@ -149,5 +150,6 @@ Widget paginaDesdeMas(String clave) => switch (clave) {
       'mensajes' => const MensajesPage(),
       'documentos' => const DocumentosPage(),
       'cotizaciones' => const CotizacionesPage(),
+      'metricas' => const MetricasPage(),
       _ => SeccionPendientePage(seccion: clave, desdeMas: true),
     };
