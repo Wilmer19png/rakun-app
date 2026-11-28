@@ -26,6 +26,8 @@ import '../../features/seccion/presentation/seccion_pendiente_page.dart';
 import '../../features/solicitudes/presentation/ficha_solicitud_page.dart';
 import '../../features/solicitudes/presentation/solicitudes_page.dart';
 import '../../features/tarifario/presentation/tarifario_page.dart';
+import '../../features/planes/presentation/planes_page.dart';
+import '../../features/trabajo/presentation/trabajo_page.dart';
 import '../../features/equipo/presentation/equipo_page.dart';
 import '../permisos/permisos.dart';
 import '../supabase/sesion.dart';
@@ -155,5 +157,7 @@ Widget paginaDesdeMas(String clave) => switch (clave) {
       'metricas' => const MetricasPage(),
       'tarifario' => const TarifarioPage(),
       'equipo' => const EquipoPage(),
+      'trabajo' => const TrabajoPage(),
+      'planes' => const PlanesPage(),
       _ => SeccionPendientePage(seccion: clave, desdeMas: true),
     };
