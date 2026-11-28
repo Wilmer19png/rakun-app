@@ -213,6 +213,13 @@ aparece en el mes siguiente); búsqueda por nombre; confirmación al eliminar co
 | Conectar cuentas de Meta (RAKÜN y clientes) y **guardar el token** | `meta_accounts`, `meta_tokens` (solo escritura) | `admin` | **Solo web** (propuesta): un token secreto no se escribe desde el celular; la app **nunca** lee `meta_tokens` | — |
 | Clientes: resultados de su cuenta de Meta | RPC `meta_client_summary` | `can(metricas)` | **Adaptada** | P2 |
 
+✅ **Hecho en la app (2026-11-28, rama `fase-6/metricas`).** Pestañas RAKÜN · Clientes · Campañas (como el diseño) y «?» =
+glosario. Cuentas con paridad contra metas.js, loadAds y admin-campanas.js (8 pruebas, reloj fijo y hora de Colombia).
+Igual que la web: resumen, páginas, «¿Qué buscas?», embudo, WhatsApp, planes, por campaña (conjuntos → anuncios → quién
+llenó el formulario) con semáforo de forma y color, glosario con rangos del admin, seguimiento completo (tareas,
+revisiones del día N, regla de 15 min, plantilla, pasos), «Actualizar ahora» (admin). **Solo web** (decidido): conectar o
+editar cuentas de Meta y su token. **Pendiente:** el seguimiento asignado a cada quien en «Hoy» (en la web sale en Mis pendientes).
+
 #### 12 · Tarifario (`admin-tarifario.js`, `admin-piezas.js`)
 | Función | Datos | Permiso | Decisión | Prio |
 |---|---|---|---|---|

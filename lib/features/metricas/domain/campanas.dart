@@ -216,16 +216,9 @@ DateTime? venceDe(Map f, String? inicio) {
   final hora = horaCorta(due);
   final fecha = diaCorto(due);
   final dias = _dias(_inicioDelDia(due), _inicioDelDia(now));
-  if (ms < 0)
-    return (
-      dias == 0
-          ? 'Venció hoy'
-          : dias == -1
-          ? 'Atrasada'
-          : 'Atrasada ${-dias} d',
-      '$fecha · $hora',
-      'late',
-    );
+  if (ms < 0) {
+    return (dias == 0 ? 'Venció hoy' : (dias == -1 ? 'Atrasada' : 'Atrasada ${-dias} d'), '$fecha · $hora', 'late');
+  }
   if (dias == 0) {
     return (ms < 3600000 ? 'Quedan ${_max1(jsRound(ms / 60000).toInt())} min' : 'Quedan ${jsRound(ms / 3600000).toInt()} h', 'hoy · $hora', 'today');
   }

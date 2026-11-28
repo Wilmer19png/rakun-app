@@ -219,17 +219,8 @@ Map<String, double?> calcular(Map t) {
 String? semaforo(Map<String, Metrica> m, String k, double? v) {
   final x = m[k]!;
   if (v == null || !v.isFinite) return null;
-  if (x.dir == Dir.high)
-    return v >= x.good
-        ? 'ok'
-        : v < x.bad
-        ? 'bad'
-        : 'mid';
-  return v <= x.good
-      ? 'ok'
-      : v > x.bad
-      ? 'bad'
-      : 'mid';
+  if (x.dir == Dir.high) return v >= x.good ? 'ok' : (v < x.bad ? 'bad' : 'mid');
+  return v <= x.good ? 'ok' : (v > x.bad ? 'bad' : 'mid');
 }
 
 const nombreSemaforo = {'ok': 'Bien', 'mid': 'En medio', 'bad': 'Alerta'};

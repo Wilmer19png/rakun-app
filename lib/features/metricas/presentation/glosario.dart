@@ -28,19 +28,12 @@ class PuntoSemaforo extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = this.s;
     if (s == null) return SizedBox(width: tam);
-    final icono = switch (s) {
-      'ok' => Symbols.circle,
-      'mid' => Symbols.diamond,
-      _ => Symbols.change_history,
-    };
     final c = RkColors.of(context);
     // en el tema claro, el amarillo lleva borde navy (nunca color pequeño sin contraste)
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        if (c.esClaro && s == 'mid') Icon(icono, size: tam + 2, fill: 1, color: RkColors.navy),
-        Icon(icono, size: tam, fill: 1, color: colorSemaforo(context, s)),
-      ],
+    return SizedBox(
+      width: tam,
+      height: tam,
+      child: CustomPaint(painter: _Forma(s, colorSemaforo(context, s), borde: c.esClaro && s == 'mid' ? RkColors.navy : null)),
     );
   }
 }
@@ -367,3 +360,35 @@ num limpioNum(double v) => v == v.truncateToDouble() ? v.toInt() : v;
 
 /// «$1,2 M» para cifras grandes (big de la web).
 String grandeCO(num n) => n >= 1e6 ? '\$${esCO(n / 1e6, dec: 1)} M' : pesos(n);
+
+/// Círculo (bien), rombo (en medio) o triángulo (alerta).
+class _Forma extends CustomPainter {
+  _Forma(this.s, this.color, {this.borde});
+  final String s;
+  final Color color;
+  final Color? borde;
+
+  @override
+  void paint(Canvas canvas, Size z) {
+    final w = z.width, h = z.height;
+    final p = switch (s) {
+      'ok' => Path()..addOval(Rect.fromLTWH(w * .08, h * .08, w * .84, h * .84)),
+      'mid' => Path()
+        ..moveTo(w / 2, 0)
+        ..lineTo(w, h / 2)
+        ..lineTo(w / 2, h)
+        ..lineTo(0, h / 2)
+        ..close(),
+      _ => Path()
+        ..moveTo(w / 2, h * .06)
+        ..lineTo(w, h * .94)
+        ..lineTo(0, h * .94)
+        ..close(),
+    };
+    canvas.drawPath(p, Paint()..color = color);
+    if (borde != null) canvas.drawPath(p, Paint()..color = borde!..style = PaintingStyle.stroke..strokeWidth = 1);
+  }
+
+  @override
+  bool shouldRepaint(_Forma o) => o.s != s || o.color != color || o.borde != borde;
+}
