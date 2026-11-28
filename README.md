@@ -418,6 +418,25 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 - **Probado en emulador con datos reales:** precios publicados, «Tu pago» (Equilibrio: edición $720.000, grabación $420.000)
   y las piezas («✓ Cuadra con el precio publicado»). No había pantalla en el prototipo: se usó el sistema aprobado.
 
+### 2026-11-28 · Fase 6 · Seguimiento en Hoy, 10 Equipo, Eliminar cliente y P3 (ramas fase-6/seguimiento-hoy, equipo y p3)
+- **Hoy:** la caja «Seguimiento de campañas» con lo asignado a cada persona (como Mis pendientes de la web: la línea «Hoy es
+  la revisión día N…», atrasadas y la regla de los leads) y suma al aviso de Hoy. Paridad con myFollowups/myFollowupsBadge
+  originales (`node test/paridad/generar_metricas.mjs`). Día de campaña limitado a 0–365 con mensaje claro.
+- **10 Equipo** (faltaba; era P1/P2): Personas (área y permisos para el admin; invitar con el mismo «Crear acceso»), Carga de
+  trabajo con «Reasignar» (en la web se arrastra) y Pagos y comisiones (marcar pagado, con confirmación).
+- **Eliminar cliente** (admin): muestra qué se borra y pide escribir el nombre; borra primero los archivos y luego
+  `delete_client`, como la web.
+- **08 Nuestro trabajo** (simplificada aprobada): lista con filtro, publicar/borrador, ★ en el Inicio (máx. 4), videoteca,
+  orden ↑↓, editar textos y portada (WebP de máx. 2000 px con flutter_image_compress 2.5.1), crear en borrador y eliminar
+  con sus archivos. Videos, galerías, reels y manual en PDF siguen en la web.
+- **09 Planes y precios:** Recibo en consulta (y métodos de pago para el admin), Inicio (prender/apagar testimonios y
+  publicar) y 🔒 Tarifas y pagos (comisión del manager, pagos por pieza y quién cubre cada rol) con las mismas cuentas de
+  la web. El catálogo y las piezas siguen en la web (decisión de Fase 2).
+- **Ícono:** el isotipo sobre crema (assets/icono, flutter_launcher_icons 0.14.4); antes salía el de Flutter.
+- **Probado en emulador con datos reales**, sin tocar nada real: permisos (solo mirar), reasignar ida y vuelta una tarea de
+  prueba, Tarifas (cambiar un % y descartar). Creados y borrados desde la app: una tarea «PRUEBA APP seguimiento», el cliente
+  «PRUEBA APP cliente» (con su proyecto, cotización y pagos de prueba) y un proyecto «PRUEBA APP trabajo» con su portada.
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.
@@ -426,4 +445,4 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 - ✅ Fase 3 · diseño **aprobado** el 2026-11-09 (etiqueta `v0.1-diseno-aprobado`). Sistema oficial en `DESIGN.md`.
 - ✅ Fase 4 · base de la app (etiqueta `v0.2-base`), probada con la cuenta real de Wilmer.
 - ✅ Fase 5 · en vivo (etiqueta `v0.3-sync`, medido < 1 s). La parte web queda en rama local de rakun-web, sin publicar.
-- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos · ✅ Cotizar desde la solicitud · ✅ Dinero del proyecto · ✅ Métricas · ✅ Tarifario. **P2 completo.** Sigue: P3 (edición pesada) y Fase 7 (calidad).
+- ⏭️ Fase 6 · montaje por secciones (P1): ✅ Solicitudes · ✅ Clientes · ✅ Proyectos · ✅ Hoy (sin campañas) · ✅ Agenda · ✅ Parrillas · ✅ Mensajes. **P1 completo** y probado por Wilmer en su teléfono. P2: ✅ Documentos · ✅ Cotizaciones y pagos · ✅ Cotizar desde la solicitud · ✅ Dinero del proyecto · ✅ Métricas · ✅ Tarifario. **P2 completo.** ✅ Equipo · ✅ Seguimiento en Hoy. P3: ✅ Nuestro trabajo · ✅ Planes y precios (Recibo, Inicio, Tarifas) · ✅ Permisos, áreas e invitar · ✅ Eliminar cliente. **Fase 6 completa** (2026-11-28). Sigue: APK de prueba (0.4) y Fase 7 (calidad).

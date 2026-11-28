@@ -85,7 +85,7 @@ Columnas: **Función** · **Tablas / RPC / almacenamiento** · **Permiso** (inte
 | Cotizar desde la solicitud (crea cliente, pasa a "propuesta", abre cotización) | `clients`, `leads`, `quotes` | `$` + `can(proyectos, editar)` | **Igual** (llega con Cotizaciones) | P2 |
 | Eliminar solicitud | `leads` (delete) | `admin` | **Igual**, con confirmación | P1 |
 
-#### 02 · Clientes (`admin.js` → `viewClients`) · ✅ en la app (Fase 6, 2026-11-09) salvo «Eliminar» (P3)
+#### 02 · Clientes (`admin.js` → `viewClients`) · ✅ en la app (Fase 6, 2026-11-09; «Eliminar» con confirmación fuerte el 2026-11-28)
 | Función | Datos | Permiso | Decisión | Prio |
 |---|---|---|---|---|
 | Lista con contacto, ciudad y si tiene acceso al portal | `clients` | `can(clientes)` | **Adaptada**: tarjetas + búsqueda | P1 |
@@ -170,7 +170,7 @@ pago de cada tarea, pago del mes de Redes en un solo paso, pagos y comisiones) t
 para agrupar sale de la fecha de Colombia (la web usa la hora universal, así que un documento subido el 31 a las 8 p. m.
 aparece en el mes siguiente); búsqueda por nombre; confirmación al eliminar con el mismo texto de la web.
 
-#### 08 · Nuestro trabajo (`admin-trabajo.js`)
+#### 08 · Nuestro trabajo (`admin-trabajo.js`) · ✅ en la app 2026-11-28 (simplificada: textos, portada WebP, publicar, ★, videoteca, orden, crear en borrador y eliminar; videos, galerías, reels y PDF en la web)
 | Función | Datos | Permiso | Decisión | Prio |
 |---|---|---|---|---|
 | Lista: orden ↑↓, publicar/borrador, ★ en el Inicio (máx. 4), videoteca | `works` | `can(trabajo, editar)` | **Adaptada** | P3 |
@@ -179,7 +179,7 @@ aparece en el mes siguiente); búsqueda por nombre; confirmación al eliminar co
 | **PDF del manual → una imagen por página** (pdf.js) | Storage `trabajo` | — | **Solo web** (propuesta): convertir PDFs pesados en el teléfono es lento y frágil | — |
 | Eliminar proyecto con todos sus archivos | Storage, `works` | editar | **Igual** | P3 |
 
-#### 09 · Planes y precios (`admin-planes.js`, `admin-pagos.js`, `admin-piezas.js`)
+#### 09 · Planes y precios (`admin-planes.js`, `admin-pagos.js`, `admin-piezas.js`) · ✅ en la app 2026-11-28: Recibo (consulta + métodos de pago para el admin), Inicio (testimonios) y Tarifas y pagos; catálogo y piezas siguen solo web
 | Función | Datos | Permiso | Decisión | Prio |
 |---|---|---|---|---|
 | Editar el catálogo de Redes (planes, carta del club, librería), Web y Producción en borrador y **publicar** | `plan_catalog` | `can(planes, editar)` | **Solo web** (propuesta): son tablas densas que cambian los precios públicos; un error en el celular sale en la página | — |
@@ -188,7 +188,7 @@ aparece en el mes siguiente); búsqueda por nombre; confirmación al eliminar co
 | 🔒 Tarifas y pagos: % del manager, pagos por pieza, quién cubre cada rol | `app_settings.pagos` | `admin` | **Adaptada** | P3 |
 | 🔒 Piezas de cada plan (precios internos, paquetes) | `app_settings.piezas` | `admin` | **Solo web** (propuesta): misma razón que el catálogo | — |
 
-#### 10 · Equipo (`admin.js` → `viewTeam`, `admin-equipo.js`, `admin-entregables.js` → `teamLoad`)
+#### 10 · Equipo (`admin.js` → `viewTeam`, `admin-equipo.js`, `admin-entregables.js` → `teamLoad`) · ✅ en la app 2026-11-28: Personas, área, permisos, invitar, Carga con «Reasignar», Pagos y comisiones (con confirmación); Mensajes en su pantalla
 | Función | Datos | Permiso | Decisión | Prio |
 |---|---|---|---|---|
 | Personas: nombre, área, correo | `profiles` | `can(equipo)` | **Igual** | P1 |
