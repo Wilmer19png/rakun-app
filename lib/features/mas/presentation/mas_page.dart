@@ -37,8 +37,8 @@ class MasPage extends ConsumerWidget {
       for (final k in orden)
         if (!enBarra.contains(k) && infoSecciones[k]!.puedeVer(perfil)) k,
     ];
-    final ahora = mostrar.where((k) => infoSecciones[k]!.prioridad != 'P3').toList();
-    final despues = mostrar.where((k) => infoSecciones[k]!.prioridad == 'P3').toList();
+    final ahora = mostrar.where(seccionesListas.contains).toList();
+    final despues = mostrar.where((k) => !seccionesListas.contains(k)).toList();
 
     return CustomScrollView(slivers: [
       const RkBarraGrande(titulo: 'Más'),
@@ -92,7 +92,7 @@ class MasPage extends ConsumerWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(RkSpace.g, 20, RkSpace.g, 24),
-            child: Text('RAKÜN Studio 0.2 · base', style: RkType.mono12.copyWith(color: c.texto3)),
+            child: Text('RAKÜN Studio 0.4 · prueba', style: RkType.mono12.copyWith(color: c.texto3)),
           ),
         ]),
       ),
