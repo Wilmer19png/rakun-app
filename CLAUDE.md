@@ -37,6 +37,25 @@ Es la fuente de las fases, reglas y puntos `ALTO`.
 - Al diseñar (Fase 3) cargar `.claude/skills/impeccable/reference/android.md`.
 - Hay un repo Git vacío accidental en `C:\Users\wburi\.git` (sin commits ni remoto). No tocar sin permiso de Wilmer.
 
+## PENDIENTES (Wilmer, 2026-11-30: «déjalo en pendientes») · retomar desde aquí
+Rama de trabajo: `fase-7/portal` (subida, SIN fusionar a main). APK: build/app/outputs/flutter-apk/RAKUN-Studio-0.5-prueba.apk.
+De Wilmer:
+1. Probar el APK 0.5 en su teléfono: ícono (ojo sobre noche), entrada con barra, tema claro, Hoy con contadores y
+   secciones numeradas, Proyectos con tarjetas desplegables, y el portal con la cuenta de ejemplo → si todo bien,
+   **fusionar fase-7/portal a main** (incluye demo/profesor-y-portal).
+2. Correo de invitaciones (hoy «Error sending invite email» porque Supabase no tiene SMTP propio): crear contraseña de
+   aplicación en Gmail rakundesigns@gmail.com y ponerla en Supabase → Authentication → Emails → SMTP (smtp.gmail.com:465);
+   pegar plantillas `docs/correos/invitacion.html` (asunto «Tu acceso a RAKÜN») y `recuperar.html` («Cambia tu contraseña
+   de RAKÜN»); probar. Mientras tanto: usar «Enlace». Si un intento fallido dejó el usuario a medias → Auth → Delete user.
+3. Demo para el profesor (datos ya cargados en producción): invitarlo (Más → Equipo → Invitar); cuenta de cliente de
+   ejemplo con `docs/demo/demo_acceso_cliente.sql` (usuario sonrisa.demo@example.com creado a mano con Auto Confirm).
+   Al terminar: borrar ambos usuarios en Auth y correr `docs/demo/demo_limpiar.sql`.
+4. Limpiezas viejas: lead «PRUEBA APP · sincronización» y quizá una foto de prueba en Storage `entregas/`.
+Ideas propuestas, sin decidir: acortar «Seguimiento de campañas» a «Campañas»; menos texto en filas (iniciales en vez de
+«lo revisa X»); más datos al desplegar un proyecto (dinero, próxima grabación).
+Después: Fase 7 (calidad) y Fase 8 (entrega: keystore, APK firmado, guía).
+Nota: el emulador y el servidor del prototipo se cerraron por falta de memoria (no es un fallo); no reabrir sin pedirlo.
+
 ## Estado actual · 2026-11-30 (lo más reciente primero)
 **ESTILO DE BLOQUES EN EL GESTOR (2026-11-30):** Wilmer aprobó la combinación portal+gestor en Hoy y pidió llevarla a todo: RkGrupo(icono:, color:, numero:) dibuja el encabezado de bloque (lib/design_system/bloques.dart); sin ícono queda el mono de siempre (listas de opciones). Hoy con 3 contadores. Tema claro forzado UNA vez para todos (clave rk-tema-claro-2026-11-30 en apariencia.dart).
 **ÍCONO + ENTRADA (2026-11-30):** ícono = solo el ojo sobre noche (tool/icono/generar_icono_test.dart + `dart run flutter_launcher_icons`, inset 0, fondo #010221); entrada con textura de la intro web y barra de carga real (entrada_page.dart, entradaListaProvider es Notifier). Probado en emulador.
