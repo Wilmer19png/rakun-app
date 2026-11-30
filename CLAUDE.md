@@ -38,6 +38,7 @@ Es la fuente de las fases, reglas y puntos `ALTO`.
 - Hay un repo Git vacío accidental en `C:\Users\wburi\.git` (sin commits ni remoto). No tocar sin permiso de Wilmer.
 
 ## Estado actual · 2026-11-30 (lo más reciente primero)
+**ÍCONO + ENTRADA (2026-11-30):** ícono = solo el ojo sobre noche (tool/icono/generar_icono_test.dart + `dart run flutter_launcher_icons`, inset 0, fondo #010221); entrada con textura de la intro web y barra de carga real (entrada_page.dart, entradaListaProvider es Notifier). Probado en emulador.
 **PORTAL MONTADO (rama fase-7/portal, versión 0.5.0+5).** Wilmer escribió «Diseño aprobado» (variante B) y pidió fondo predeterminado claro (hecho: Apariencia.claro por defecto). Cliente → `/portal` (rutas.dart decidirRuta); equipo no entra al portal. lib/features/portal/{domain,data,presentation}. Contacto = wa.me/573504461460 y rakundesigns@gmail.com (los públicos de la web). 235 pruebas OK (goldens portal-*). FALTA: probar con cuenta de cliente real y fusionar a main.
 **Rama `demo/profesor-y-portal` (2026-11-30).** Wilmer pidió: (1) datos de ejemplo + cuenta de profesor «con acceso a todo»;
 eligió **en PRODUCCIÓN** (se le advirtió que el profesor verá clientes y dinero reales). `docs/demo/`: demo_datos.sql (solo inserts,

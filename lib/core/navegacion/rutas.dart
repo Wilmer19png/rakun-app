@@ -40,11 +40,15 @@ import '../permisos/permisos.dart';
 import '../supabase/sesion.dart';
 import 'shell.dart';
 
-/// La entrada dura menos de 1,5 s (DESIGN.md §8): se queda al menos lo que tarda el ojo en abrir.
-final entradaListaProvider = FutureProvider<bool>((ref) async {
-  await Future<void>.delayed(const Duration(milliseconds: 1100));
-  return true;
-});
+/// La entrada (Wilmer, 2026-11-30: ojo con la textura de la intro web y barra de carga) avisa
+/// cuando su barra llega al 100 %; la barra solo llega ahí cuando de verdad cargó lo necesario.
+class EntradaLista extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void listo() => state = true;
+}
+
+final entradaListaProvider = NotifierProvider<EntradaLista, bool>(EntradaLista.new);
 
 /// Ruta de cada destino de la barra inferior.
 const rutaDe = <Destino, String>{
@@ -101,7 +105,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final sesion = ref.read(sesionProvider);
       return decidirRuta(
         ubicacion: state.matchedLocation,
-        entradaLista: ref.read(entradaListaProvider).value ?? false,
+        entradaLista: ref.read(entradaListaProvider),
         sesion: sesion,
         haySesion: sesion.value != null,
         perfil: ref.read(perfilProvider),

@@ -464,6 +464,17 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   lógica, 8 casos de rutas del cliente y `test/visual/portal_test.dart` con 18 capturas del portal en los dos temas).
 - **Falta:** probarlo con una cuenta de cliente real (ver `docs/demo/LEEME.md`, punto 4) en el teléfono.
 
+### 2026-11-30 · Ícono negro con el ojo y entrada con barra de carga (rama fase-7/portal)
+- **Ícono:** solo el ojo de la app sobre la noche (#010221). Se genera con el mismo componente del ojo:
+  `flutter test tool/icono/generar_icono_test.dart` y luego `dart run flutter_launcher_icons`
+  (`adaptive_icon_foreground_inset: 0`, porque el margen de 16 % que pone el paquete achicaba el ojo).
+- **Entrada:** el ojo sobre la textura de la intro web (grano y polvo que hierve) y la barra de carga de la web con sus
+  mensajes. La barra solo llega al 100 % cuando cargaron la sesión, el perfil y la primera pantalla (Hoy o el portal), así que
+  al entrar ya no aparece la lista «cargando».
+- **Comprobado en el emulador** (Pixel_10) con la cuenta de Wilmer: ícono en la pantalla de inicio, entrada con «Listo,
+  bajemos 090 %» y Hoy con sus datos al terminar. 241 pruebas OK. Nota: la versión de prueba (debug) tarda ~10 s en mostrar
+  la primera pantalla en el emulador; la versión final es mucho más rápida.
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.
