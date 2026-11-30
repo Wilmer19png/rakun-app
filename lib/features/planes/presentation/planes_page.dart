@@ -146,7 +146,7 @@ class _Recibo extends StatelessWidget {
         dato('Ciudad', r['city']),
         dato('WhatsApp de contacto', r['whatsapp']),
         if (metodos != null) ...[
-          RkGrupo('Métodos de pago 🔒', cuenta: metodos.length),
+          RkGrupo('Métodos de pago 🔒', cuenta: metodos.length, icono: Symbols.account_balance_sharp, color: RkColors.amarillo),
           const SizedBox(height: 8),
           if (metodos.isEmpty) Text('Ninguno con datos.', style: RkType.body.copyWith(color: c.texto3)),
           for (final (n, v) in metodos)

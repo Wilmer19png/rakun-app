@@ -82,7 +82,7 @@ class _DocumentosPageState extends ConsumerState<DocumentosPage> {
     for (var i = 0; i < lista.length; i++) {
       final d = lista[i];
       if (porMes && (i == 0 || lista[i - 1].mes != d.mes)) {
-        filas.add(RkGrupo(nombreMes(d.mes), cuenta: lista.where((x) => x.mes == d.mes).length));
+        filas.add(RkGrupo(nombreMes(d.mes), cuenta: lista.where((x) => x.mes == d.mes).length, icono: Symbols.folder_open_sharp));
       }
       filas.add(_Fila(d: d, datos: v, editar: editar));
     }

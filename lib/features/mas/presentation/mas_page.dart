@@ -62,7 +62,7 @@ class MasPage extends ConsumerWidget {
                 style: RkType.small.copyWith(color: c.texto3),
               ),
             ),
-          const RkGrupo('Cuenta'),
+          const RkGrupo('Cuenta', icono: Symbols.person_sharp, color: RkColors.rosa),
           const SelectorApariencia(),
           RkFila(titulo: 'Cambiar contraseña', final_: Padding(padding: const EdgeInsets.only(right: 12), child: Icon(Symbols.password_sharp, color: c.texto3)), onTap: () => cambiarClaveHoja(context, ref)),
           RkFila(

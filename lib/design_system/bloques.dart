@@ -28,8 +28,9 @@ class CuadroIcono extends StatelessWidget {
 
 /* ---------- encabezado numerado de bloque (01 · Te toca) ---------- */
 class EncabezadoBloque extends StatelessWidget {
-  const EncabezadoBloque({super.key, required this.numero, required this.titulo, required this.icono, required this.color, this.cuenta, this.accion, this.onAccion});
-  final String numero, titulo;
+  const EncabezadoBloque({super.key, this.numero, required this.titulo, required this.icono, required this.color, this.cuenta, this.accion, this.onAccion});
+  final String? numero; // null: sin número (secciones que no son una secuencia, p. ej. días)
+  final String titulo;
   final IconData icono;
   final Color color;
   final int? cuenta;
@@ -45,8 +46,10 @@ class EncabezadoBloque extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(RkSpace.g, 20, RkSpace.g - 4, 14),
         child: Row(children: [
           CuadroIcono(icono, color: color, lado: 32, tam: 20),
+          if (numero != null) ...[
           const SizedBox(width: 10),
-          Text(numero, style: RkType.mono12.copyWith(fontWeight: FontWeight.w600, color: c.esClaro ? c.texto : RkColors.rosa)),
+          Text(numero!, style: RkType.mono12.copyWith(fontWeight: FontWeight.w600, color: c.esClaro ? c.texto : RkColors.rosa)),
+          ],
           const SizedBox(width: 10),
           Expanded(child: Text(mayus(titulo), style: RkType.display(24, height: .95).copyWith(color: c.texto))),
           if (accion != null)
@@ -94,8 +97,8 @@ class Bloque extends StatelessWidget {
 
 /// Encabezado de bloque para listas largas (gestor): línea arriba, aire y una línea abajo que abre la lista.
 class EncabezadoSeccion extends StatelessWidget {
-  const EncabezadoSeccion({super.key, required this.numero, required this.titulo, required this.icono, required this.color, this.cuenta, this.accion, this.onAccion});
-  final int numero;
+  const EncabezadoSeccion({super.key, this.numero, required this.titulo, required this.icono, required this.color, this.cuenta, this.accion, this.onAccion});
+  final int? numero;
   final String titulo;
   final IconData icono;
   final Color color;
@@ -110,7 +113,7 @@ class EncabezadoSeccion extends StatelessWidget {
       margin: const EdgeInsets.only(top: 12),
       decoration: BoxDecoration(border: Border(top: BorderSide(color: c.linea2), bottom: BorderSide(color: c.linea))),
       child: EncabezadoBloque(
-        numero: numero.toString().padLeft(2, '0'),
+        numero: numero?.toString().padLeft(2, '0'),
         titulo: titulo,
         icono: icono,
         color: color,

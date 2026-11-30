@@ -212,7 +212,7 @@ class _FichaProyectoPageState extends ConsumerState<FichaProyectoPage> {
           if (_dinero && veDinero(perfil))
             DineroProyecto(proyectoId: p.id)
           else ...[
-          RkGrupo('Entregables', cuenta: entregables.length),
+          RkGrupo('Entregables', cuenta: entregables.length, icono: Symbols.inventory_2_sharp, color: RkColors.azul),
           if (entAsync.hasError && entAsync.value == null)
             RkError(mensaje: textoDeError(entAsync.error), onReintentar: () => ref.invalidate(entregablesProvider(widget.id)))
           else if (entAsync.value == null)

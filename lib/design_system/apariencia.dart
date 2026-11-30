@@ -20,9 +20,19 @@ enum Apariencia {
 class AparienciaNotifier extends Notifier<Apariencia> {
   static const _clave = 'rk-tema';
 
+  /// Cambio único (Wilmer, 2026-11-30: «que quede predeterminado en color claro»): quien tenía
+  /// guardado otro tema pasa a claro UNA vez; después se respeta lo que cada quien elija.
+  static const _pasoAClaro = 'rk-tema-claro-2026-11-30';
+
   @override
   Apariencia build() {
-    final guardada = ref.watch(prefsProvider).getString(_clave);
+    final prefs = ref.watch(prefsProvider);
+    if (prefs.getBool(_pasoAClaro) != true) {
+      prefs.setString(_clave, Apariencia.claro.clave);
+      prefs.setBool(_pasoAClaro, true);
+      return Apariencia.claro;
+    }
+    final guardada = prefs.getString(_clave);
     return Apariencia.values.firstWhere((a) => a.clave == guardada, orElse: () => Apariencia.claro);
   }
 

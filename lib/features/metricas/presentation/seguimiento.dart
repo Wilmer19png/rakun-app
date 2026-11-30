@@ -50,7 +50,7 @@ class _SeguimientoCampanaState extends ConsumerState<SeguimientoCampana> {
       filas.where((r) => grupoDe(r.f, r.due) == k),
       (a, b) => (a.due?.millisecondsSinceEpoch ?? 1 << 52).compareTo(b.due?.millisecondsSinceEpoch ?? 1 << 52),
     );
-    Widget titulo(String t, int n, {bool urgente = false}) => n == 0 ? const SizedBox.shrink() : RkGrupo(t, cuenta: n, urgente: urgente);
+    Widget titulo(String t, int n, {bool urgente = false}) => n == 0 ? const SizedBox.shrink() : RkGrupo(t, cuenta: n, urgente: urgente, icono: urgente ? Symbols.warning_sharp : Symbols.task_alt_sharp, color: urgente ? RkColors.rosa : RkColors.lila);
     final hechas = grupo('hechas');
 
     return Column(

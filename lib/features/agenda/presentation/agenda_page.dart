@@ -93,11 +93,11 @@ class _AgendaPageState extends ConsumerState<AgendaPage> {
           ]),
         ),
       if (pedidas.isNotEmpty) ...[
-        RkGrupo('Pedidas por clientes', cuenta: pedidas.length, urgente: true),
+        RkGrupo('Pedidas por clientes', cuenta: pedidas.length, urgente: true, icono: Symbols.inbox_sharp, color: RkColors.rosa),
         for (final m in pedidas) FilaPedida(m: m, cliente: cliente(m.clienteId), onConfirmar: editar ? () => mostrarProgramar(context, reunion: m) : null),
       ],
       for (final (dia, lista) in dias) ...[
-        RkGrupo(dia),
+        RkGrupo(dia, icono: dia.startsWith('Hoy') ? Symbols.today_sharp : Symbols.event_sharp, color: dia.startsWith('Hoy') ? RkColors.amarillo : RkColors.azul),
         for (final e in lista)
           e.g != null
               ? FilaGrabacion(g: e.g!, cliente: cliente(e.g!.clienteId))
@@ -109,7 +109,7 @@ class _AgendaPageState extends ConsumerState<AgendaPage> {
                 ),
       ],
       if (sinFecha.isNotEmpty) ...[
-        const RkGrupo('Sin fecha'),
+        const RkGrupo('Sin fecha', icono: Symbols.event_busy_sharp),
         for (final m in sinFecha)
           FilaReunion(m: m, cliente: cliente(m.clienteId), onTap: editar ? () => mostrarProgramar(context, reunion: m) : null),
       ],

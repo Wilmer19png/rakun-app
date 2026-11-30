@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -192,7 +193,7 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
               ),
           ]),
         ),
-      RkGrupo('Lo que gana cada quien por tarea${r.mensual ? ' · este mes' : ''}'),
+      RkGrupo('Lo que gana cada quien por tarea${r.mensual ? ' · este mes' : ''}', icono: Symbols.groups_sharp, color: RkColors.azul),
       if (d.tareas.isEmpty) Padding(padding: const EdgeInsets.all(RkSpace.g), child: Text('Aún no hay entregables.', style: RkType.body.copyWith(color: c.texto2))),
       for (final t in d.tareas)
         Opacity(
@@ -219,12 +220,12 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
         ),
       if (_msg != null) Padding(padding: const EdgeInsets.fromLTRB(RkSpace.g, 8, RkSpace.g, 0), child: Text(_msg!, style: RkType.mono11.copyWith(color: c.texto3))),
       if (d.quote != null) ...[
-        RkGrupo('Pagos del cliente', cuenta: d.pagos.length),
+        RkGrupo('Pagos del cliente', cuenta: d.pagos.length, icono: Symbols.payments_sharp, color: RkColors.amarillo),
         if (d.pagos.isEmpty) Padding(padding: const EdgeInsets.all(RkSpace.g), child: Text('Sin pagos registrados.', style: RkType.body.copyWith(color: c.texto2))),
         for (final x in d.pagos)
           _Ref(izq: [_diaLargo('${x['paid_on']}'), '${x['method']}', if (jsVerdad(x['note'])) '${x['note']}'].join(' · '), der: pesos(n0(x['amount']))),
         if (d.comisiones.isNotEmpty) ...[
-          RkGrupo('Comisiones de ${nombre(d.comisiones.first['manager_id'] as String?)}'),
+          RkGrupo('Comisiones de ${nombre(d.comisiones.first['manager_id'] as String?)}', icono: Symbols.percent_sharp, color: RkColors.lila),
           for (final m in d.comisiones)
             _Ref(
               izq: [

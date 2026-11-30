@@ -215,7 +215,7 @@ class _Resumen extends StatelessWidget {
             ],
           ),
         ),
-        RkGrupo('Resultados por semana'),
+        RkGrupo('Resultados por semana', icono: Symbols.bar_chart_sharp, color: RkColors.azul, numero: 1),
         if (semanas.isEmpty)
           Padding(
             padding: const EdgeInsets.all(RkSpace.g),
@@ -257,7 +257,7 @@ class _Resumen extends StatelessWidget {
               ),
             ),
           ),
-        RkGrupo('Anuncios con mejor resultado'),
+        RkGrupo('Anuncios con mejor resultado', icono: Symbols.star_sharp, color: RkColors.amarillo, numero: 2),
         if (mapas(s['ads']).isEmpty)
           Padding(
             padding: const EdgeInsets.all(RkSpace.g),
