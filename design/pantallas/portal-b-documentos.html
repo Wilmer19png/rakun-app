@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal B · Documentos · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<link rel="stylesheet" href="../proto/portal-b.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-b-documentos" data-nav="b-docs">
+<header class="top top--large">
+  <div class="top__row"><span class="top__sp"></span></div>
+  <h1 class="top__title">Documentos</h1>
+</header>
+<main class="main">
+  <div class="vb-folders" data-single style="padding-top:12px" role="group" aria-label="Carpeta">
+    <button class="vb-folder" type="button" aria-pressed="true"><span class="ic">apps</span><b>Todo</b><small>4</small></button>
+    <button class="vb-folder" type="button" aria-pressed="false"><span class="ic">contract</span><b>Contratos</b><small>1</small></button>
+    <button class="vb-folder" type="button" aria-pressed="false"><span class="ic">lightbulb</span><b>Estrategias</b><small>1</small></button>
+    <button class="vb-folder" type="button" aria-pressed="false"><span class="ic">edit_note</span><b>Guiones</b><small>1</small></button>
+    <button class="vb-folder" type="button" aria-pressed="false"><span class="ic">photo_library</span><b>Tu material</b><small>1</small></button>
+    <button class="vb-folder" type="button" aria-pressed="false"><span class="ic">receipt_long</span><b>Recibos</b><small>0</small></button>
+  </div>
+  <div data-region>
+    <h2 class="vb-sec">Recientes</h2>
+    <div style="border-top:1px solid var(--line)">
+      <a class="vb-file" href="#"><span class="vb-file__i" style="--c:var(--yellow)"><span class="ic">edit_note</span></span><span class="vb-file__t"><b>Guiones · semana 2</b><span class="vb-st vb-st--pink"><span class="ic">hourglass_top</span>por aprobar</span></span><span class="ic dimmer">open_in_new</span></a>
+      <a class="vb-file" href="#"><span class="vb-file__i" style="--c:var(--blue)"><span class="ic">image</span></span><span class="vb-file__t"><b>Fotos del consultorio</b><span class="vb-st vb-st--ok"><span class="ic">check</span>recibido</span></span><span class="ic dimmer">download</span></a>
+      <a class="vb-file" href="#"><span class="vb-file__i" style="--c:var(--mist)"><span class="ic">lightbulb</span></span><span class="vb-file__t"><b>Estrategia · mes 1</b><span class="vb-st vb-st--ok"><span class="ic">check</span>aprobado</span></span><span class="ic dimmer">open_in_new</span></a>
+      <a class="vb-file" href="#"><span class="vb-file__i" style="--c:var(--pink)"><span class="ic">contract</span></span><span class="vb-file__t"><b>Contrato · Redes 2026</b><span class="vb-st vb-st--ok"><span class="ic">verified</span>firmado</span></span><span class="ic dimmer">download</span></a>
+    </div>
+    <p class="mono dimmer pad" style="padding-top:16px"><span class="ic ic--sm" style="vertical-align:-3px">lock</span> Privado: solo tú y RAKÜN.</p>
+    <div class="end"></div>
+  </div>
+</main>
+<button class="fab" type="button" data-open="subir" aria-label="Enviar material" data-write><span class="ic">add</span></button>
+
+<section class="sheet" id="subir" role="dialog" aria-modal="true" aria-labelledby="su-t">
+  <div class="sheet__grab"></div>
+  <div class="sheet__h"><h2 class="sheet__t" id="su-t">Envíanos material</h2><button class="ib" type="button" data-close aria-label="Cerrar"><span class="ic">close</span></button></div>
+  <div class="sheet__b">
+    <div class="vb-pick">
+      <button type="button" style="--c:var(--pink)"><span class="ic">photo_camera</span>Foto</button>
+      <button type="button" style="--c:var(--yellow)"><span class="ic">photo_library</span>Galería</button>
+      <button type="button" style="--c:var(--blue)"><span class="ic">folder</span>Archivo</button>
+    </div>
+    <button class="btn btn--line btn--block" type="button" style="margin-bottom:16px"><span class="ic ic--sm">link</span>Pegar un enlace</button>
+    <label class="f"><span>¿Qué es? *</span><input class="in" maxlength="200" placeholder="Fotos del consultorio"></label>
+    <p class="help">Hasta 25 MB. Videos pesados: mejor un enlace.</p>
+  </div>
+  <div class="sheet__f"><button class="btn btn--block" type="button" data-write data-snack="Material enviado · el equipo ya lo ve">Enviar</button></div>
+</section>
+<script type="module" src="../proto/app.js"></script>
+<script>
+  // carpetas: una sola activa
+  document.querySelectorAll('.vb-folder').forEach((b, _, all) => b.addEventListener('click', () => all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))));
+</script>
+</body>
+</html>

@@ -21,7 +21,7 @@ const PERMS = {
   editor: { pendientes: E, equipo: V },
   camara: { pendientes: E, grabaciones: V, equipo: V },
 };
-const NAME = { admin: 'Wilmer', manager: 'Santiago', directora: 'Mariana', editor: 'Alexander', camara: 'Sofía', cliente: 'Laura' };
+const NAME = { admin: 'Wilmer', manager: 'Santiago', directora: 'Mariana', editor: 'Alexander', camara: 'Sofía', cliente: 'Laura', 'cliente-b': 'Laura' };
 const can = (s) => { const p = PERMS[ROL]; if (s === 'pendientes') return true; if (p === null || p === undefined) return true; return p[s] === 'ver' || p[s] === 'editar'; };
 
 /* Regla de la barra (design/MAPA_NAVEGACION.md §3) */
@@ -44,13 +44,20 @@ Object.assign(DEST, {
   'p-agenda': ['Agenda', 'calendar_month', 'portal-agenda.html'],
   'p-docs': ['Documentos', 'folder_open', 'portal-documentos.html'],
   'p-cuenta': ['Cuenta', 'person', 'portal-cuenta.html'],
+  // variante B (más gráfica)
+  'b-inicio': ['Inicio', 'home', 'portal-b-inicio.html'],
+  'b-parrilla': ['Parrilla', 'grid_view', 'portal-b-parrilla.html'],
+  'b-agenda': ['Agenda', 'calendar_month', 'portal-b-agenda.html'],
+  'b-docs': ['Documentos', 'folder_open', 'portal-b-documentos.html'],
+  'b-cuenta': ['Cuenta', 'person', 'portal-b-cuenta.html'],
 });
 export function navFor() {
   if (ROL === 'cliente') return ['p-inicio', 'p-parrilla', 'p-agenda', 'p-docs', 'p-cuenta'];
+  if (ROL === 'cliente-b') return ['b-inicio', 'b-parrilla', 'b-agenda', 'b-docs', 'b-cuenta'];
   const mid = PRIORITY.filter((k) => DEST[k][3]()).slice(0, 3);
   return ['hoy', ...ORDER.filter((k) => mid.includes(k)), 'mas'];
 }
-const BADGE = { hoy: 6, solicitudes: 2, agenda: 1, mensajes: 1, 'p-parrilla': 1 };
+const BADGE = { hoy: 6, solicitudes: 2, agenda: 1, mensajes: 1, 'p-parrilla': 1, 'b-parrilla': 1 };
 
 /* enlaces internos conservan el rol */
 function keepRole(href) {

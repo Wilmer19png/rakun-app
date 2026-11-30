@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal B · Inicio · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<link rel="stylesheet" href="../proto/portal-b.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-b-inicio" data-nav="b-inicio">
+<main class="main" id="main">
+  <section class="hello" aria-labelledby="hola">
+    <div class="hello__top">
+      <p class="hello__date">Dom 9 nov · <b>Tu portal</b></p>
+      <span data-eye-box><svg class="hello__eye" data-eye="eye-portal" data-eye-explore></svg></span>
+    </div>
+    <h1 class="hello__t" id="hola">Hola, <em data-name>Laura</em>.</h1>
+  </section>
+
+  <div data-region data-live="2 piezas nuevas para aprobar">
+    <h2 class="vb-sec">Te toca <small>2</small></h2>
+    <div class="vb-tiles">
+      <a class="vb-tile" style="--c:var(--pink)" href="portal-b-parrilla.html?hoja=pieza">
+        <span class="ic">thumb_up</span>
+        <span><b>Aprobar</b><span class="k">1 reel · mar 11</span></span>
+      </a>
+      <a class="vb-tile" style="--c:var(--yellow)" href="portal-b-grabacion.html">
+        <span class="ic">event_available</span>
+        <span><b>Confirmar</b><span class="k">grabación · sáb 15</span></span>
+      </a>
+    </div>
+
+    <h2 class="vb-sec">Tus proyectos <small>2</small></h2>
+    <section class="vb-proj" aria-label="Redes, Clínica Dental: etapa 2 de 6, Guiones">
+      <div class="vb-proj__h">
+        <div><span class="w w--marca">Redes</span><h3 class="vb-proj__t">Clínica Dental</h3></div>
+        <span class="vb-big">2<small>/6</small></span>
+      </div>
+      <div class="vb-steps" style="--n:6" aria-hidden="true">
+        <div class="vb-step is-done"><i><span class="ic">lightbulb</span></i><span>Estrategia</span></div>
+        <div class="vb-step is-now"><i><span class="ic">edit_note</span></i><span>Guiones</span></div>
+        <div class="vb-step"><i><span class="ic">videocam</span></i><span>Grabación</span></div>
+        <div class="vb-step"><i><span class="ic">movie_edit</span></i><span>Edición</span></div>
+        <div class="vb-step"><i><span class="ic">rate_review</span></i><span>Revisión</span></div>
+        <div class="vb-step"><i><span class="ic">send</span></i><span>Publicar</span></div>
+      </div>
+      <p class="vb-now">Ahora <b>Guiones</b></p>
+      <p class="vb-eta"><span class="ic">flag</span>Entrega · 18 ene</p>
+    </section>
+    <section class="vb-proj" aria-label="Producción, Video de apertura: etapa 2 de 3, Rodaje">
+      <div class="vb-proj__h">
+        <div><span class="w w--prod">Producción</span><h3 class="vb-proj__t">Video de apertura</h3></div>
+        <span class="vb-big">2<small>/3</small></span>
+      </div>
+      <div class="vb-steps" style="--n:3" aria-hidden="true">
+        <div class="vb-step is-done"><i><span class="ic">checklist</span></i><span>Preproducción</span></div>
+        <div class="vb-step is-now"><i><span class="ic">videocam</span></i><span>Rodaje</span></div>
+        <div class="vb-step"><i><span class="ic">movie_edit</span></i><span>Postproducción</span></div>
+      </div>
+      <p class="vb-now">Ahora <b>Rodaje</b></p>
+    </section>
+
+    <h2 class="vb-sec">Lo próximo</h2>
+    <a class="vb-ev" href="portal-b-agenda.html" style="border-top:1px solid var(--line)">
+      <span class="vb-date"><b>10</b><span>nov</span></span>
+      <span class="vb-ev__m"><span class="vb-ev__t">Revisión de la parrilla</span><span class="vb-ev__s"><span><span class="ic">schedule</span>3:00 p. m.</span><span><span class="ic">videocam</span>Meet</span></span></span>
+      <span class="vb-ev__go" aria-hidden="true"><span class="ic">open_in_new</span></span>
+    </a>
+    <a class="vb-ev" href="portal-b-grabacion.html">
+      <span class="vb-date vb-date--pink"><b>15</b><span>nov</span></span>
+      <span class="vb-ev__m"><span class="vb-ev__t">Grabación</span><span class="vb-ev__s"><span><span class="ic">schedule</span>9:00 a. m.</span><span><span class="ic">location_on</span>Consultorio</span></span></span>
+      <span class="vb-ev__go" aria-hidden="true"><span class="ic">near_me</span></span>
+    </a>
+
+    <div class="vb-tiles" style="margin-top:24px">
+      <a class="vb-tile vb-tile--line" href="portal-b-agenda.html?hoja=pedir" style="grid-column:1/-1;min-height:0;grid-template-columns:auto 1fr;align-items:center">
+        <span class="ic" style="color:var(--pink)">forum</span><span><b style="font-size:22px">¿Hablamos?</b><span class="k" style="color:var(--mist)">Pide una reunión de 15 min</span></span>
+      </a>
+    </div>
+    <div class="end"></div>
+  </div>
+  <template data-empty>
+    <div class="empty"><svg class="empty__eye" data-eye="eye-vacio" data-eye-explore></svg><p class="empty__t">Estamos preparando <em>tu tablero.</em></p><p>Muy pronto vas a ver aquí tu proyecto, tu parrilla y tus grabaciones.</p></div>
+  </template>
+</main>
+<script type="module" src="../proto/app.js"></script>
+</body>
+</html>

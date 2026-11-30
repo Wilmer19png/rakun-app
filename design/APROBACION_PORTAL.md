@@ -10,6 +10,21 @@ hasta que Wilmer escriba `DISEÑO APROBADO` para el portal.**
 Cómo abrirlo: doble clic en `design/ABRIR-PROTOTIPO.cmd` → sección **Portal del cliente**.
 Capturas: `design/capturas/{oscuro,claro}/{360x800,390x844}/P*.png`.
 
+## Dos variantes
+
+- **A · sobria** (`portal-*.html`, capturas `P*`): listas y frases, como el gestor.
+- **B · más gráfica** (`portal-b-*.html`, capturas `Q*`), pedida por Wilmer el 2026-11-30 («mucho texto confunde»):
+  fichas grandes de color con ícono para lo que el cliente debe hacer, etapas del proyecto como íconos con
+  «2/6» gigante, la parrilla como muro de piezas (color por formato e ícono de estado), fechas en bloque de
+  calendario, «Ten listo» como fichas que se tocan para marcar, carpetas con ícono, y botones de decisión grandes
+  (Aprobar / Cambiar algo) con atajos de cambio (texto, música, logo, fecha).
+  Mismo sistema: radio 0, sin sombras ni degradados, Knuckle Down, colores de mundo y los colores de formato de la web.
+  Lo nuevo frente a `DESIGN.md`: en el portal la marca «grita» también en el contenido (el cliente no es un usuario
+  de trabajo diario); por eso B solo aplica al portal, no al gestor.
+  Los datos son los mismos de la matriz de abajo; los atajos de cambio solo escriben en la nota (`client_note`).
+
+Wilmer elige A o B (o una mezcla, pantalla por pantalla).
+
 ## Navegación
 
 Barra inferior fija de 5 destinos (el cliente no tiene permisos variables):

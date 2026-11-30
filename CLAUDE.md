@@ -43,7 +43,7 @@ eligió **en PRODUCCIÓN** (se le advirtió que el profesor verá clientes y din
 «PRUEBA APP DEMO», sin pagos/comisiones, re-ejecutable, cotizaciones DEMO-001/002, 4 leads → 4 avisos WhatsApp), demo_limpiar.sql,
 LEEME.md. Probado en PGlite con schema+fase2..20 (scratchpad, se pierde). PENDIENTE: Wilmer corre demo_datos.sql e invita al profesor
 (Más → Equipo → Invitar = equipo con perms null). No hay botón para quitar a alguien del equipo: Supabase → Auth → Delete user.
-(2) **Portal del cliente en la app** («indispensable»; antes fuera de alcance). Prototipo: design/pantallas/portal-*.html (6) con
+(2) **Portal del cliente en la app** · variantes A (portal-*.html) y B más gráfica (portal-b-*.html, proto/portal-b.css, `?rol=cliente-b`, capturas Q*); Wilmer CORRIÓ demo_datos.sql 2026-11-30; («indispensable»; antes fuera de alcance). Prototipo: design/pantallas/portal-*.html (6) con
 `?rol=cliente` (barra Inicio·Parrilla·Agenda·Documentos·Cuenta), galería «Portal del cliente», capturas P*.png,
 matriz y lista en `design/APROBACION_PORTAL.md`. **ALTO: esperar `DISEÑO APROBADO` del portal** antes de Flutter.
 Pendiente de Wilmer: WhatsApp/correo de contacto en Cuenta. Cliente no ve posts borrador/lista (RLS). Sin SQL nuevo.

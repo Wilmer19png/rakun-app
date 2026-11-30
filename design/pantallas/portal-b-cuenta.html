@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal B · Cuenta · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<link rel="stylesheet" href="../proto/portal-b.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-b-cuenta" data-nav="b-cuenta">
+<main class="main">
+  <section class="pad" style="display:grid;justify-items:center;gap:10px;padding-top:32px;padding-bottom:24px;text-align:center">
+    <span class="av" style="--ac:var(--yellow);width:88px;height:88px;font-size:26px">LG</span>
+    <h1 class="kd" style="font-size:36px;margin:0"><span data-name>Laura</span> Gómez</h1>
+    <p class="mono dim" style="margin:0">Clínica Dental Sonrisa</p>
+  </section>
+
+  <h2 class="vb-sec">Escríbenos</h2>
+  <div class="vb-tiles" style="grid-template-columns:repeat(3,1fr)">
+    <a class="vb-tile" style="--c:var(--pink);min-height:104px;justify-items:center;text-align:center" href="https://wa.me/570000000000"><span class="ic">chat</span><span class="k">WhatsApp</span></a>
+    <a class="vb-tile" style="--c:var(--yellow);min-height:104px;justify-items:center;text-align:center" href="mailto:ejemplo@ejemplo.com"><span class="ic">mail</span><span class="k">Correo</span></a>
+    <a class="vb-tile" style="--c:var(--blue);min-height:104px;justify-items:center;text-align:center" href="portal-b-agenda.html?hoja=pedir"><span class="ic">videocam</span><span class="k">Reunión</span></a>
+  </div>
+
+  <h2 class="vb-sec">A cargo</h2>
+  <div class="vb-crew"><span><span class="av" style="--ac:var(--yellow)">MH</span>Mariana</span></div>
+
+  <h2 class="vb-sec">Apariencia</h2>
+  <div class="pad" style="padding-bottom:16px">
+    <div class="seg" id="tema" role="group" aria-label="Apariencia" style="grid-template-columns:1fr 1fr 1fr;margin:0">
+      <button type="button" aria-pressed="true" data-tema="oscuro"><span class="ic ic--sm">dark_mode</span>Oscuro</button>
+      <button type="button" aria-pressed="false" data-tema="claro"><span class="ic ic--sm">light_mode</span>Claro</button>
+      <button type="button" aria-pressed="false" data-tema="sistema"><span class="ic ic--sm">smartphone</span>Teléfono</button>
+    </div>
+  </div>
+  <div class="list">
+    <button class="row" type="button"><span class="row__t">Cambiar contraseña</span><span class="ic dimmer" style="padding-right:12px">password</span></button>
+    <a class="row" href="login.html"><span class="row__t pk">Salir</span><span class="ic pk" style="padding-right:12px">logout</span></a>
+  </div>
+  <div class="end"></div>
+</main>
+<script type="module" src="../proto/app.js"></script>
+</body>
+</html>

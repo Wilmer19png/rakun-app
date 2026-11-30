@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal B · Agenda · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<link rel="stylesheet" href="../proto/portal-b.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-b-agenda" data-nav="b-agenda">
+<header class="top top--large">
+  <div class="top__row"><span class="top__sp"></span><button class="ib" type="button" aria-label="Ver anteriores"><span class="ic">history</span></button></div>
+  <h1 class="top__title">Agenda</h1>
+</header>
+<main class="main">
+  <div data-region data-live="Te agendamos una reunión">
+    <div class="vb-tiles" style="padding-top:12px">
+      <div class="vb-tile" style="--c:var(--yellow);min-height:0;gap:6px"><span class="ic" style="font-size:30px">videocam</span><span><b class="vb-n">1</b><span class="k">grabación</span></span></div>
+      <div class="vb-tile" style="--c:var(--blue);min-height:0;gap:6px"><span class="ic" style="font-size:30px">groups</span><span><b class="vb-n">1</b><span class="k">reunión</span></span></div>
+    </div>
+
+    <h2 class="vb-sec">Noviembre</h2>
+    <div style="border-top:1px solid var(--line)">
+      <div class="vb-ev">
+        <span class="vb-date" style="background:var(--blue);color:var(--on-color)"><b>10</b><span>lun</span></span>
+        <span class="vb-ev__m"><span class="vb-ev__t">Revisión de la parrilla</span><span class="vb-ev__s"><span><span class="ic">schedule</span>3:00 p. m.</span><span><span class="ic">timer</span>30 min</span><span><span class="av av--sm" style="--ac:var(--yellow);width:20px;height:20px;font-size:10px">MH</span></span></span></span>
+        <a class="vb-ev__go" href="https://meet.google.com" aria-label="Entrar a la reunión"><span class="ic">videocam</span></a>
+      </div>
+      <a class="vb-ev" href="portal-b-grabacion.html">
+        <span class="vb-date" style="background:var(--yellow);color:var(--on-color)"><b>15</b><span>sáb</span></span>
+        <span class="vb-ev__m"><span class="vb-ev__t">Grabación · Consultorio</span><span class="vb-ev__s"><span><span class="ic">schedule</span>9:00 a. m.</span><span><span class="ic">timer</span>3 h</span><span class="pk"><span class="ic">help</span>confírmanos</span></span></span>
+        <span class="ic dimmer" style="font-size:28px">chevron_right</span>
+      </a>
+    </div>
+
+    <h2 class="vb-sec">Pediste <small>1</small></h2>
+    <div class="vb-ev" style="border-top:1px solid var(--line)">
+      <span class="vb-date" style="background:none;color:var(--mist);box-shadow:inset 0 0 0 1px var(--line-2)"><b>?</b><span>fecha</span></span>
+      <span class="vb-ev__m"><span class="vb-ev__t">Dudas sobre la música</span><span class="vb-ev__s"><span><span class="ic">hourglass_top</span>te confirmamos pronto</span></span></span>
+    </div>
+    <div class="end"></div>
+  </div>
+  <template data-empty>
+    <div class="empty"><svg class="empty__eye" data-eye="eye-vacio" data-eye-explore></svg><p class="empty__t">Agenda <em>libre.</em></p><p>Cuando agendemos algo, aparece aquí.</p></div>
+  </template>
+</main>
+<button class="fab" type="button" data-open="pedir" aria-label="Pedir una reunión" data-write><span class="ic">add</span></button>
+
+<section class="sheet" id="pedir" role="dialog" aria-modal="true" aria-labelledby="pd-t">
+  <div class="sheet__grab"></div>
+  <div class="sheet__h"><h2 class="sheet__t" id="pd-t">¿Hablamos?</h2><button class="ib" type="button" data-close aria-label="Cerrar"><span class="ic">close</span></button></div>
+  <div class="sheet__b">
+    <div class="vb-pick" style="grid-template-columns:1fr 1fr">
+      <button type="button" style="--c:var(--pink)"><span class="ic">calendar_month</span>Elegir horario</button>
+      <button type="button" style="--c:var(--blue)" data-show-form><span class="ic">edit_note</span>Escribirnos</button>
+    </div>
+    <p class="help" style="margin:0 0 16px">Elegir horario abre el calendario. O cuéntanos aquí y te confirmamos:</p>
+    <label class="f"><span>Tema *</span><input class="in" maxlength="160" placeholder="Dudas sobre la parrilla"></label>
+    <label class="f"><span>Cuándo te sirve</span><textarea class="in" rows="2" maxlength="1000" placeholder="Martes o jueves en la tarde"></textarea></label>
+  </div>
+  <div class="sheet__f"><button class="btn btn--block" type="button" data-write data-snack="Reunión pedida · te confirmamos pronto">Pedir reunión</button></div>
+</section>
+<script type="module" src="../proto/app.js"></script>
+</body>
+</html>

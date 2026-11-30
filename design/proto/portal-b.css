@@ -1,0 +1,116 @@
+/* ==========================================================================
+   RAKÜN Studio · Portal del cliente · VARIANTE B (más gráfica)
+   Mismo sistema (DESIGN.md): radio 0, sin sombras ni degradados, líneas de 1 px,
+   Knuckle Down en mayúsculas, colores de mundo y de formato de la web.
+   Cambia el peso: íconos grandes, bloques de color y números en vez de frases.
+   ========================================================================== */
+.vb-sec { display: flex; align-items: baseline; justify-content: space-between; padding: 28px var(--g) 12px; margin: 0; font: 400 24px/.95 var(--kd); text-transform: uppercase; }
+.vb-sec small { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--dim); }
+
+/* fichas grandes de acción */
+.vb-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 var(--g); }
+.vb-tile { position: relative; display: grid; align-content: space-between; gap: 18px; min-height: 148px; padding: 14px; background: var(--c, var(--s2)); color: var(--on-color); text-decoration: none; border: 0; text-align: left; font: inherit; }
+.vb-tile .ic { font-size: 40px; font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 40; }
+.vb-tile b { display: block; font: 400 26px/.9 var(--kd); text-transform: uppercase; }
+.vb-tile .k { display: block; margin-top: 6px; font: 600 11px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.vb-tile--line { --c: transparent; color: var(--white); box-shadow: inset 0 0 0 1px var(--line-2); }
+.vb-count { position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; padding: 0 6px; display: grid; place-items: center; background: var(--s3); color: var(--white); font: 600 14px/1 var(--mono); }
+[data-theme="claro"] .vb-count { background: var(--on-color); color: #F3F0EA; }
+
+/* proyecto con etapas en íconos */
+.vb-proj { margin: 0 var(--g) 8px; padding: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+.vb-proj__h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.vb-proj__t { margin: 8px 0 0; font: 400 26px/.92 var(--kd); text-transform: uppercase; }
+.vb-big { font: 400 44px/.8 var(--kd); color: var(--pink); white-space: nowrap; }
+.vb-big small { font: 500 14px/1 var(--mono); color: var(--dim); }
+.vb-steps { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; margin-top: 16px; }
+.vb-step { display: grid; justify-items: center; gap: 6px; }
+.vb-step i { width: 100%; aspect-ratio: 1; max-width: 56px; display: grid; place-items: center; background: var(--s2); color: var(--dim); font-style: normal; }
+.vb-step i .ic { font-size: 24px; }
+.vb-step.is-done i { background: var(--s3); color: var(--ok); }
+.vb-step.is-now i { background: var(--pink); color: var(--on-color); }
+/* solo se nombra la etapa actual (las demás son ícono; el nombre completo va en aria-label) */
+.vb-step > span { display: none; }
+.vb-now { display: flex; gap: 8px; align-items: baseline; margin: 12px 0 0; font: 500 12px/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+.vb-now b { font: 400 20px/1 var(--kd); color: var(--white); letter-spacing: 0; }
+.vb-n { font: 600 34px/.9 var(--mono) !important; letter-spacing: -.02em; }
+.vb-eta { display: flex; gap: 8px; align-items: center; margin: 14px 0 0; color: var(--mist); font: 500 12px/1 var(--mono); }
+.vb-eta .ic { font-size: 18px; }
+
+/* bloque de fecha (calendario arrancado) */
+.vb-date { width: 64px; flex: none; display: grid; justify-items: center; padding: 8px 0 7px; background: var(--white); color: var(--ink-0); }
+.vb-date b { font: 400 32px/.9 var(--kd); }
+.vb-date span { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.vb-date--pink { background: var(--pink); color: var(--on-color); }
+.vb-ev { display: flex; gap: 14px; align-items: center; padding: 12px var(--g); border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.vb-ev__m { flex: 1; min-width: 0; }
+.vb-ev__t { display: block; font-weight: 500; font-size: 17px; }
+.vb-ev__s { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; color: var(--mist); font: 500 12px/1 var(--mono); }
+.vb-ev__s .ic { font-size: 16px; vertical-align: -3px; margin-right: 2px; }
+.vb-ev__go { width: 48px; height: 48px; flex: none; display: grid; place-items: center; background: var(--pink); color: var(--on-color); }
+
+/* parrilla como muro de piezas */
+.vb-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 var(--g); }
+.vb-post { position: relative; aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--c); color: var(--on-color); border: 0; padding: 0; font: inherit; }
+.vb-post > .ic { font-size: 38px; }
+.vb-post__d { position: absolute; left: 6px; bottom: 6px; font: 600 11px/1 var(--mono); }
+.vb-post__s { position: absolute; top: 0; right: 0; width: 30px; height: 30px; display: grid; place-items: center; background: var(--ink-0); color: var(--white); }
+.vb-post__s .ic { font-size: 18px; }
+.vb-post__s.is-pink { background: var(--pink); color: var(--on-color); }
+.vb-post__s.is-ok { color: var(--ok); }
+.vb-post.is-wait { outline: 3px solid var(--pink); outline-offset: 3px; z-index: 1; }
+.vb-key { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 16px var(--g) 0; color: var(--mist); font: 500 12px/1 var(--mono); }
+.vb-key span { display: inline-flex; gap: 6px; align-items: center; }
+.vb-key .ic { font-size: 16px; }
+.vb-key i { width: 12px; height: 12px; background: var(--c); }
+
+/* vista previa grande y decisión */
+.vb-preview { aspect-ratio: 16 / 10; width: 100%; display: grid; place-items: center; align-content: center; gap: 10px; background: var(--c); color: var(--on-color); text-decoration: none; margin-bottom: 16px; }
+.vb-preview .ic { font-size: 64px; }
+.vb-preview b { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.vb-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 16px; color: var(--mist); font: 500 12px/1 var(--mono); }
+.vb-meta span { display: inline-flex; gap: 6px; align-items: center; }
+.vb-meta .ic { font-size: 18px; }
+.vb-decide { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vb-decide button { min-height: 96px; display: grid; place-items: center; align-content: center; gap: 8px; border: 0; font: 500 14px/1 var(--jost); text-transform: uppercase; letter-spacing: .08em; }
+.vb-decide .ic { font-size: 34px; }
+.vb-decide .yes { background: var(--pink); color: var(--on-color); }
+.vb-decide .no { background: none; color: var(--white); box-shadow: inset 0 0 0 1px var(--line-2); }
+
+/* qué llevar, con ícono: se toca para marcar */
+.vb-bring { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 var(--g); }
+.vb-bring label { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; min-height: 112px; padding: 14px 6px 12px; box-shadow: inset 0 0 0 1px var(--line-2); text-align: center; font-size: 13px; line-height: 1.2; }
+.vb-bring .ic { font-size: 32px; color: var(--mist); }
+.vb-bring input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.vb-bring label:has(input:checked) { background: var(--ok); color: var(--ink-0); box-shadow: none; }
+.vb-bring label:has(input:checked) .ic { color: var(--ink-0); }
+.vb-bring label:has(input:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+/* integrantes */
+.vb-crew { display: flex; gap: 16px; padding: 0 var(--g); }
+.vb-crew span { display: grid; justify-items: center; gap: 6px; font-size: 13px; }
+.vb-crew .av { width: 56px; height: 56px; font-size: 16px; }
+
+/* carpetas y archivos */
+.vb-folders { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 var(--g); }
+.vb-folder { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; min-height: 72px; padding: 12px; box-shadow: inset 0 0 0 1px var(--line-2); background: none; border: 0; color: var(--white); text-align: left; font: inherit; }
+.vb-folder .ic { grid-row: span 2; font-size: 30px; color: var(--mist); }
+.vb-folder b { font-weight: 500; }
+.vb-folder small { font: 500 12px/1 var(--mono); color: var(--dim); }
+.vb-folder[aria-pressed="true"] { background: var(--white); color: var(--ink-0); box-shadow: none; }
+.vb-folder[aria-pressed="true"] .ic, .vb-folder[aria-pressed="true"] small { color: var(--ink-0); }
+.vb-file { display: flex; gap: 14px; align-items: center; min-height: 72px; padding: 0 var(--g); border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.vb-file__i { width: 48px; height: 48px; flex: none; display: grid; place-items: center; background: var(--c, var(--s2)); color: var(--on-color); }
+.vb-file__i .ic { font-size: 26px; }
+.vb-file__t { flex: 1; min-width: 0; }
+.vb-file__t b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vb-st { display: inline-flex; gap: 4px; align-items: center; margin-top: 4px; font: 500 12px/1 var(--mono); color: var(--mist); }
+.vb-st .ic { font-size: 16px; }
+.vb-st--ok { color: var(--ok); }
+.vb-st--pink { color: var(--pink); }
+[data-theme="claro"] .vb-st--pink { color: var(--white); text-decoration: underline 2px var(--pink); text-underline-offset: 3px; }
+
+/* subir: tres botones gigantes */
+.vb-pick { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.vb-pick button { min-height: 104px; display: grid; place-items: center; align-content: center; gap: 8px; border: 0; background: var(--c, var(--s3)); color: var(--on-color); font: 500 13px/1 var(--jost); text-transform: uppercase; letter-spacing: .06em; }
+.vb-pick .ic { font-size: 36px; }
