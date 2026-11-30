@@ -180,3 +180,12 @@
 /* «Pide una reunión» en rosa */
 .vb-tile.is-fill { background: var(--pink); color: var(--on-color); box-shadow: none; }
 .vb-tile.is-fill .k, .vb-tile.is-fill .ic { color: var(--on-color) !important; }
+
+/* Línea de tiempo: TODAS las etapas muestran su ícono (pedido de Wilmer) */
+.vb-step { height: 48px; }
+.vb-step i { width: 32px; height: 32px; display: grid; place-items: center; }
+.vb-step i .ic { display: block; font-size: 18px; color: var(--dim); }
+.vb-step.is-done i .ic { color: var(--on-color); }
+[data-theme="claro"] .vb-step.is-done i .ic { color: #F3F0EA; }
+.vb-step.is-now i { width: 44px; height: 44px; }
+.vb-step.is-now i .ic { font-size: 24px; color: var(--on-color); }
