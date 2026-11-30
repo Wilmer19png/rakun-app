@@ -14,7 +14,7 @@ Capturas: `design/capturas/{oscuro,claro}/{360x800,390x844}/P*.png`.
 
 - **A · sobria** (`portal-*.html`, capturas `P*`): listas y frases, como el gestor.
 - **B · más gráfica** (`portal-b-*.html`, capturas `Q*`), pedida por Wilmer el 2026-11-30 («mucho texto confunde»):
-  fichas grandes de color con ícono para lo que el cliente debe hacer, etapas del proyecto como íconos con
+  recuadros contorneados (el color solo en el ícono pequeño; ajuste de Wilmer) para lo que el cliente debe hacer, etapas del proyecto como íconos con
   «2/6» gigante, la parrilla como muro de piezas (color por formato e ícono de estado), fechas en bloque de
   calendario, «Ten listo» como fichas que se tocan para marcar, carpetas con ícono, y botones de decisión grandes
   (Aprobar / Cambiar algo) con atajos de cambio (texto, música, logo, fecha).
