@@ -8,8 +8,11 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../core/utils/fechas.dart';
 import '../../../design_system/tipografia.dart';
+import '../../../design_system/bloques.dart';
 import '../../../design_system/tokens.dart';
 import '../domain/portal.dart';
+
+export '../../../design_system/bloques.dart';
 
 /* ---------- íconos y colores ---------- */
 const iconoEtapa = <String, IconData>{
@@ -63,88 +66,6 @@ IconData iconoEstadoPieza(String e) => switch (e) {
       _ => (Symbols.apps_sharp, RkColors.lila),
     };
 
-/// Cuadrito de color con el ícono en tinta navy (el único lugar con color de relleno).
-class CuadroIcono extends StatelessWidget {
-  const CuadroIcono(this.icono, {super.key, required this.color, this.lado = 44, this.tam = 26});
-  final IconData icono;
-  final Color color;
-  final double lado, tam;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: lado,
-        height: lado,
-        color: color,
-        alignment: Alignment.center,
-        child: Icon(icono, size: tam, color: RkColors.navy, fill: 1),
-      );
-}
-
-/* ---------- encabezado numerado de bloque (01 · Te toca) ---------- */
-class EncabezadoBloque extends StatelessWidget {
-  const EncabezadoBloque({super.key, required this.numero, required this.titulo, required this.icono, required this.color, this.cuenta, this.accion, this.onAccion});
-  final String numero, titulo;
-  final IconData icono;
-  final Color color;
-  final int? cuenta;
-  final String? accion;
-  final VoidCallback? onAccion;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = RkColors.of(context);
-    return Semantics(
-      header: true,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(RkSpace.g, 20, RkSpace.g - 4, 14),
-        child: Row(children: [
-          CuadroIcono(icono, color: color, lado: 32, tam: 20),
-          const SizedBox(width: 10),
-          Text(numero, style: RkType.mono12.copyWith(fontWeight: FontWeight.w600, color: c.esClaro ? c.texto : RkColors.rosa)),
-          const SizedBox(width: 10),
-          Expanded(child: Text(mayus(titulo), style: RkType.display(24, height: .95).copyWith(color: c.texto))),
-          if (accion != null)
-            TextButton.icon(
-              onPressed: onAccion,
-              iconAlignment: IconAlignment.end,
-              icon: const Icon(Symbols.chevron_right_sharp, size: 20),
-              label: Text(accion!.toUpperCase(), style: RkType.mono12.copyWith(color: c.texto2)),
-            )
-          else if (cuenta != null)
-            Container(
-              constraints: const BoxConstraints(minWidth: 26),
-              height: 26,
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(border: Border.all(color: c.linea2)),
-              child: Text('$cuenta', style: RkType.mono12.copyWith(fontWeight: FontWeight.w600, color: c.texto)),
-            ),
-        ]),
-      ),
-    );
-  }
-}
-
-/// Bloque del Inicio: línea arriba y aire; el «alterno» va sobre otro tono (Tus proyectos).
-class Bloque extends StatelessWidget {
-  const Bloque({super.key, required this.children, this.alterno = false});
-  final List<Widget> children;
-  final bool alterno;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = RkColors.of(context);
-    return Container(
-      margin: const EdgeInsets.only(top: 12),
-      padding: EdgeInsets.only(top: 4, bottom: alterno ? 20 : 28),
-      decoration: BoxDecoration(
-        color: alterno ? (c.esClaro ? c.s2 : c.s1) : null,
-        border: alterno ? null : Border(top: BorderSide(color: c.linea2)),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
-    );
-  }
-}
 
 /* ---------- recuadro de acción contorneado ---------- */
 class Recuadro extends StatelessWidget {
