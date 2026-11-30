@@ -144,3 +144,18 @@
 .vb-bring .ic { font-size: 28px; }
 
 .vb-big { font-size: 36px; }
+
+/* ---------- Inicio por bloques (ajuste 2026-11-30): cada sección se distingue ---------- */
+.vb-block { padding: 4px 0 28px; border-top: 1px solid var(--line-2); }
+.vb-block + .vb-block { margin-top: 12px; }
+.vb-block--alt { background: var(--s1); border-top-color: transparent; padding-bottom: 20px; }
+[data-theme="claro"] .vb-block--alt { background: var(--s2); }
+.vb-head { display: flex; align-items: center; gap: 10px; padding: 20px var(--g) 14px; }
+.vb-head__i { width: 32px; height: 32px; flex: none; display: grid; place-items: center; background: var(--c); color: var(--on-color); }
+.vb-head__i .ic { font-size: 20px; }
+.vb-head__n { font: 600 12px/1 var(--mono); letter-spacing: .06em; color: var(--pink); }
+[data-theme="claro"] .vb-head__n { color: var(--white); }
+.vb-head__t { flex: 1; margin: 0; font: 400 24px/.95 var(--kd); text-transform: uppercase; }
+.vb-head__c { min-width: 26px; height: 26px; padding: 0 6px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line-2); font: 600 12px/1 var(--mono); }
+.vb-head__a { display: inline-flex; align-items: center; min-height: 48px; color: var(--mist); font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.vb-block--alt .vb-proj { background: var(--ink-0); }
