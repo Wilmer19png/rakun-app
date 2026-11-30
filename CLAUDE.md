@@ -38,6 +38,7 @@ Es la fuente de las fases, reglas y puntos `ALTO`.
 - Hay un repo Git vacío accidental en `C:\Users\wburi\.git` (sin commits ni remoto). No tocar sin permiso de Wilmer.
 
 ## Estado actual · 2026-11-30 (lo más reciente primero)
+**PORTAL MONTADO (rama fase-7/portal, versión 0.5.0+5).** Wilmer escribió «Diseño aprobado» (variante B) y pidió fondo predeterminado claro (hecho: Apariencia.claro por defecto). Cliente → `/portal` (rutas.dart decidirRuta); equipo no entra al portal. lib/features/portal/{domain,data,presentation}. Contacto = wa.me/573504461460 y rakundesigns@gmail.com (los públicos de la web). 235 pruebas OK (goldens portal-*). FALTA: probar con cuenta de cliente real y fusionar a main.
 **Rama `demo/profesor-y-portal` (2026-11-30).** Wilmer pidió: (1) datos de ejemplo + cuenta de profesor «con acceso a todo»;
 eligió **en PRODUCCIÓN** (se le advirtió que el profesor verá clientes y dinero reales). `docs/demo/`: demo_datos.sql (solo inserts,
 «PRUEBA APP DEMO», sin pagos/comisiones, re-ejecutable, cotizaciones DEMO-001/002, 4 leads → 4 avisos WhatsApp), demo_limpiar.sql,

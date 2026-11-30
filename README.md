@@ -448,6 +448,22 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   Las capturas del portal salieron con `SOLO=P npm run capturas` (en `design/tools`).
 - **Falta:** Wilmer corre `demo_datos.sql` e invita al profesor; `DISEÑO APROBADO` del portal antes de montarlo en Flutter.
 
+### 2026-11-30 · Portal del cliente en la app (rama fase-7/portal) · versión 0.5
+- **Qué:** Wilmer aprobó el diseño del portal (variante B, «Diseño aprobado») y pidió que el **fondo predeterminado sea
+  claro** (crema). Hecho:
+  - Tema claro por defecto para toda la app (quien ya eligió uno lo conserva): `lib/design_system/apariencia.dart`.
+  - Un cliente que entra ya no ve «Sin acceso»: va a **su portal** (`/portal`); el equipo no puede abrir el portal.
+  - `lib/features/portal/`: Inicio (01 Te toca · 02 Tus proyectos con línea de tiempo · 03 Lo próximo · 04 ¿Hablamos?),
+    Parrilla (muro de piezas, aprobar o pedir cambio con atajos), Agenda (+ pedir reunión con Cal.com o escribiendo),
+    Grabación (Confirmo · Otra fecha · Cómo llegar · quién va · «Ten listo» guardado en el teléfono), Documentos
+    (carpetas, abrir con enlace de 5 min, enviar material por foto, galería, archivo o enlace) y Cuenta (WhatsApp y correo
+    públicos de RAKÜN, quién está a cargo, apariencia, contraseña, salir).
+  - Mismas consultas y RPC que `portal.js` (`review_post`, `respond_shoot`, `team_members`); lo que ve el cliente lo filtra RLS.
+    No hizo falta SQL nuevo.
+- **Cómo se comprobó:** `flutter analyze` sin problemas; **235 pruebas** OK (nuevas: `test/features/portal_test.dart` con la
+  lógica, 8 casos de rutas del cliente y `test/visual/portal_test.dart` con 18 capturas del portal en los dos temas).
+- **Falta:** probarlo con una cuenta de cliente real (ver `docs/demo/LEEME.md`, punto 4) en el teléfono.
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.

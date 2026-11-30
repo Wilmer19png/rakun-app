@@ -90,7 +90,7 @@ class RkBarraInferior extends StatelessWidget {
             children: [
               for (final d in destinos)
                 Expanded(
-                  child: _Item(
+                  child: RkItemBarra(
                     etiqueta: _info[d]!.$1,
                     icono: _info[d]!.$2,
                     activo: d == actual,
@@ -106,8 +106,9 @@ class RkBarraInferior extends StatelessWidget {
   }
 }
 
-class _Item extends StatelessWidget {
-  const _Item({required this.etiqueta, required this.icono, required this.activo, required this.aviso, required this.onTap});
+/// Un destino de la barra inferior (lo usa también la barra del portal del cliente).
+class RkItemBarra extends StatelessWidget {
+  const RkItemBarra({super.key, required this.etiqueta, required this.icono, required this.activo, required this.aviso, required this.onTap});
   final String etiqueta;
   final IconData icono;
   final bool activo;
