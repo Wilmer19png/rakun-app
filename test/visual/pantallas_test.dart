@@ -333,6 +333,9 @@ void main() {
             accion: (t) => t.tap(find.text('Marca Ejemplo'))));
     testWidgets('proyectos ${claro ? 'claro' : 'oscuro'}',
         (t) => captura(t, '60-proyectos', _conBarra(_ejemploAdmin, Destino.proyectos, const ProyectosPage()), claro: claro, perfil: _ejemploAdmin, extra: _extraProyectos));
+    testWidgets('proyecto desplegado ${claro ? 'claro' : 'oscuro'}',
+        (t) => captura(t, '60b-proyectos-abierto', _conBarra(_ejemploAdmin, Destino.proyectos, const ProyectosPage()), claro: claro, perfil: _ejemploAdmin, extra: _extraProyectos,
+            accion: (t) => t.tap(find.bySemanticsLabel(RegExp('^Redes · noviembre')))));
     testWidgets('ficha de proyecto ${claro ? 'claro' : 'oscuro'}',
         (t) => captura(t, '61-proyecto', const FichaProyectoPage(id: 'p1'), claro: claro, perfil: _ejemploAdmin, extra: _extraProyectos));
     testWidgets('entregable ${claro ? 'claro' : 'oscuro'}',

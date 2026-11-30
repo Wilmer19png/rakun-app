@@ -19,7 +19,7 @@ class ProyectosRepo {
 
   /// Para la lista: cuántos entregables vencidos tiene cada proyecto (solo lo que falta aprobar).
   Future<List<Map<String, dynamic>>> pendientes() async =>
-      List<Map<String, dynamic>>.from(await _sb.from('deliverables').select('project_id, due_at, status').neq('status', 'aprobado'));
+      List<Map<String, dynamic>>.from(await _sb.from('deliverables').select('id, project_id, title, kind, due_at, status, assignee_id, reviewer_id, sort').neq('status', 'aprobado').order('sort', ascending: true));
 
   /// Un proyecto con su cotización. Como la web: si la relación con `quotes` falla, se pide sin ella.
   Future<Map<String, dynamic>> uno(String id) async {
