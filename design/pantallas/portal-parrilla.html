@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal · Parrilla · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-parrilla" data-nav="p-parrilla">
+<header class="top top--large">
+  <div class="top__row"><span class="top__sp"></span></div>
+  <h1 class="top__title">Tu parrilla</h1>
+</header>
+<button class="ctl" type="button" style="flex:none"><span><span class="ctl__k">Proyecto</span><span class="ctl__v"><span class="w w--marca"></span>Redes · Clínica Dental</span></span><span class="ic dimmer" style="padding-right:12px">expand_more</span></button>
+<div class="month"><button class="ib" type="button" aria-label="Mes anterior"><span class="ic">chevron_left</span></button><b>Noviembre</b><button class="ib" type="button" aria-label="Mes siguiente"><span class="ic">chevron_right</span></button></div>
+<main class="main">
+  <div class="days" data-region data-live="2 piezas nuevas para revisar">
+    <div class="pad" style="padding-top:12px;padding-bottom:12px"><div class="note note--pink"><b>1 pieza por aprobar</b> este mes. Tócala para ver el video o diseño y aprobarla o pedir un cambio.</div></div>
+    <div class="legend"><span><i style="--c:var(--pink)"></i>Por aprobar 1</span><span><i style="--c:var(--mist)"></i>Pediste cambio 1</span><span><i style="--c:var(--ok)"></i>Aprobada 1</span><span><i style="--c:var(--white)"></i>Publicada 1</span></div>
+    <div class="dayh"><b>Mar 4</b><span>1 pieza</span></div>
+    <div class="list" style="border-top:0">
+      <button class="row" type="button" data-open="publicada">
+        <span><span class="row__t">Antes y después: blanqueamiento</span><span class="row__s"><span class="tag tag--line tag--hi">Publicada</span> Reel · Instagram · TikTok</span></span>
+        <span class="ic dimmer" style="padding-right:12px">chevron_right</span>
+      </button>
+    </div>
+    <div class="dayh"><b>Sáb 8</b><span>1 pieza</span></div>
+    <div class="list" style="border-top:0">
+      <button class="row" type="button" data-open="pieza">
+        <span><span class="row__t">5 mitos de la ortodoncia</span><span class="row__s"><span class="tag tag--line" style="--tt:var(--ok)">Aprobada</span> Carrusel · Instagram · Facebook</span></span>
+        <span class="ic dimmer" style="padding-right:12px">chevron_right</span>
+      </button>
+    </div>
+    <div class="dayh"><b>Mar 11</b><span>1 pieza · <span class="pk">te toca</span></span></div>
+    <div class="list" style="border-top:0">
+      <button class="row is-new" type="button" data-open="pieza">
+        <span><span class="row__t">Un día en la clínica</span><span class="row__s"><span class="tag tag--pink">Por aprobar</span> Reel · Instagram · TikTok</span></span>
+        <span class="ic dimmer" style="padding-right:12px">chevron_right</span>
+      </button>
+    </div>
+    <div class="dayh"><b>Jue 13</b><span>1 pieza</span></div>
+    <div class="list" style="border-top:0">
+      <button class="row" type="button" data-open="cambio">
+        <span><span class="row__t">Encuesta: ¿qué te da miedo del odontólogo?</span><span class="row__s"><span class="tag tag--line">Pediste cambio</span> “El logo se ve pequeño”</span></span>
+        <span class="ic dimmer" style="padding-right:12px">chevron_right</span>
+      </button>
+    </div>
+    <p class="help pad" style="margin-top:16px">Aquí solo aparecen las piezas que el equipo ya te envió. Las que están en preparación no se muestran.</p>
+    <div class="end"></div>
+  </div>
+  <template data-empty>
+    <div class="empty"><svg class="empty__eye" data-eye="eye-vacio" data-eye-explore></svg><p class="empty__t">Aún no hay <em>piezas.</em></p><p>Cuando arranquemos tu plan de contenido, aquí vas a ver cada pieza para aprobarla.</p></div>
+  </template>
+</main>
+
+<section class="sheet" id="pieza" role="dialog" aria-modal="true" aria-labelledby="pz-t">
+  <div class="sheet__grab"></div>
+  <div class="sheet__h"><h2 class="sheet__t" id="pz-t">Un día en la clínica</h2><button class="ib" type="button" data-close aria-label="Cerrar"><span class="ic">close</span></button></div>
+  <div class="sheet__b">
+    <p class="mono" style="margin:0 0 12px"><span class="tag tag--line">Reel</span> <span class="pk" style="margin-left:6px">● Por aprobar</span></p>
+    <p class="mono dim" style="margin:0 0 16px">Martes 11 de noviembre · 6:00 p. m. · Instagram · TikTok</p>
+    <a class="btn btn--line btn--block" href="https://drive.google.com" style="margin-bottom:16px"><span class="ic ic--sm">play_arrow</span>Ver el video o diseño</a>
+    <p class="mono dim" style="margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase">Texto de la publicación</p>
+    <p style="margin:0 0 16px">Así se vive un día con nuestro equipo. 🦷 ¿Ya agendaste tu valoración?</p>
+    <label class="f"><span>¿Algo que cambiar?</span><textarea class="in" rows="3" placeholder="Escribe aquí qué te gustaría ajustar"></textarea></label>
+    <p class="help">Para pedir un cambio, cuéntanos qué ajustar. Para aprobar no hace falta escribir nada.</p>
+  </div>
+  <div class="sheet__f btns"><button class="btn btn--line" type="button" data-write data-snack="Pedido enviado · el equipo ya lo ve">Pedir cambio</button><button class="btn" type="button" data-write data-snack="¡Aprobada! Gracias">Aprobar</button></div>
+</section>
+<section class="sheet" id="cambio" role="dialog" aria-modal="true" aria-labelledby="cb-t">
+  <div class="sheet__grab"></div>
+  <div class="sheet__h"><h2 class="sheet__t" id="cb-t">Encuesta de historias</h2><button class="ib" type="button" data-close aria-label="Cerrar"><span class="ic">close</span></button></div>
+  <div class="sheet__b">
+    <div class="note note--pink" style="margin-bottom:16px"><b>Pediste:</b> “Cambiar la segunda historia: el logo se ve pequeño.” El equipo ya lo está ajustando.</div>
+    <p class="mono dim" style="margin:0 0 16px">Jueves 13 de noviembre · 7:00 p. m. · Instagram</p>
+    <label class="f"><span>¿Algo más que cambiar?</span><textarea class="in" rows="3"></textarea></label>
+  </div>
+  <div class="sheet__f btns"><button class="btn btn--line" type="button" data-write data-snack="Pedido actualizado">Actualizar pedido</button><button class="btn" type="button" data-write data-snack="¡Aprobada! Gracias">Aprobar así</button></div>
+</section>
+<section class="sheet" id="publicada" role="dialog" aria-modal="true" aria-labelledby="pb-t">
+  <div class="sheet__grab"></div>
+  <div class="sheet__h"><h2 class="sheet__t" id="pb-t">Antes y después</h2><button class="ib" type="button" data-close aria-label="Cerrar"><span class="ic">close</span></button></div>
+  <div class="sheet__b">
+    <p class="mono" style="margin:0 0 12px"><span class="tag tag--line">Reel</span> <span style="margin-left:6px">● Publicada</span></p>
+    <p class="mono dim" style="margin:0 0 16px">Martes 4 de noviembre · 6:00 p. m. · Instagram · TikTok</p>
+    <p style="margin:0 0 16px">¿Sabías que un blanqueamiento dura hasta 2 años? 🦷</p>
+  </div>
+  <div class="sheet__f"><a class="btn btn--block" href="https://instagram.com"><span class="ic ic--sm">open_in_new</span>Ver la publicación</a></div>
+</section>
+<script type="module" src="../proto/app.js"></script>
+</body>
+</html>

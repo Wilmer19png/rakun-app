@@ -37,7 +37,18 @@ Es la fuente de las fases, reglas y puntos `ALTO`.
 - Al diseñar (Fase 3) cargar `.claude/skills/impeccable/reference/android.md`.
 - Hay un repo Git vacío accidental en `C:\Users\wburi\.git` (sin commits ni remoto). No tocar sin permiso de Wilmer.
 
-## Estado actual · 2026-11-09
+## Estado actual · 2026-11-30 (lo más reciente primero)
+**Rama `demo/profesor-y-portal` (2026-11-30).** Wilmer pidió: (1) datos de ejemplo + cuenta de profesor «con acceso a todo»;
+eligió **en PRODUCCIÓN** (se le advirtió que el profesor verá clientes y dinero reales). `docs/demo/`: demo_datos.sql (solo inserts,
+«PRUEBA APP DEMO», sin pagos/comisiones, re-ejecutable, cotizaciones DEMO-001/002, 4 leads → 4 avisos WhatsApp), demo_limpiar.sql,
+LEEME.md. Probado en PGlite con schema+fase2..20 (scratchpad, se pierde). PENDIENTE: Wilmer corre demo_datos.sql e invita al profesor
+(Más → Equipo → Invitar = equipo con perms null). No hay botón para quitar a alguien del equipo: Supabase → Auth → Delete user.
+(2) **Portal del cliente en la app** («indispensable»; antes fuera de alcance). Prototipo: design/pantallas/portal-*.html (6) con
+`?rol=cliente` (barra Inicio·Parrilla·Agenda·Documentos·Cuenta), galería «Portal del cliente», capturas P*.png,
+matriz y lista en `design/APROBACION_PORTAL.md`. **ALTO: esperar `DISEÑO APROBADO` del portal** antes de Flutter.
+Pendiente de Wilmer: WhatsApp/correo de contacto en Cuenta. Cliente no ve posts borrador/lista (RLS). Sin SQL nuevo.
+
+## Estado anterior · 2026-11-09
 **FASE 3 APROBADA 2026-11-09** ("DISEÑO APROBADO", etiqueta v0.1-diseno-aprobado; DESIGN.md = oficial; cambiarlo requiere consultar a Wilmer).
 **FASE 4 CERRADA 2026-11-09** (Wilmer entró con su cuenta real; etiqueta v0.2-base, fusionada a main). **FASE 5 en curso (rama fase-5/sync).** Proyecto Flutter en la raíz (lib/core, lib/design_system,
 lib/features, app.dart). Correr: `flutter run --dart-define-from-file=env.json` (env.json local, ignorado).

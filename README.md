@@ -437,6 +437,17 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   prueba, Tarifas (cambiar un % y descartar). Creados y borrados desde la app: una tarea «PRUEBA APP seguimiento», el cliente
   «PRUEBA APP cliente» (con su proyecto, cotización y pagos de prueba) y un proyecto «PRUEBA APP trabajo» con su portada.
 
+### 2026-11-30 · Datos de ejemplo para la evaluación y prototipo del portal del cliente (rama demo/profesor-y-portal)
+- **Qué:** (1) `docs/demo/`: datos de ejemplo «PRUEBA APP DEMO» para que un profesor evalúe la app, su limpieza y la guía
+  (`docs/demo/LEEME.md`). (2) Prototipo del **portal del cliente** dentro de la app: 6 pantallas en `design/pantallas/portal-*.html`
+  y la matriz de paridad contra `portal.js` en `design/APROBACION_PORTAL.md`.
+- **Por qué:** Wilmer decidió cargar los datos en producción (sabiendo que el profesor también verá lo real) y pidió el portal
+  porque es indispensable. El portal estaba fuera del encargo original, así que primero va el diseño.
+- **Cómo se comprobó:** los datos de ejemplo se corrieron en PGlite (Postgres local) después de cargar schema.sql y fase2 a fase20.
+  La primera corrida crea 4 solicitudes, 4 clientes, 2 proyectos y 6 posts; la segunda no duplica nada; la limpieza deja todo en 0.
+  Las capturas del portal salieron con `SOLO=P npm run capturas` (en `design/tools`).
+- **Falta:** Wilmer corre `demo_datos.sql` e invita al profesor; `DISEÑO APROBADO` del portal antes de montarlo en Flutter.
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal · Inicio · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-inicio" data-nav="p-inicio">
+<main class="main" id="main">
+  <section class="hello" aria-labelledby="hola">
+    <div class="hello__top">
+      <p class="hello__date">Dom 9 nov · <b>Tu portal</b></p>
+      <span data-eye-box><svg class="hello__eye" data-eye="eye-portal" data-eye-explore></svg></span>
+    </div>
+    <h1 class="hello__t" id="hola">Hola, <em data-name>Laura</em>.</h1>
+    <p class="hello__sum">Tienes <b>1 pieza por aprobar</b> y una grabación el <b>sábado</b>.</p>
+  </section>
+
+  <div data-region data-live="Subimos 2 piezas nuevas a tu parrilla">
+    <h2 class="gh gh--late"><span>Te necesitamos</span><b>2</b></h2>
+    <div class="list">
+      <a class="row" href="portal-parrilla.html?hoja=pieza">
+        <span><span class="row__t">Aprobar «Un día en la clínica»</span><span class="row__s"><span class="w w--marca">Redes</span> Reel · sale el mar 11</span></span>
+        <span class="row__r"><span class="tag tag--pink">Revisar</span><span class="ic dimmer" style="padding:0 12px 0 8px">chevron_right</span></span>
+      </a>
+      <a class="row" href="portal-grabacion.html">
+        <span><span class="row__t">Confirmar la grabación</span><span class="row__s"><span class="w w--marca">Redes</span> Sáb 15 nov · 9:00 a. m. · Consultorio</span></span>
+        <span class="row__r"><span class="tag tag--pink">Confirmar</span><span class="ic dimmer" style="padding:0 12px 0 8px">chevron_right</span></span>
+      </a>
+    </div>
+
+    <h2 class="gh"><span>Tus proyectos</span><b>2</b></h2>
+    <section class="proj">
+      <p class="mono proj__k"><span class="w w--marca">Redes</span> <span class="dim">· Agenda llena · con grabación</span></p>
+      <h3 class="proj__t">Redes · Clínica Dental <em>va en Guiones.</em></h3>
+      <div class="etapas" style="--n:6" role="img" aria-label="Etapa 2 de 6: Guiones"><i class="is-done"></i><i class="is-now"></i><i></i><i></i><i></i><i></i></div>
+      <p class="proj__now">Etapa 2 de 6 · <b>Guiones</b> · sigue Grabación</p>
+      <p class="proj__now mono" style="margin-top:6px">Entrega estimada · 18 ene</p>
+    </section>
+    <section class="proj">
+      <p class="mono proj__k"><span class="w w--prod">Producción</span> <span class="dim">· Video de marca 60 s</span></p>
+      <h3 class="proj__t">Video de apertura <em>va en Rodaje.</em></h3>
+      <div class="etapas" style="--n:3" role="img" aria-label="Etapa 2 de 3: Rodaje"><i class="is-done"></i><i class="is-now"></i><i></i></div>
+      <p class="proj__now">Etapa 2 de 3 · <b>Rodaje</b> · sigue Postproducción</p>
+    </section>
+
+    <h2 class="gh"><span>Próximo</span></h2>
+    <div class="list">
+      <a class="row row--lead" href="portal-grabacion.html">
+        <span class="when"><b>15</b><span>nov</span></span>
+        <span><span class="row__t">Grabación · Consultorio</span><span class="row__s">Sáb 9:00 a. m. · 3 h · van Alexander y Sofía</span></span>
+        <span class="ic dimmer" style="padding-right:12px">chevron_right</span>
+      </a>
+      <a class="row row--lead" href="portal-agenda.html">
+        <span class="when"><b>10</b><span>nov</span></span>
+        <span><span class="row__t">Revisión de la parrilla</span><span class="row__s">Lun 3:00 p. m. · Meet · 30 min · con Mariana</span></span>
+        <span class="ic dimmer" style="padding-right:12px">chevron_right</span>
+      </a>
+    </div>
+
+    <div class="pad" style="padding-top:24px;padding-bottom:8px">
+      <div class="note"><b>¿Tienes dudas?</b> Pide una reunión de 15 minutos con tu manager y te confirmamos con el link de la videollamada.</div>
+      <a class="btn btn--line btn--block" href="portal-agenda.html?hoja=pedir" style="margin-top:12px">Pedir una reunión</a>
+    </div>
+    <div class="end"></div>
+  </div>
+  <template data-empty>
+    <div class="empty"><svg class="empty__eye" data-eye="eye-vacio" data-eye-explore></svg><p class="empty__t">Estamos preparando <em>tu tablero.</em></p><p>Muy pronto vas a ver aquí en qué etapa va tu proyecto, tu parrilla, tus grabaciones y tus documentos.</p></div>
+  </template>
+</main>
+<script type="module" src="../proto/app.js"></script>
+</body>
+</html>
