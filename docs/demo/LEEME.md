@@ -43,8 +43,15 @@ el correo del profesor → **Delete user**. Su perfil y sus mensajes al equipo s
 `demo_limpiar.sql`: primero corre la consulta «QUÉ SE VA A BORRAR» y revisa los números; luego el bloque «BORRAR».
 Borra los clientes «PRUEBA APP DEMO …» (y todo lo que cuelga de ellos, en cascada) y las solicitudes de ejemplo.
 
-## 4. Probar el portal del cliente
+## 4. Probar el portal del cliente (cuenta inventada, sin correo real)
 
-Para probarlo hace falta una cuenta de cliente. Recomendado: en **Clientes → PRUEBA APP DEMO · Clínica Dental Sonrisa →
-Crear acceso**, pero cambiando antes su correo por uno tuyo de pruebas (el `example.com` no recibe correos).
-Esa cuenta verá la parrilla, la grabación, la reunión y los documentos de ejemplo.
+1. Supabase → **Authentication → Users → Add user → Create new user**:
+   correo `sonrisa.demo@example.com`, la contraseña que inventes, y marca **Auto Confirm User** (así no manda correo).
+2. **SQL Editor** → pega `demo_acceso_cliente.sql` → **Run**. Debe mostrar una fila con rol `cliente`.
+3. En la app, inicia sesión con ese correo y esa contraseña: entra al portal de «Laura Demo» con la parrilla,
+   la grabación, la reunión y los documentos de ejemplo. El profesor puede usar esta misma cuenta para ver el portal.
+
+Probado en la copia local de la base (2026-11-30).
+
+**Al terminar:** Authentication → Users → `sonrisa.demo@example.com` → **Delete user** (su perfil se borra con él y el
+cliente queda sin acceso). Después ya se puede correr la limpieza del punto 3.
