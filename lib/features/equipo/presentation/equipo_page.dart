@@ -124,7 +124,7 @@ class _Personas extends ConsumerWidget {
             label: const Text('INVITAR AL EQUIPO'),
           ),
         ),
-      RkGrupo('Personas', cuenta: gente.length),
+      RkGrupo('Personas', cuenta: gente.length, icono: Symbols.groups_sharp, color: RkColors.azul),
       for (final p in gente)
         RkFila(
           inicio: avatarDe(p),

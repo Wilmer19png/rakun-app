@@ -179,7 +179,7 @@ Cambio frente a la web: el verde `#3C8C6E` de "ganado" no pasa AA sobre navy (4,
 
 ## 8. Entrada
 
-- **Splash**: el ojo grande se abre sobre la noche, "RAKÜN" con la Ü rosa, "STUDIO" en mono y la **onda** de la marca abajo. Menos de 1,5 s.
+- **Splash** (cambio pedido por Wilmer el 2026-11-30): el ojo grande se abre sobre la **textura de la intro web** (noche, grano de imprenta y polvo lila que hierve), "RAKÜN" con la Ü rosa, "STUDIO" en mono y abajo la **barra de carga** de la web (mensajes «Levantando la tapa… Listo, bajemos», porcentaje amarillo, avance a saltos de 5 %). Dura unos 2 s y la barra solo llega al 100 % cuando cargaron la sesión, el perfil y lo primero que se va a ver. Ícono de la app: el ojo solo, sobre la noche. Tema por defecto: claro.
 - **Login**: isotipo oficial + "ENTRA AL ESTUDIO." El enlace de recuperar lleva a `cuenta.html` en la web.
 - **Cuenta de cliente**: "Esta app es del equipo" con el ojo y el botón para abrir su portal web.
 

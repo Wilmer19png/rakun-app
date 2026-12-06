@@ -14,7 +14,9 @@ import '../../../core/utils/fechas.dart';
 import '../../../design_system/componentes.dart';
 import '../../../design_system/tipografia.dart';
 import '../../../design_system/tokens.dart';
+import '../../parrillas/data/parrilla_repo.dart';
 import '../data/proyectos_repo.dart';
+import '../../portal/presentation/portal_widgets.dart' show LineaDeTiempo;
 import '../domain/proyecto.dart';
 import 'nuevo_proyecto_hoja.dart';
 
@@ -147,10 +149,11 @@ class _ProyectosPageState extends ConsumerState<ProyectosPage> {
           else
             SliverList.builder(
               itemCount: lista.length,
-              itemBuilder: (_, i) => _Fila(
+              itemBuilder: (_, i) => TarjetaProyectoEquipo(
+                key: ValueKey(lista[i].id),
                 p: lista[i],
-                vencidos: (pendientes[lista[i].id] ?? const []).where((e) => plazoDe(e) == Plazo.vencido).length,
-                responsable: equipo.where((x) => x.id == lista[i].aCargo).firstOrNull,
+                pendientes: pendientes[lista[i].id] ?? const [],
+                equipo: equipo,
               ),
             ),
           const SliverToBoxAdapter(child: SizedBox(height: 96)),
@@ -201,43 +204,204 @@ class _Chip extends StatelessWidget {
   }
 }
 
-class _Fila extends StatelessWidget {
-  const _Fila({required this.p, required this.vencidos, this.responsable});
+/// Un proyecto como tarjeta que se despliega (Wilmer, 2026-11-30: «dividirlo por proyectos y de ahí
+/// que se despliegue todo»). Cerrada: mundo, cliente, nombre, línea de tiempo de etapas y avisos.
+/// Abierta: lo que falta (entregables pendientes) y los botones para entrar al proyecto o a su parrilla.
+class TarjetaProyectoEquipo extends ConsumerStatefulWidget {
+  const TarjetaProyectoEquipo({super.key, required this.p, required this.pendientes, required this.equipo});
   final Proyecto p;
-  final int vencidos;
-  final Perfil? responsable;
+  final List<Entregable> pendientes;
+  final List<Perfil> equipo;
+
+  @override
+  ConsumerState<TarjetaProyectoEquipo> createState() => _TarjetaProyectoEquipoState();
+}
+
+class _TarjetaProyectoEquipoState extends ConsumerState<TarjetaProyectoEquipo> {
+  bool _abierta = false;
 
   @override
   Widget build(BuildContext context) {
     final c = RkColors.of(context);
-    return RkFila(
-      titulo: p.nombre,
-      onTap: () => context.push('/proyectos/${p.id}'),
-      subtitulo: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 6, children: [
-          RkMundo(p.mundo),
-          Text([p.clienteNombre ?? '—', ?p.plan].join(' · ')),
-        ]),
-        const SizedBox(height: 2),
-        Text.rich(TextSpan(children: [
-          const TextSpan(text: 'Etapa '),
-          TextSpan(text: p.etapa ?? '—', style: TextStyle(color: c.texto, fontWeight: FontWeight.w500)),
-          const TextSpan(text: ' · '),
-          if (vencidos > 0) ...[
-            // marca rosa: en tema claro el texto queda navy (regla de DESIGN.md)
-            WidgetSpan(alignment: PlaceholderAlignment.middle, child: Container(width: 6, height: 6, margin: const EdgeInsets.only(right: 5), color: RkColors.rosa)),
-            TextSpan(text: vencidos == 1 ? '1 vencido' : '$vencidos vencidos', style: TextStyle(color: c.rosaTexto, fontWeight: FontWeight.w500)),
-          ] else
-            const TextSpan(text: 'al día'),
-        ])),
+    final p = widget.p;
+    final etapas = p.etapas;
+    final i = etapas.indexOf(p.etapa ?? '');
+    final actual = i < 0 ? 0 : i;
+    final vencidos = widget.pendientes.where((e) => plazoDe(e) == Plazo.vencido).length;
+    final responsable = widget.equipo.where((x) => x.id == p.aCargo).firstOrNull;
+    Perfil? persona(String? id) => widget.equipo.where((x) => x.id == id).firstOrNull;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(RkSpace.g, 0, RkSpace.g, 10),
+      decoration: BoxDecoration(border: Border.all(color: vencidos > 0 ? RkColors.rosa : c.linea2, width: vencidos > 0 ? 2 : 1)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // cabecera: se toca para desplegar
+        Semantics(
+          button: true,
+          expanded: _abierta,
+          label: '${p.nombre}, ${p.clienteNombre ?? ''}, etapa ${etapas.isEmpty ? p.etapa ?? '' : '${actual + 1} de ${etapas.length}'}${vencidos > 0 ? ', $vencidos vencidos' : ''}',
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: () => setState(() => _abierta = !_abierta),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  RkMundo(p.mundo),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(p.clienteNombre ?? '—', maxLines: 1, overflow: TextOverflow.ellipsis, style: RkType.mono12.copyWith(color: c.texto2))),
+                  if (p.estado != EstadoProyecto.activo) ...[RkEtiqueta(p.estado.nombre, tono: RkTono.apagada), const SizedBox(width: 8)],
+                  if (responsable != null) avatarDe(responsable, chico: true),
+                  const SizedBox(width: 4),
+                  Icon(_abierta ? Symbols.expand_less_sharp : Symbols.expand_more_sharp, color: c.texto2),
+                ]),
+                const SizedBox(height: 8),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: Text(mayus(p.nombre), maxLines: 2, overflow: TextOverflow.ellipsis, style: RkType.display(24, height: .92).copyWith(color: c.texto))),
+                  if (etapas.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Text.rich(TextSpan(children: [
+                        TextSpan(text: '${actual + 1}', style: RkType.display(30, height: .8).copyWith(color: RkColors.rosa)),
+                        TextSpan(text: '/${etapas.length}', style: RkType.mono12.copyWith(color: c.texto3)),
+                      ])),
+                    ),
+                ]),
+                if (etapas.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Padding(padding: const EdgeInsets.only(right: 6), child: LineaDeTiempo(etapas: etapas, actual: actual)),
+                ],
+                const SizedBox(height: 10),
+                Wrap(spacing: 14, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text('AHORA ', style: RkType.mono11.copyWith(color: c.texto3)),
+                    Text(mayus(p.etapa ?? '—'), style: RkType.display(16, height: 1).copyWith(color: c.texto)),
+                  ]),
+                  _Dato(icono: Symbols.checklist_sharp, texto: widget.pendientes.isEmpty ? 'al día' : '${widget.pendientes.length} pendientes'),
+                  if (vencidos > 0) _Dato(icono: Symbols.warning_sharp, texto: vencidos == 1 ? '1 vencido' : '$vencidos vencidos', urgente: true),
+                ]),
+              ]),
+            ),
+          ),
+        ),
+        // lo que se despliega
+        _Despliegue(
+          child: !_abierta
+              ? const SizedBox(width: double.infinity)
+              : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Container(height: 1, color: c.linea),
+                  if ((p.plan ?? '').isNotEmpty || p.fin != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 0),
+                      child: Wrap(spacing: 14, runSpacing: 6, children: [
+                        if ((p.plan ?? '').isNotEmpty) _Dato(icono: Symbols.sell_sharp, texto: p.plan!),
+                        if (p.fin != null) _Dato(icono: Symbols.flag_sharp, texto: 'Entrega ${fechaCorta(p.fin!)}'),
+                      ]),
+                    ),
+                  if (widget.pendientes.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+                      child: Text('No hay entregables pendientes.', style: RkType.small.copyWith(color: c.texto2)),
+                    )
+                  else ...[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
+                      child: Text('LO QUE FALTA', style: RkType.mono11.copyWith(fontWeight: FontWeight.w600, color: c.texto3)),
+                    ),
+                    for (final e in widget.pendientes.take(6)) _Pendiente(e: e, hace: persona(e.hace)),
+                    if (widget.pendientes.length > 6)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+                        child: Text('y ${widget.pendientes.length - 6} más en el proyecto', style: RkType.small.copyWith(color: c.texto2)),
+                      ),
+                  ],
+                  Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: () => context.push('/proyectos/${p.id}'),
+                          icon: const Icon(Symbols.open_in_full_sharp, size: 18),
+                          label: const Text('ABRIR'),
+                        ),
+                      ),
+                      if (p.mundo == Mundo.marca) ...[
+                        const SizedBox(width: 8),
+                        OutlinedButton.icon(
+                          onPressed: () {
+                            ref.read(seleccionParrillaProvider.notifier).proyecto(p.id);
+                            // la parrilla está en la barra de abajo o en Más, según el rol (como la ficha)
+                            barraPara(ref.read(perfilProvider).value).contains(Destino.parrillas) ? context.go('/parrillas') : context.push('/mas/seccion/parrillas');
+                          },
+                          icon: const Icon(Symbols.grid_view_sharp, size: 18),
+                          label: const Text('PARRILLA'),
+                        ),
+                      ],
+                    ]),
+                  ),
+                ]),
+        ),
       ]),
-      final_: Padding(
-        padding: const EdgeInsets.only(right: 12),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (p.estado != EstadoProyecto.activo) ...[RkEtiqueta(p.estado.nombre, tono: RkTono.apagada), const SizedBox(width: 10)],
-          if (responsable != null) avatarDe(responsable!, chico: true),
+    );
+  }
+}
+
+class _Dato extends StatelessWidget {
+  const _Dato({required this.icono, required this.texto, this.urgente = false});
+  final IconData icono;
+  final String texto;
+  final bool urgente;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = RkColors.of(context);
+    final color = urgente ? (c.esClaro ? c.texto : RkColors.rosa) : c.texto2;
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      if (urgente && c.esClaro) Container(width: 6, height: 6, margin: const EdgeInsets.only(right: 5), color: RkColors.rosa),
+      Icon(icono, size: 16, color: urgente && !c.esClaro ? RkColors.rosa : color),
+      const SizedBox(width: 4),
+      Text(texto, style: RkType.mono12.copyWith(color: color, fontWeight: urgente ? FontWeight.w600 : null)),
+    ]);
+  }
+}
+
+/// Un entregable pendiente dentro de la tarjeta: quién lo hace, título y para cuándo.
+class _Pendiente extends StatelessWidget {
+  const _Pendiente({required this.e, this.hace});
+  final Entregable e;
+  final Perfil? hace;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = RkColors.of(context);
+    final tarde = plazoDe(e) == Plazo.vencido;
+    return InkWell(
+      onTap: () => context.push('/hoy/tarea/${e.id}'),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: c.linea))),
+        child: Row(children: [
+          if (hace != null) avatarDe(hace!, chico: true) else const RkAvatar(iniciales: '—', chico: true),
+          const SizedBox(width: 10),
+          Expanded(child: Text(e.titulo, maxLines: 1, overflow: TextOverflow.ellipsis, style: RkType.body.copyWith(color: c.texto))),
+          const SizedBox(width: 8),
+          if (tarde) Container(width: 6, height: 6, margin: const EdgeInsets.only(right: 5), color: RkColors.rosa),
+          Text(etiquetaVence(e), style: RkType.mono12.copyWith(color: tarde ? c.rosaTexto : c.texto2, fontWeight: tarde ? FontWeight.w600 : null)),
+          Icon(Symbols.chevron_right_sharp, size: 20, color: c.texto3),
         ]),
       ),
     );
   }
+}
+
+/// Se abre con animación corta; con «reducir movimiento», de una vez (AnimatedSize no admite duración 0).
+class _Despliegue extends StatelessWidget {
+  const _Despliegue({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
+      ? child
+      : AnimatedSize(duration: const Duration(milliseconds: 180), alignment: Alignment.topCenter, child: child);
 }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal B · Grabación · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<link rel="stylesheet" href="../proto/portal-b.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-b-grabacion" data-nav="b-agenda">
+<header class="top top--detail">
+  <div class="top__row"><a class="ib" href="portal-b-agenda.html" aria-label="Volver"><span class="ic">arrow_back</span></a><span class="top__name">Grabación</span><span class="top__sp"></span></div>
+</header>
+<main class="main">
+  <div class="pad" style="display:flex;gap:16px;align-items:center;padding-top:20px;padding-bottom:20px">
+    <span class="vb-date" style="background:var(--yellow);color:var(--on-color);width:88px"><b style="font-size:48px">15</b><span>sáb · nov</span></span>
+    <div>
+      <p class="kd" style="font-size:34px;margin:0">9:00 a. m.</p>
+      <p class="vb-ev__s" style="margin-top:8px"><span><span class="ic">timer</span>3 horas</span><span><span class="ic">location_on</span>Consultorio</span></p>
+    </div>
+  </div>
+  <div class="acts">
+    <a class="act" href="https://maps.google.com"><span class="ic">near_me</span>Cómo llegar</a>
+    <button class="act" type="button" data-open="mover"><span class="ic">event_repeat</span>Otra fecha</button>
+    <button class="act act--hot" type="button" data-write data-snack="¡Gracias! Confirmaste tu asistencia"><span class="ic">check</span>Confirmo</button>
+  </div>
+
+  <h2 class="vb-sec">Quién va</h2>
+  <div class="vb-crew">
+    <span><span class="av" style="--ac:var(--blue)">AP</span>Alexander</span>
+    <span><span class="av" style="--ac:var(--pink)">SM</span>Sofía</span>
+  </div>
+
+  <h2 class="vb-sec">Ten listo <small>toca para marcar</small></h2>
+  <div class="vb-bring">
+    <label><input type="checkbox"><span class="ic">checkroom</span>Bata limpia y planchada</label>
+    <label><input type="checkbox" checked><span class="ic">group</span>2 pacientes para cámara</label>
+    <label><input type="checkbox"><span class="ic">description</span>Revisar los guiones</label>
+  </div>
+  <div class="end"></div>
+</main>
+
+<section class="sheet" id="mover" role="dialog" aria-modal="true" aria-labelledby="mv-t">
+  <div class="sheet__grab"></div>
+  <div class="sheet__h"><h2 class="sheet__t" id="mv-t">Otra fecha</h2><button class="ib" type="button" data-close aria-label="Cerrar"><span class="ic">close</span></button></div>
+  <div class="sheet__b">
+    <label class="f"><span>¿Qué días y horas te sirven? *</span><textarea class="in" rows="3" maxlength="1000" placeholder="El lunes 17 en la mañana"></textarea></label>
+    <p class="help">Te escribimos para acordarla.</p>
+  </div>
+  <div class="sheet__f"><button class="btn btn--block" type="button" data-write data-snack="Enviado · te escribimos para acordarla">Enviar</button></div>
+</section>
+<script type="module" src="../proto/app.js"></script>
+</body>
+</html>

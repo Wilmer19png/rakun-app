@@ -16,6 +16,7 @@ import '../../cotizaciones/domain/js.dart';
 import '../data/metricas_repo.dart';
 import '../domain/campanas.dart';
 import '../domain/metas.dart';
+import '../../../core/utils/soltar.dart';
 
 const _semana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
@@ -50,7 +51,7 @@ class _SeguimientoCampanaState extends ConsumerState<SeguimientoCampana> {
       filas.where((r) => grupoDe(r.f, r.due) == k),
       (a, b) => (a.due?.millisecondsSinceEpoch ?? 1 << 52).compareTo(b.due?.millisecondsSinceEpoch ?? 1 << 52),
     );
-    Widget titulo(String t, int n, {bool urgente = false}) => n == 0 ? const SizedBox.shrink() : RkGrupo(t, cuenta: n, urgente: urgente);
+    Widget titulo(String t, int n, {bool urgente = false}) => n == 0 ? const SizedBox.shrink() : RkGrupo(t, cuenta: n, urgente: urgente, icono: urgente ? Symbols.warning_sharp : Symbols.task_alt_sharp, color: urgente ? RkColors.rosa : RkColors.lila);
     final hechas = grupo('hechas');
 
     return Column(
@@ -283,7 +284,7 @@ Future<void> marcarTarea(BuildContext context, WidgetRef ref, Map<String, dynami
             ],
           ),
         );
-        ctl.dispose();
+        soltarAlCerrar([ctl]);
         if (nota == null) return;
       }
       await repo.cambiarTarea(f['id'] as String, {

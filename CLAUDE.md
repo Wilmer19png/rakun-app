@@ -37,7 +37,53 @@ Es la fuente de las fases, reglas y puntos `ALTO`.
 - Al diseñar (Fase 3) cargar `.claude/skills/impeccable/reference/android.md`.
 - Hay un repo Git vacío accidental en `C:\Users\wburi\.git` (sin commits ni remoto). No tocar sin permiso de Wilmer.
 
-## Estado actual · 2026-11-09
+## PENDIENTES (Wilmer, 2026-11-30: «déjalo en pendientes») · retomar desde aquí
+Rama de trabajo: `fase-7/portal` (subida, SIN fusionar a main). APK: build/app/outputs/flutter-apk/RAKUN-Studio-0.5-prueba.apk.
+De Wilmer:
+1. Probar el APK 0.5 en su teléfono: ícono (ojo sobre noche), entrada con barra, tema claro, Hoy con contadores y
+   secciones numeradas, Proyectos con tarjetas desplegables, y el portal con la cuenta de ejemplo → si todo bien,
+   **fusionar fase-7/portal a main** (incluye demo/profesor-y-portal).
+2. Correo de invitaciones (hoy «Error sending invite email» porque Supabase no tiene SMTP propio): crear contraseña de
+   aplicación en Gmail rakundesigns@gmail.com y ponerla en Supabase → Authentication → Emails → SMTP (smtp.gmail.com:465);
+   pegar plantillas `docs/correos/invitacion.html` (asunto «Tu acceso a RAKÜN») y `recuperar.html` («Cambia tu contraseña
+   de RAKÜN»); probar. Mientras tanto: usar «Enlace». Si un intento fallido dejó el usuario a medias → Auth → Delete user.
+3. Demo para el profesor (datos ya cargados en producción): invitarlo (Más → Equipo → Invitar); cuenta de cliente de
+   ejemplo con `docs/demo/demo_acceso_cliente.sql` (usuario sonrisa.demo@example.com creado a mano con Auto Confirm).
+   Al terminar: borrar ambos usuarios en Auth y correr `docs/demo/demo_limpiar.sql`.
+4. Limpiezas viejas: lead «PRUEBA APP · sincronización» y quizá una foto de prueba en Storage `entregas/`.
+Ideas propuestas, sin decidir: acortar «Seguimiento de campañas» a «Campañas»; menos texto en filas (iniciales en vez de
+«lo revisa X»); más datos al desplegar un proyecto (dinero, próxima grabación).
+Después: Fase 7 (calidad) y Fase 8 (entrega: keystore, APK firmado, guía).
+Nota: el emulador y el servidor del prototipo se cerraron por falta de memoria (no es un fallo); no reabrir sin pedirlo.
+
+## Estado actual · 2026-11-30 (lo más reciente primero)
+**DESCARGA DE LA APP + APK FIRMADO (2026-12-06):** Wilmer eligió: aviso discreto en pie de página + bloque en el portal
+web; archivo en Supabase Storage (bucket público `app`, SQL `rakun-web/supabase/fase21.sql`, SIN correr); APK firmado ya.
+Llave: `C:\Users\wburi\rakun-llaves\rakun-studio.jks` + key.properties (copia en android/key.properties, ignorado). Si se
+pierde, no se pueden publicar actualizaciones → Wilmer debe respaldar esa carpeta. Versión 0.6.0+6. APK universal = 65,9 MB
+(> 50 MB del plan gratis) → se publica `--split-per-abi` arm64: build/app/outputs/flutter-apk/RAKUN-Studio.apk (23 MB).
+Web: rama LOCAL `fase-21/descarga-app` (commit 00c5e10, SIN push). Enlace fijo:
+https://ajbydapzrtfagmcpglte.supabase.co/storage/v1/object/public/app/RAKUN-Studio.apk. Falta: probar el APK release en un
+teléfono y que Wilmer decida publicar la rama web. 2026-12-06: bucket creado y APK SUBIDO (enlace responde 200, 24.234.964 bytes = mismo archivo).
+**ARREGLOS 2026-12-06 (rama fase-7/portal, commit 763d011):** casillas en ventanitas fallaban al cerrarse
+(«TextEditingController used after being disposed», p. ej. «Otra» forma de pago) → `soltarAlCerrar()` en
+lib/core/utils/soltar.dart (8 lugares); «Otra» vacía = cancelar. Recuperar contraseña: el código está bien; falla el
+envío del correo (Supabase sin SMTP, pendiente 2); ahora el mensaje sale en español. Error al cambiar tema: NO
+reproducido en pruebas (Más, 3 temas, letra grande) → falta que Wilmer diga en qué pantalla y qué dice el error.
+**ESTILO DE BLOQUES EN EL GESTOR (2026-11-30):** Wilmer aprobó la combinación portal+gestor en Hoy y pidió llevarla a todo: RkGrupo(icono:, color:, numero:) dibuja el encabezado de bloque (lib/design_system/bloques.dart); sin ícono queda el mono de siempre (listas de opciones). Hoy con 3 contadores. Tema claro forzado UNA vez para todos (clave rk-tema-claro-2026-11-30 en apariencia.dart).
+**ÍCONO + ENTRADA (2026-11-30):** ícono = solo el ojo sobre noche (tool/icono/generar_icono_test.dart + `dart run flutter_launcher_icons`, inset 0, fondo #010221); entrada con textura de la intro web y barra de carga real (entrada_page.dart, entradaListaProvider es Notifier). Probado en emulador.
+**PORTAL MONTADO (rama fase-7/portal, versión 0.5.0+5).** Wilmer escribió «Diseño aprobado» (variante B) y pidió fondo predeterminado claro (hecho: Apariencia.claro por defecto). Cliente → `/portal` (rutas.dart decidirRuta); equipo no entra al portal. lib/features/portal/{domain,data,presentation}. Contacto = wa.me/573504461460 y rakundesigns@gmail.com (los públicos de la web). 235 pruebas OK (goldens portal-*). FALTA: probar con cuenta de cliente real y fusionar a main.
+**Rama `demo/profesor-y-portal` (2026-11-30).** Wilmer pidió: (1) datos de ejemplo + cuenta de profesor «con acceso a todo»;
+eligió **en PRODUCCIÓN** (se le advirtió que el profesor verá clientes y dinero reales). `docs/demo/`: demo_datos.sql (solo inserts,
+«PRUEBA APP DEMO», sin pagos/comisiones, re-ejecutable, cotizaciones DEMO-001/002, 4 leads → 4 avisos WhatsApp), demo_limpiar.sql,
+LEEME.md. Probado en PGlite con schema+fase2..20 (scratchpad, se pierde). PENDIENTE: Wilmer corre demo_datos.sql e invita al profesor
+(Más → Equipo → Invitar = equipo con perms null). No hay botón para quitar a alguien del equipo: Supabase → Auth → Delete user.
+(2) **Portal del cliente en la app** · variantes A (portal-*.html) y B más gráfica (portal-b-*.html, proto/portal-b.css, `?rol=cliente-b`, capturas Q*); Wilmer CORRIÓ demo_datos.sql 2026-11-30; («indispensable»; antes fuera de alcance). Prototipo: design/pantallas/portal-*.html (6) con
+`?rol=cliente` (barra Inicio·Parrilla·Agenda·Documentos·Cuenta), galería «Portal del cliente», capturas P*.png,
+matriz y lista en `design/APROBACION_PORTAL.md`. **ALTO: esperar `DISEÑO APROBADO` del portal** antes de Flutter.
+Pendiente de Wilmer: WhatsApp/correo de contacto en Cuenta. Cliente no ve posts borrador/lista (RLS). Sin SQL nuevo.
+
+## Estado anterior · 2026-11-09
 **FASE 3 APROBADA 2026-11-09** ("DISEÑO APROBADO", etiqueta v0.1-diseno-aprobado; DESIGN.md = oficial; cambiarlo requiere consultar a Wilmer).
 **FASE 4 CERRADA 2026-11-09** (Wilmer entró con su cuenta real; etiqueta v0.2-base, fusionada a main). **FASE 5 en curso (rama fase-5/sync).** Proyecto Flutter en la raíz (lib/core, lib/design_system,
 lib/features, app.dart). Correr: `flutter run --dart-define-from-file=env.json` (env.json local, ignorado).

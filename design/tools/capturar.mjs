@@ -54,7 +54,31 @@ const SHOTS = [
   ['92-barra-directora', 'hoy.html?rol=directora'],
   ['93-barra-editor', 'hoy.html?rol=editor'],
   ['94-barra-camara', 'hoy.html?rol=camara'],
-];
+  // Portal del cliente (2026-11-30)
+  ['P1-portal-inicio', 'portal-inicio.html?rol=cliente'],
+  ['P2-portal-parrilla', 'portal-parrilla.html?rol=cliente'],
+  ['P3-portal-aprobar', 'portal-parrilla.html?rol=cliente&hoja=pieza'],
+  ['P4-portal-agenda', 'portal-agenda.html?rol=cliente'],
+  ['P5-portal-pedir-reunion', 'portal-agenda.html?rol=cliente&hoja=pedir'],
+  ['P6-portal-grabacion', 'portal-grabacion.html?rol=cliente'],
+  ['P7-portal-otra-fecha', 'portal-grabacion.html?rol=cliente&hoja=mover'],
+  ['P8-portal-documentos', 'portal-documentos.html?rol=cliente'],
+  ['P9-portal-enviar-material', 'portal-documentos.html?rol=cliente&hoja=subir'],
+  ['PA-portal-cuenta', 'portal-cuenta.html?rol=cliente'],
+  ['PB-portal-vacio', 'portal-inicio.html?rol=cliente&estado=vacio'],
+  ['PC-portal-sin-conexion', 'portal-inicio.html?rol=cliente&estado=offline'],
+  // Portal · variante B (más gráfica)
+  ['Q1-portal-b-inicio', 'portal-b-inicio.html?rol=cliente-b'],
+  ['Q2-portal-b-parrilla', 'portal-b-parrilla.html?rol=cliente-b'],
+  ['Q3-portal-b-aprobar', 'portal-b-parrilla.html?rol=cliente-b&hoja=pieza'],
+  ['Q4-portal-b-cambio', 'portal-b-parrilla.html?rol=cliente-b&hoja=nota'],
+  ['Q5-portal-b-agenda', 'portal-b-agenda.html?rol=cliente-b'],
+  ['Q6-portal-b-pedir', 'portal-b-agenda.html?rol=cliente-b&hoja=pedir'],
+  ['Q7-portal-b-grabacion', 'portal-b-grabacion.html?rol=cliente-b'],
+  ['Q8-portal-b-documentos', 'portal-b-documentos.html?rol=cliente-b'],
+  ['Q9-portal-b-enviar', 'portal-b-documentos.html?rol=cliente-b&hoja=subir'],
+  ['QA-portal-b-cuenta', 'portal-b-cuenta.html?rol=cliente-b'],
+].filter(([n]) => !process.env.SOLO || n.startsWith(process.env.SOLO));
 
 const server = spawn(process.execPath, [`${DESIGN}servir.mjs`], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 600));

@@ -343,9 +343,9 @@ class _Piezas extends StatelessWidget {
           child: Text('Con grabación: +${pesos(x.rec - x.ed)} = ${pesos(x.rec)}${jsVerdad(x.plan['recText']) ? ' · ${x.plan['recText']}' : ''}', style: RkType.mono11.copyWith(color: c.texto3)),
         ),
       ],
-      RkGrupo('Precio de cada pieza dentro de los planes'),
+      RkGrupo('Precio de cada pieza dentro de los planes', icono: Symbols.sell_sharp, color: RkColors.amarillo, numero: 1),
       for (final it in (pz['items'] as Map).values.cast<Map>()) ln('${it['name']}', pesos(n0(it['price'])), sub: 'por ${it['unit']}'),
-      RkGrupo('Paquetes de videos'),
+      RkGrupo('Paquetes de videos', icono: Symbols.video_library_sharp, color: RkColors.azul, numero: 2),
       for (final pk in mapas(pz['packs']))
         ln(
           '${pk['name']}',

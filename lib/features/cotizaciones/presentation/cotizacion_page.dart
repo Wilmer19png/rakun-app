@@ -26,6 +26,7 @@ import 'cotizaciones_page.dart';
 import 'enviar_hoja.dart';
 import 'linea_hoja.dart';
 import 'pago_hoja.dart';
+import '../../../core/utils/soltar.dart';
 
 const _splits = [
   [50, 50],
@@ -540,7 +541,7 @@ class _CotizacionPageState extends ConsumerState<CotizacionPage> {
             ],
           ),
         );
-        ctl.dispose();
+        soltarAlCerrar([ctl]);
         if (nuevo != null && nuevo.trim().isNotEmpty) {
           bloques[i]['title'] = nuevo.trim();
           _cambio();
@@ -562,8 +563,8 @@ class _CotizacionPageState extends ConsumerState<CotizacionPage> {
         ],
       ),
     );
-    ctl.dispose();
-    if (v == null) return;
+    soltarAlCerrar([ctl]);
+    if (v == null || v.trim().isEmpty) return; // casilla vacía = como CANCELAR
     final partes = v.split(RegExp(r'[^\d]+')).map((x) => int.tryParse(x) ?? 0).where((x) => x > 0).toList();
     if (partes.isEmpty || partes.fold(0, (a, b) => a + b) != 100) {
       setState(() => _msg = 'Las cuotas deben sumar 100 %.');

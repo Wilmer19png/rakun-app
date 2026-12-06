@@ -636,3 +636,19 @@ body:not(.has-nav) .snack { bottom: 24px; }
 [data-theme="claro"] .light--mid { color: var(--white); }
 [data-theme="claro"] .light--mid::before { box-shadow: inset 0 0 0 1px var(--white); }
 [data-theme="claro"] .bub.is-pin .bub__b { border-color: var(--white); }
+
+/* ---------- Portal del cliente ---------- */
+.etapas { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; margin: 14px 0 10px; }
+.etapas i { height: 6px; background: var(--line-2); }
+.etapas i.is-done { background: var(--mist); }
+.etapas i.is-now { background: var(--pink); }
+.proj { padding: 20px var(--g); border-bottom: 1px solid var(--line); }
+.proj__k { margin: 0 0 8px; }
+.proj__t { margin: 0; font: 400 30px/.95 var(--kd); text-transform: uppercase; }
+.proj__t em { font-style: normal; color: var(--pink); }
+.proj__now { margin: 0; color: var(--mist); font-size: 14px; }
+.proj__now b { color: var(--white); font-weight: 500; }
+.prep { display: grid; }
+.prep label { display: flex; gap: 14px; align-items: center; min-height: 56px; padding: 0 var(--g); border-bottom: 1px solid var(--line); }
+.prep input { width: 22px; height: 22px; accent-color: var(--pink); flex: none; }
+.prep input:checked + span { color: var(--mist); text-decoration: line-through; text-decoration-color: var(--mist); }

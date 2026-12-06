@@ -77,8 +77,11 @@ class Resorte {
 
 /// El ojo vivo. [explora]: mira a puntos al azar. [abreAlEntrar]: empieza cerrado y se abre.
 class RakunOjo extends StatefulWidget {
-  const RakunOjo({super.key, this.ancho = 88, this.explora = true, this.abreAlEntrar = false, this.parpadea = true});
+  const RakunOjo({super.key, this.ancho = 88, this.explora = true, this.abreAlEntrar = false, this.parpadea = true, this.parpado = RkColors.navy});
 
+  /// Color del párpado. Sobre la noche se usa [parpadoNoche] (como `--i-fur` de la intro web).
+  final Color parpado;
+  static const parpadoNoche = Color(0xFF24336B);
   final double ancho;
   final bool explora;
   final bool abreAlEntrar;
@@ -178,6 +181,7 @@ class _RakunOjoState extends State<RakunOjo> with SingleTickerProviderStateMixin
               abre: _clamp(_abre.valor, 0, 1.08),
               iris: Offset(_ix.valor, _iy.valor),
               pupila: _pupila.valor,
+              parpado: widget.parpado,
             ),
           ),
         ),
@@ -187,7 +191,8 @@ class _RakunOjoState extends State<RakunOjo> with SingleTickerProviderStateMixin
 }
 
 class _OjoPainter extends CustomPainter {
-  _OjoPainter({required this.abre, required this.iris, required this.pupila});
+  _OjoPainter({required this.abre, required this.iris, required this.pupila, this.parpado = RkColors.navy});
+  final Color parpado;
   final double abre, pupila;
   final Offset iris;
 
@@ -196,11 +201,11 @@ class _OjoPainter extends CustomPainter {
     canvas.save();
     canvas.scale(size.width / _viewW, size.height / _viewH);
     final exterior = _outerPath(abre);
-    canvas.drawPath(exterior, Paint()..color = RkColors.navy);
+    canvas.drawPath(exterior, Paint()..color = parpado);
     canvas.drawPath(
       exterior,
       Paint()
-        ..color = RkColors.navy
+        ..color = parpado
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3
         ..strokeJoin = StrokeJoin.round,
@@ -225,5 +230,5 @@ class _OjoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_OjoPainter o) => o.abre != abre || o.iris != iris || o.pupila != pupila;
+  bool shouldRepaint(_OjoPainter o) => o.abre != abre || o.iris != iris || o.pupila != pupila || o.parpado != parpado;
 }

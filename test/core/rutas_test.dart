@@ -20,8 +20,15 @@ void main() {
   test('perfil cargando: entrada', () => expect(ir('/hoy', perfil: const AsyncLoading<Perfil?>()), '/'));
   test('perfil con error: entrada (allí se reintenta)', () => expect(ir('/hoy', perfil: AsyncError<Perfil?>(Exception('x'), StackTrace.empty)), '/'));
   test('perfil inexistente: entrada', () => expect(ir('/hoy', perfil: const AsyncData<Perfil?>(null)), '/'));
-  test('cliente: acceso negado', () => expect(ir('/hoy', perfil: const AsyncData(cliente)), '/sin-acceso'));
-  test('cliente no puede saltarse el acceso negado', () => expect(ir('/mas', perfil: const AsyncData(cliente)), '/sin-acceso'));
+  // Portal del cliente (2026-11-30): el cliente entra a su portal y solo a él
+  test('cliente desde la entrada: va a su portal', () => expect(ir('/', perfil: const AsyncData(cliente)), '/portal'));
+  test('cliente desde el login: va a su portal', () => expect(ir('/login', perfil: const AsyncData(cliente)), '/portal'));
+  test('cliente no puede abrir el gestor', () => expect(ir('/hoy', perfil: const AsyncData(cliente)), '/portal'));
+  test('cliente no puede abrir una ficha del gestor', () => expect(ir('/proyectos/abc', perfil: const AsyncData(cliente)), '/portal'));
+  test('cliente en su parrilla: se queda', () => expect(ir('/portal/parrilla', perfil: const AsyncData(cliente)), isNull));
+  test('cliente en una grabación: se queda', () => expect(ir('/portal/grabacion/abc', perfil: const AsyncData(cliente)), isNull));
+  test('equipo no entra al portal: va a Hoy', () => expect(ir('/portal'), '/hoy'));
+  test('«/portalx» no cuenta como portal', () => expect(ir('/portalx', perfil: const AsyncData(cliente)), '/portal'));
   test('equipo desde el login: va a Hoy', () => expect(ir('/login'), '/hoy'));
   test('equipo desde la entrada: va a Hoy', () => expect(ir('/'), '/hoy'));
   test('equipo en una sección: se queda', () => expect(ir('/proyectos'), isNull));

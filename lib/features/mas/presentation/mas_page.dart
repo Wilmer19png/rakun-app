@@ -13,6 +13,7 @@ import '../../../design_system/componentes.dart';
 import '../../../design_system/tipografia.dart';
 import '../../../design_system/tokens.dart';
 import '../../seccion/presentation/seccion_pendiente_page.dart';
+import '../../../core/utils/soltar.dart';
 
 /// Más: perfil, el resto de infoSecciones según permisos, y la cuenta (apariencia, clave, salir).
 class MasPage extends ConsumerWidget {
@@ -62,9 +63,9 @@ class MasPage extends ConsumerWidget {
                 style: RkType.small.copyWith(color: c.texto3),
               ),
             ),
-          const RkGrupo('Cuenta'),
-          const _Apariencia(),
-          RkFila(titulo: 'Cambiar contraseña', final_: Padding(padding: const EdgeInsets.only(right: 12), child: Icon(Symbols.password_sharp, color: c.texto3)), onTap: () => _cambiarClave(context, ref)),
+          const RkGrupo('Cuenta', icono: Symbols.person_sharp, color: RkColors.rosa),
+          const SelectorApariencia(),
+          RkFila(titulo: 'Cambiar contraseña', final_: Padding(padding: const EdgeInsets.only(right: 12), child: Icon(Symbols.password_sharp, color: c.texto3)), onTap: () => cambiarClaveHoja(context, ref)),
           RkFila(
             titulo: 'Abrir el gestor web',
             subtitulo: const Text('Para lo que solo vive en la web'),
@@ -92,14 +93,17 @@ class MasPage extends ConsumerWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(RkSpace.g, 20, RkSpace.g, 24),
-            child: Text('RAKÜN Studio 0.4 · prueba', style: RkType.mono12.copyWith(color: c.texto3)),
+            child: Text('RAKÜN Studio 0.6', style: RkType.mono12.copyWith(color: c.texto3)),
           ),
         ]),
       ),
     ]);
   }
 
-  Future<void> _cambiarClave(BuildContext context, WidgetRef ref) async {
+}
+
+/// Hoja «Cambiar contraseña» (password.js). La usan Más y la Cuenta del portal.
+Future<void> cambiarClaveHoja(BuildContext context, WidgetRef ref) async {
     final ctrl = TextEditingController();
     String? error;
     await mostrarHoja<void>(
@@ -126,8 +130,7 @@ class MasPage extends ConsumerWidget {
         ]);
       }),
     );
-    ctrl.dispose();
-  }
+    soltarAlCerrar([ctrl]);
 }
 
 class _Avatar extends StatelessWidget {
@@ -188,8 +191,8 @@ class _Rejilla extends StatelessWidget {
   }
 }
 
-class _Apariencia extends ConsumerWidget {
-  const _Apariencia();
+class SelectorApariencia extends ConsumerWidget {
+  const SelectorApariencia({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

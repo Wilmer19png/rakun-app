@@ -437,6 +437,44 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
   prueba, Tarifas (cambiar un % y descartar). Creados y borrados desde la app: una tarea «PRUEBA APP seguimiento», el cliente
   «PRUEBA APP cliente» (con su proyecto, cotización y pagos de prueba) y un proyecto «PRUEBA APP trabajo» con su portada.
 
+### 2026-11-30 · Datos de ejemplo para la evaluación y prototipo del portal del cliente (rama demo/profesor-y-portal)
+- **Qué:** (1) `docs/demo/`: datos de ejemplo «PRUEBA APP DEMO» para que un profesor evalúe la app, su limpieza y la guía
+  (`docs/demo/LEEME.md`). (2) Prototipo del **portal del cliente** dentro de la app: 6 pantallas en `design/pantallas/portal-*.html`
+  y la matriz de paridad contra `portal.js` en `design/APROBACION_PORTAL.md`.
+- **Por qué:** Wilmer decidió cargar los datos en producción (sabiendo que el profesor también verá lo real) y pidió el portal
+  porque es indispensable. El portal estaba fuera del encargo original, así que primero va el diseño.
+- **Cómo se comprobó:** los datos de ejemplo se corrieron en PGlite (Postgres local) después de cargar schema.sql y fase2 a fase20.
+  La primera corrida crea 4 solicitudes, 4 clientes, 2 proyectos y 6 posts; la segunda no duplica nada; la limpieza deja todo en 0.
+  Las capturas del portal salieron con `SOLO=P npm run capturas` (en `design/tools`).
+- **Falta:** Wilmer corre `demo_datos.sql` e invita al profesor; `DISEÑO APROBADO` del portal antes de montarlo en Flutter.
+
+### 2026-11-30 · Portal del cliente en la app (rama fase-7/portal) · versión 0.5
+- **Qué:** Wilmer aprobó el diseño del portal (variante B, «Diseño aprobado») y pidió que el **fondo predeterminado sea
+  claro** (crema). Hecho:
+  - Tema claro por defecto para toda la app (quien ya eligió uno lo conserva): `lib/design_system/apariencia.dart`.
+  - Un cliente que entra ya no ve «Sin acceso»: va a **su portal** (`/portal`); el equipo no puede abrir el portal.
+  - `lib/features/portal/`: Inicio (01 Te toca · 02 Tus proyectos con línea de tiempo · 03 Lo próximo · 04 ¿Hablamos?),
+    Parrilla (muro de piezas, aprobar o pedir cambio con atajos), Agenda (+ pedir reunión con Cal.com o escribiendo),
+    Grabación (Confirmo · Otra fecha · Cómo llegar · quién va · «Ten listo» guardado en el teléfono), Documentos
+    (carpetas, abrir con enlace de 5 min, enviar material por foto, galería, archivo o enlace) y Cuenta (WhatsApp y correo
+    públicos de RAKÜN, quién está a cargo, apariencia, contraseña, salir).
+  - Mismas consultas y RPC que `portal.js` (`review_post`, `respond_shoot`, `team_members`); lo que ve el cliente lo filtra RLS.
+    No hizo falta SQL nuevo.
+- **Cómo se comprobó:** `flutter analyze` sin problemas; **235 pruebas** OK (nuevas: `test/features/portal_test.dart` con la
+  lógica, 8 casos de rutas del cliente y `test/visual/portal_test.dart` con 18 capturas del portal en los dos temas).
+- **Falta:** probarlo con una cuenta de cliente real (ver `docs/demo/LEEME.md`, punto 4) en el teléfono.
+
+### 2026-11-30 · Ícono negro con el ojo y entrada con barra de carga (rama fase-7/portal)
+- **Ícono:** solo el ojo de la app sobre la noche (#010221). Se genera con el mismo componente del ojo:
+  `flutter test tool/icono/generar_icono_test.dart` y luego `dart run flutter_launcher_icons`
+  (`adaptive_icon_foreground_inset: 0`, porque el margen de 16 % que pone el paquete achicaba el ojo).
+- **Entrada:** el ojo sobre la textura de la intro web (grano y polvo que hierve) y la barra de carga de la web con sus
+  mensajes. La barra solo llega al 100 % cuando cargaron la sesión, el perfil y la primera pantalla (Hoy o el portal), así que
+  al entrar ya no aparece la lista «cargando».
+- **Comprobado en el emulador** (Pixel_10) con la cuenta de Wilmer: ícono en la pantalla de inicio, entrada con «Listo,
+  bajemos 090 %» y Hoy con sus datos al terminar. 241 pruebas OK. Nota: la versión de prueba (debug) tarda ~10 s en mostrar
+  la primera pantalla en el emulador; la versión final es mucho más rápida.
+
 ## 10. Estado actual y próximos pasos
 
 - ✅ Fase 0 · ambiente listo y comprobado.

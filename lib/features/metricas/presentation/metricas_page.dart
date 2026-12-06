@@ -285,7 +285,7 @@ class _Rakun extends StatelessWidget {
           ),
         ),
         if (porAnuncio.isNotEmpty) ...[
-          RkGrupo('Por anuncio', accion: 'CAMPAÑAS', onAccion: alVerCampanas),
+          RkGrupo('Por anuncio', accion: 'CAMPAÑAS', onAccion: alVerCampanas, icono: Symbols.campaign_sharp, color: RkColors.rosa),
           for (final a in porAnuncio)
             RkFila(
               titulo: esIdMeta(a['ad']) ? 'Anuncio ID ${a['ad']}' : (jsVerdad(a['ad']) ? '${a['ad']}' : '${a['campaign'] ?? '—'}'),
@@ -306,7 +306,7 @@ class _Rakun extends StatelessWidget {
               ),
             ),
         ],
-        RkGrupo('Páginas más vistas'),
+        RkGrupo('Páginas más vistas', icono: Symbols.web_sharp, color: RkColors.azul),
         if (paginas.isEmpty) vacio('Aún no hay visitas en este periodo.'),
         for (final p in paginas)
           Padding(
@@ -331,7 +331,7 @@ class _Rakun extends StatelessWidget {
               ],
             ),
           ),
-        RkGrupo('¿Qué buscas? · qué eligen al entrar'),
+        RkGrupo('¿Qué buscas? · qué eligen al entrar', icono: Symbols.search_sharp, color: RkColors.amarillo),
         if (totalPicks == 0)
           vacio('Aún nadie ha elegido en este periodo.')
         else ...[
@@ -353,7 +353,7 @@ class _Rakun extends StatelessWidget {
         for (final (n, v) in [('Personas', m['visitors']), ('Solicitudes', m['leads']), ('Cotizadas', m['quotes_sent']), ('Aceptadas', m['quotes_won'])])
           ref(n, _num(v)),
         if (mapas(m['refs']).isNotEmpty) ...[sub('De dónde llegan'), for (final r in mapas(m['refs'])) ref('${r['ref']}', _num(r['n']))],
-        RkGrupo('WhatsApp · quién nos escribe'),
+        RkGrupo('WhatsApp · quién nos escribe', icono: Symbols.chat_sharp, color: RkColors.lila),
         if (wa == null)
           vacio('Falta correr supabase/fase16.sql en Supabase para contar los clics en WhatsApp.')
         else if (n0(wa['total']) == 0)
@@ -380,10 +380,10 @@ class _Rakun extends StatelessWidget {
             ),
           ),
         ],
-        RkGrupo('Planes más pedidos'),
+        RkGrupo('Planes más pedidos', icono: Symbols.trending_up_sharp, color: RkColors.azul),
         if (mapas(m['lead_plans']).isEmpty) vacio('Sin solicitudes en este periodo.'),
         for (final p in mapas(m['lead_plans'])) ref('${p['plan'] ?? '—'}', _num(p['n'])),
-        RkGrupo('Planes más vendidos'),
+        RkGrupo('Planes más vendidos', icono: Symbols.workspace_premium_sharp, color: RkColors.amarillo),
         if (!plata)
           vacio('Solo quien ve plata.')
         else if (mapas(m['sold_plans']).isEmpty)

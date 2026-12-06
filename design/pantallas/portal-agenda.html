@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal · Agenda · RAKÜN Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,300..400,0..1,0&display=block">
+<link rel="stylesheet" href="../proto/app.css">
+<script src="../proto/tema.js"></script>
+</head>
+<body data-screen="portal-agenda" data-nav="p-agenda">
+<header class="top top--large">
+  <div class="top__row"><span class="top__sp"></span><button class="ib" type="button" aria-label="Ver anteriores"><span class="ic">history</span></button></div>
+  <h1 class="top__title">Agenda</h1>
+</header>
+<main class="main">
+  <div class="chips" data-single role="group" aria-label="Qué ver">
+    <button class="chip" type="button" aria-pressed="true">Todo</button>
+    <button class="chip" type="button" aria-pressed="false"><span class="ic ic--sm">videocam</span>Grabaciones</button>
+    <button class="chip" type="button" aria-pressed="false"><span class="ic ic--sm">groups</span>Reuniones</button>
+  </div>
+  <div data-region data-live="Te agendamos una reunión">
+    <h2 class="gh"><span>Pediste</span><b>1</b></h2>
+    <div class="list">
+      <div class="row row--lead">
+        <span class="when"><b class="dim">?</b><span>por definir</span></span>
+        <span><span class="row__t">Dudas sobre la música del video</span><span class="row__s">“Martes o jueves en la tarde” · te confirmamos pronto</span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <h2 class="gh"><span>Lun 10 nov</span></h2>
+    <div class="list">
+      <div class="row row--lead">
+        <span class="when"><b>3:00</b><span>p. m.</span></span>
+        <span class="row__a"><span class="row__t">Revisión de la parrilla</span><span class="row__s"><span class="ic ic--sm" style="color:var(--mist)">videocam</span>Meet · 30 min · con Mariana</span></span>
+        <span class="row__r"><a class="ib" href="https://meet.google.com" aria-label="Entrar a la reunión"><span class="ic">open_in_new</span></a></span>
+      </div>
+    </div>
+
+    <h2 class="gh"><span>Sáb 15 nov</span></h2>
+    <div class="list">
+      <div class="row row--lead">
+        <span class="when"><b>9:00</b><span>a. m.</span></span>
+        <a class="row__a" href="portal-grabacion.html"><span class="row__t">Grabación · Consultorio</span><span class="row__s"><span class="w w--marca">3 h</span> Alexander y Sofía · <span class="pk">confírmanos</span></span></a>
+        <span class="row__r"><a class="ib" href="https://maps.google.com" aria-label="Cómo llegar"><span class="ic">near_me</span></a></span>
+      </div>
+    </div>
+
+    <h2 class="gh"><span>Anteriores</span></h2>
+    <div class="list">
+      <div class="row row--lead">
+        <span class="when"><b>4</b><span>nov</span></span>
+        <span><span class="row__t">Arranque del proyecto</span><span class="row__s">Realizada · <span class="dim">Acuerdos: 5 páginas, blog y formulario…</span></span></span>
+        <span></span>
+      </div>
+    </div>
+    <div class="end"></div>
+  </div>
+  <template data-empty>
+    <div class="empty"><svg class="empty__eye" data-eye="eye-vacio" data-eye-explore></svg><p class="empty__t">Agenda <em>libre.</em></p><p>Cuando agendemos una grabación o reunión, aquí verás la fecha, el lugar, quién va y qué preparar.</p></div>
+  </template>
+</main>
+<button class="fab" type="button" data-open="pedir" aria-label="Pedir una reunión" data-write><span class="ic">add</span></button>
+
+<section class="sheet" id="pedir" role="dialog" aria-modal="true" aria-labelledby="pd-t">
+  <div class="sheet__grab"></div>
+  <div class="sheet__h"><h2 class="sheet__t" id="pd-t">Pedir una reunión</h2><button class="ib" type="button" data-close aria-label="Cerrar"><span class="ic">close</span></button></div>
+  <div class="sheet__b">
+    <a class="btn btn--line btn--block" href="https://cal.com" style="margin-bottom:12px"><span class="ic ic--sm">event</span>Elegir horario en el calendario</a>
+    <p style="margin:0 0 16px;color:var(--mist)">O cuéntanos de qué quieres hablar y qué horarios te sirven. Te confirmamos con el link de la videollamada.</p>
+    <label class="f"><span>Tema *</span><input class="in" maxlength="160" placeholder="Dudas sobre la parrilla"></label>
+    <label class="f"><span>Días y horas que te sirven</span><textarea class="in" rows="3" maxlength="1000" placeholder="Martes o jueves en la tarde"></textarea></label>
+  </div>
+  <div class="sheet__f"><button class="btn btn--block" type="button" data-write data-snack="Reunión pedida · te confirmamos pronto">Pedir reunión</button></div>
+</section>
+<script type="module" src="../proto/app.js"></script>
+</body>
+</html>

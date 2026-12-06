@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import 'bloques.dart';
 import 'ojo/ojo.dart';
 import 'tipografia.dart';
 import 'tokens.dart';
@@ -156,8 +157,14 @@ class RkEtiqueta extends StatelessWidget {
 
 /* ---------------- Encabezado de grupo ---------------- */
 class RkGrupo extends StatelessWidget {
-  const RkGrupo(this.titulo, {super.key, this.cuenta, this.urgente = false, this.accion, this.onAccion});
+  const RkGrupo(this.titulo, {super.key, this.cuenta, this.urgente = false, this.accion, this.onAccion, this.icono, this.color, this.numero});
   final String titulo;
+
+  /// Con ícono: encabezado de bloque (cuadrito de color, número y título grande), como el portal
+  /// (Wilmer, 2026-11-30). Sin ícono: el encabezado mono de siempre (listas de opciones).
+  final IconData? icono;
+  final Color? color;
+  final int? numero;
   final int? cuenta;
   final bool urgente;
   final String? accion;
@@ -165,6 +172,9 @@ class RkGrupo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (icono != null) {
+      return EncabezadoSeccion(numero: numero, titulo: titulo, icono: icono!, color: this.color ?? RkColors.lila, cuenta: accion == null ? cuenta : null, accion: accion, onAccion: onAccion);
+    }
     final c = RkColors.of(context);
     final color = urgente && !c.esClaro ? RkColors.rosa : c.texto2;
     final estilo = RkType.mono12.copyWith(letterSpacing: 12 * .08, color: color);

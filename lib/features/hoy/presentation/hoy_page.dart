@@ -13,6 +13,7 @@ import '../../../core/sync/en_vivo.dart';
 import '../../../core/utils/abrir.dart';
 import '../../../core/utils/fechas.dart';
 import '../../../core/utils/texto.dart';
+import '../../../design_system/bloques.dart';
 import '../../../design_system/componentes.dart';
 import '../../../design_system/ojo/ojo.dart';
 import '../../../design_system/tipografia.dart';
@@ -75,6 +76,11 @@ class _HoyPageState extends ConsumerState<HoyPage> {
 
     Perfil? persona(String? id) => equipo.where((x) => x.id == id).firstOrNull;
 
+    // secciones numeradas con ícono (como el portal; Wilmer, 2026-11-30)
+    var n = 0;
+    Widget seccion(String titulo, IconData icono, Color color, {int? cuenta, String? accion, VoidCallback? onAccion}) =>
+        EncabezadoSeccion(numero: ++n, titulo: titulo, icono: icono, color: color, cuenta: cuenta, accion: accion, onAccion: onAccion);
+
     final hijos = <Widget>[
       _Saludo(nombre: perfil?.primerNombre ?? 'equipo', ahora: ahora, resumen: datos == null || (!terminados && tareas.isEmpty) ? null : _Resumen(tareas: tareas, terminados: terminados, ahora: ahora)),
       if (datos?.desdeCache ?? false) RkSinConexion(desde: horaCorta(datos!.guardadoA!)),
@@ -96,7 +102,7 @@ class _HoyPageState extends ConsumerState<HoyPage> {
     // lo del seguimiento de campañas (11 Métricas) asignado a mí, como en Mis pendientes de la web
     final mio = terminados ? const SeguimientoMio() : (ref.watch(seguimientoMioProvider).value ?? const SeguimientoMio());
     if (!mio.vacio) {
-      hijos.add(RkGrupo('Seguimiento de campañas', cuenta: mio.total));
+      hijos.add(seccion('Seguimiento de campañas', Symbols.campaign_sharp, RkColors.azul, cuenta: mio.total));
       final linea = mio.lineaHoy(ahora: ahora);
       if (linea != null) {
         hijos.add(Padding(
@@ -138,7 +144,7 @@ class _HoyPageState extends ConsumerState<HoyPage> {
       if (lista.isEmpty) {
         hijos.add(Padding(padding: const EdgeInsets.all(RkSpace.g), child: Text('Aún no hay entregas aprobadas.', style: RkType.body.copyWith(color: c.texto2))));
       } else {
-        hijos.add(RkGrupo('Aprobado', cuenta: lista.length));
+        hijos.add(seccion('Aprobado', Symbols.check_circle_sharp, c.ok, cuenta: lista.length));
         for (final t in lista) {
           hijos.add(_FilaTarea(t: t, ahora: ahora, revisa: persona(t.d.revisa), hizo: persona(t.d.hace)));
         }
@@ -147,7 +153,7 @@ class _HoyPageState extends ConsumerState<HoyPage> {
       for (final g in GrupoHoy.values) {
         final ts = lista.where((t) => grupoDe(t, ahora: ahora) == g).toList();
         if (ts.isEmpty) continue;
-        hijos.add(RkGrupo(g.nombre, cuenta: ts.length, urgente: g == GrupoHoy.vencido));
+        hijos.add(seccion(g.nombre, iconoGrupo(g).$1, iconoGrupo(g).$2, cuenta: ts.length));
         for (final t in ts) {
           hijos.add(_FilaTarea(
             t: t,
@@ -167,7 +173,7 @@ class _HoyPageState extends ConsumerState<HoyPage> {
     if (agenda != null && (agenda.hoy.isNotEmpty || agenda.pedidas.isNotEmpty)) {
       final refsAg = ref.watch(referenciasAgendaProvider).value ?? const Referencias();
       final confirma = puede(perfil, 'reuniones', editar: true) && !sinRed;
-      hijos.add(RkGrupo('Agenda de hoy', accion: 'Agenda', onAccion: () => context.go('/agenda')));
+      hijos.add(seccion('Agenda de hoy', Symbols.calendar_month_sharp, RkColors.azul, accion: 'Agenda', onAccion: () => context.go('/agenda')));
       for (final e in agenda.hoy) {
         hijos.add(e.g != null
             ? FilaGrabacion(g: e.g!, cliente: refsAg.cliente(e.g!.clienteId)?.nombre ?? '—')
@@ -183,18 +189,18 @@ class _HoyPageState extends ConsumerState<HoyPage> {
       }
     }
     if (nuevas.isNotEmpty) {
-      hijos.add(RkGrupo('Solicitudes nuevas', accion: 'Ver todas', onAccion: () => context.go('/solicitudes')));
+      hijos.add(seccion('Solicitudes nuevas', Symbols.inbox_sharp, RkColors.rosa, accion: 'Ver todas', onAccion: () => context.go('/solicitudes')));
       for (final s in nuevas) {
         hijos.add(_FilaSolicitud(s: s));
       }
     }
     if (mensajes.isNotEmpty) {
-      hijos.add(RkGrupo('Mensajes sin ver', cuenta: mensajes.length));
+      hijos.add(seccion('Mensajes sin ver', Symbols.forum_sharp, RkColors.lila, cuenta: mensajes.length));
       for (final m in mensajes.take(3)) {
         hijos.add(_Mensaje(m: m, autor: persona(m.autor), onVisto: sinRed || perfil == null ? null : () => _marcarVisto(m, perfil.id)));
       }
     }
-    if (ganancias.hayAlgo) hijos.add(_LoQueGanas(g: ganancias));
+    if (ganancias.hayAlgo) hijos.add(_LoQueGanas(g: ganancias, encabezado: seccion('Lo que ganas', Symbols.payments_sharp, RkColors.amarillo)));
 
     final todoAlDia = datos != null && !terminados && tareas.isEmpty && nuevas.isEmpty && mensajes.isEmpty && mio.vacio && (agenda == null || (agenda.hoy.isEmpty && agenda.pedidas.isEmpty));
     if (todoAlDia) {
@@ -259,7 +265,7 @@ class _Saludo extends StatelessWidget {
   }
 }
 
-/// "Tienes 6 pendientes en 3 proyectos · 2 vencidos · 3 para hoy." (la frase de la web)
+/// Resumen de Hoy: 3 contadores (pendientes · vencidos · para hoy) con los mismos números de la frase de la web.
 class _Resumen extends StatelessWidget {
   const _Resumen({required this.tareas, required this.terminados, required this.ahora});
   final List<Tarea> tareas;
@@ -273,23 +279,14 @@ class _Resumen extends StatelessWidget {
     if (terminados) return Text('Lo último que entregaste y te aprobaron.', style: estilo);
     if (tareas.isEmpty) return Text('No tienes pendientes. Cuando te asignen un entregable aparece aquí.', style: estilo);
     final r = resumen(tareas, ahora: ahora);
-    final fuerte = TextStyle(color: c.texto, fontWeight: FontWeight.w500);
-    return Text.rich(
-      TextSpan(children: [
-        const TextSpan(text: 'Tienes '),
-        TextSpan(text: '${r.total} ${r.total == 1 ? 'pendiente' : 'pendientes'}', style: fuerte),
-        TextSpan(text: ' en ${r.proyectos} ${r.proyectos == 1 ? 'proyecto' : 'proyectos'}'),
-        if (r.vencidos > 0) ...[
-          const TextSpan(text: ' · '),
-          // en claro, texto navy con marca rosa (nunca rosa pequeño sobre crema)
-          if (c.esClaro) WidgetSpan(alignment: PlaceholderAlignment.middle, child: Container(width: 6, height: 6, margin: const EdgeInsets.only(right: 5), color: RkColors.rosa)),
-          TextSpan(text: '${r.vencidos} ${r.vencidos == 1 ? 'vencido' : 'vencidos'}', style: fuerte.copyWith(color: c.rosaTexto)),
-        ],
-        if (r.hoy > 0) TextSpan(text: ' · ${r.hoy} para hoy'),
-        const TextSpan(text: '.'),
-      ]),
-      style: estilo,
-    );
+    // contadores con ícono en lugar de la frase larga (como el portal; Wilmer, 2026-11-30)
+    return Row(children: [
+      Expanded(child: Contador(icono: Symbols.checklist_sharp, color: RkColors.azul, n: r.total, texto: r.total == 1 ? 'pendiente' : 'pendientes')),
+      const SizedBox(width: 6),
+      Expanded(child: Contador(icono: Symbols.warning_sharp, color: RkColors.rosa, n: r.vencidos, texto: r.vencidos == 1 ? 'vencido' : 'vencidos', destacado: r.vencidos > 0)),
+      const SizedBox(width: 6),
+      Expanded(child: Contador(icono: Symbols.today_sharp, color: RkColors.amarillo, n: r.hoy, texto: 'para hoy')),
+    ]);
   }
 }
 
@@ -518,8 +515,9 @@ class _Mensaje extends StatelessWidget {
 }
 
 class _LoQueGanas extends StatelessWidget {
-  const _LoQueGanas({required this.g});
+  const _LoQueGanas({required this.g, required this.encabezado});
   final Ganancias g;
+  final Widget encabezado;
 
   @override
   Widget build(BuildContext context) {
@@ -541,7 +539,7 @@ class _LoQueGanas extends StatelessWidget {
           ),
         );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const RkGrupo('Lo que ganas'),
+      encabezado,
       Padding(
         padding: const EdgeInsets.fromLTRB(RkSpace.g, 14, RkSpace.g, 0),
         child: IntrinsicHeight(
@@ -554,3 +552,13 @@ class _LoQueGanas extends StatelessWidget {
     ]);
   }
 }
+
+/// Ícono y color del encabezado de cada grupo de Hoy.
+(IconData, Color) iconoGrupo(GrupoHoy g) => switch (g) {
+      GrupoHoy.vencido => (Symbols.warning_sharp, RkColors.rosa),
+      GrupoHoy.revisar => (Symbols.rate_review_sharp, RkColors.lila),
+      GrupoHoy.hoy => (Symbols.today_sharp, RkColors.amarillo),
+      GrupoHoy.semana => (Symbols.date_range_sharp, RkColors.azul),
+      GrupoHoy.luego => (Symbols.upcoming_sharp, RkColors.lila),
+      GrupoHoy.sin => (Symbols.event_busy_sharp, RkColors.lila),
+    };

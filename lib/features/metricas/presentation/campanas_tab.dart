@@ -238,7 +238,7 @@ class _CampanasTabState extends ConsumerState<CampanasTab> {
             ),
           ),
           if (d.leads.isNotEmpty) ...[
-            RkGrupo('Últimos formularios desde anuncios'),
+            RkGrupo('Últimos formularios desde anuncios', icono: Symbols.contact_page_sharp, color: RkColors.azul),
             for (final x in d.leads.take(12)) _FilaLead(x: x, conAnuncio: true),
           ] else if (d.leadsOcultos)
             Padding(

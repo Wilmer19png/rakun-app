@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -18,6 +19,7 @@ import '../../cotizaciones/domain/comisiones.dart';
 import '../../cotizaciones/domain/js.dart';
 import '../../cotizaciones/domain/pagos.dart';
 import '../domain/dinero.dart';
+import '../../../core/utils/soltar.dart';
 
 /// Lo que se lee para el panel (las mismas consultas que moneyPanel de la web).
 class DatosDinero {
@@ -192,7 +194,7 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
               ),
           ]),
         ),
-      RkGrupo('Lo que gana cada quien por tarea${r.mensual ? ' · este mes' : ''}'),
+      RkGrupo('Lo que gana cada quien por tarea${r.mensual ? ' · este mes' : ''}', icono: Symbols.groups_sharp, color: RkColors.azul),
       if (d.tareas.isEmpty) Padding(padding: const EdgeInsets.all(RkSpace.g), child: Text('Aún no hay entregables.', style: RkType.body.copyWith(color: c.texto2))),
       for (final t in d.tareas)
         Opacity(
@@ -219,12 +221,12 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
         ),
       if (_msg != null) Padding(padding: const EdgeInsets.fromLTRB(RkSpace.g, 8, RkSpace.g, 0), child: Text(_msg!, style: RkType.mono11.copyWith(color: c.texto3))),
       if (d.quote != null) ...[
-        RkGrupo('Pagos del cliente', cuenta: d.pagos.length),
+        RkGrupo('Pagos del cliente', cuenta: d.pagos.length, icono: Symbols.payments_sharp, color: RkColors.amarillo),
         if (d.pagos.isEmpty) Padding(padding: const EdgeInsets.all(RkSpace.g), child: Text('Sin pagos registrados.', style: RkType.body.copyWith(color: c.texto2))),
         for (final x in d.pagos)
           _Ref(izq: [_diaLargo('${x['paid_on']}'), '${x['method']}', if (jsVerdad(x['note'])) '${x['note']}'].join(' · '), der: pesos(n0(x['amount']))),
         if (d.comisiones.isNotEmpty) ...[
-          RkGrupo('Comisiones de ${nombre(d.comisiones.first['manager_id'] as String?)}'),
+          RkGrupo('Comisiones de ${nombre(d.comisiones.first['manager_id'] as String?)}', icono: Symbols.percent_sharp, color: RkColors.lila),
           for (final m in d.comisiones)
             _Ref(
               izq: [
@@ -257,8 +259,7 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
       final v = n0(valor.text.replaceAll(RegExp(r'\D'), ''));
       await _guardarTarea(t['id'] as String, {'pay_amount': v == 0 ? null : limpio(v), 'pay_note': nota.text.trim().isEmpty ? null : nota.text.trim()});
     }
-    nota.dispose();
-    valor.dispose();
+    soltarAlCerrar([nota, valor]);
   }
 
   /// El pago de un mes de Redes (desde el mes 2): el pago y la comisión mensual, en un solo paso (fase20.sql).
@@ -306,7 +307,7 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
       pie: Builder(builder: (ctx) => FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('GUARDAR EL PAGO'))),
     );
     final v = n0(monto.text.replaceAll(RegExp(r'\D'), ''));
-    monto.dispose();
+    soltarAlCerrar([monto]);
     if (ok != true || !mounted) return;
     if (v <= 0) return setState(() => _msg = 'Escribe el monto.');
     setState(() => _msg = 'Guardando…');

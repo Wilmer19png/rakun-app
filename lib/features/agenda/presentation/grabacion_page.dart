@@ -122,7 +122,7 @@ class GrabacionPage extends ConsumerWidget {
         ),
         if (g.pideOtraFecha && (g.notaCliente ?? '').isNotEmpty) dato('El cliente', Text('“${g.notaCliente}”', style: TextStyle(color: c.texto2))),
         if (g.prepara.isNotEmpty) ...[
-          RkGrupo('Qué prepara el cliente', cuenta: g.prepara.length),
+          RkGrupo('Qué prepara el cliente', cuenta: g.prepara.length, icono: Symbols.checklist_sharp, color: RkColors.amarillo),
           for (final p in g.prepara)
             Container(
               constraints: const BoxConstraints(minHeight: 52),

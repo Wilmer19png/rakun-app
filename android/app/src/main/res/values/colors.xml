@@ -2,5 +2,5 @@
 <resources>
     <!-- Noche de RAKÜN: fondo de la pantalla nativa mientras arranca Flutter (antes, blanco) -->
     <color name="rakun_noche">#010221</color>
-	<color name="ic_launcher_background">#F3F0EA</color>
+	<color name="ic_launcher_background">#010221</color>
 </resources>

@@ -29,15 +29,26 @@ import '../../features/tarifario/presentation/tarifario_page.dart';
 import '../../features/planes/presentation/planes_page.dart';
 import '../../features/trabajo/presentation/trabajo_page.dart';
 import '../../features/equipo/presentation/equipo_page.dart';
+import '../../features/portal/presentation/agenda_portal_page.dart';
+import '../../features/portal/presentation/cuenta_portal_page.dart';
+import '../../features/portal/presentation/documentos_portal_page.dart';
+import '../../features/portal/presentation/grabacion_portal_page.dart';
+import '../../features/portal/presentation/inicio_portal_page.dart';
+import '../../features/portal/presentation/parrilla_portal_page.dart';
+import '../../features/portal/presentation/portal_shell.dart';
 import '../permisos/permisos.dart';
 import '../supabase/sesion.dart';
 import 'shell.dart';
 
-/// La entrada dura menos de 1,5 s (DESIGN.md §8): se queda al menos lo que tarda el ojo en abrir.
-final entradaListaProvider = FutureProvider<bool>((ref) async {
-  await Future<void>.delayed(const Duration(milliseconds: 1100));
-  return true;
-});
+/// La entrada (Wilmer, 2026-11-30: ojo con la textura de la intro web y barra de carga) avisa
+/// cuando su barra llega al 100 %; la barra solo llega ahí cuando de verdad cargó lo necesario.
+class EntradaLista extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void listo() => state = true;
+}
+
+final entradaListaProvider = NotifierProvider<EntradaLista, bool>(EntradaLista.new);
 
 /// Ruta de cada destino de la barra inferior.
 const rutaDe = <Destino, String>{
@@ -70,8 +81,10 @@ String? decidirRuta({
     return '/login';
   }
   if (!entradaLista || perfil.isLoading || perfil.hasError || perfil.value == null) return ubicacion == '/' ? null : '/';
-  if (perfil.value!.esCliente) return ubicacion == '/sin-acceso' ? null : '/sin-acceso';
-  if (_entrada.contains(ubicacion)) return '/hoy';
+  // cliente → su portal (y solo su portal); equipo → el gestor (el portal no es para el equipo)
+  final enPortal = ubicacion == '/portal' || ubicacion.startsWith('/portal/');
+  if (perfil.value!.esCliente) return enPortal ? null : '/portal';
+  if (enPortal || _entrada.contains(ubicacion)) return '/hoy';
   return null;
 }
 
@@ -92,7 +105,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final sesion = ref.read(sesionProvider);
       return decidirRuta(
         ubicacion: state.matchedLocation,
-        entradaLista: ref.read(entradaListaProvider).value ?? false,
+        entradaLista: ref.read(entradaListaProvider),
         sesion: sesion,
         haySesion: sesion.value != null,
         perfil: ref.read(perfilProvider),
@@ -119,6 +132,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/solicitudes/:id', builder: (_, s) => FichaSolicitudPage(id: s.pathParameters['id']!)),
+      // Portal del cliente (variante B aprobada el 2026-11-30)
+      GoRoute(path: '/portal/grabacion/:id', builder: (_, s) => GrabacionPortalPage(id: s.pathParameters['id']!)),
+      ShellRoute(
+        builder: (context, state, child) => PortalShell(ubicacion: state.matchedLocation, child: child),
+        routes: [
+          GoRoute(path: '/portal', pageBuilder: (_, s) => sinAnimacion(const InicioPortalPage(), s)),
+          GoRoute(path: '/portal/parrilla', pageBuilder: (_, s) => sinAnimacion(const ParrillaPortalPage(), s)),
+          GoRoute(path: '/portal/agenda', pageBuilder: (_, s) => sinAnimacion(const AgendaPortalPage(), s)),
+          GoRoute(path: '/portal/documentos', pageBuilder: (_, s) => sinAnimacion(const DocumentosPortalPage(), s)),
+          GoRoute(path: '/portal/cuenta', pageBuilder: (_, s) => sinAnimacion(const CuentaPortalPage(), s)),
+        ],
+      ),
       ShellRoute(
         builder: (context, state, child) => AppShell(ubicacion: state.matchedLocation, child: child),
         routes: [
