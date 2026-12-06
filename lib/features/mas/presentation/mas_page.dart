@@ -93,7 +93,7 @@ class MasPage extends ConsumerWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(RkSpace.g, 20, RkSpace.g, 24),
-            child: Text('RAKÜN Studio 0.5 · prueba', style: RkType.mono12.copyWith(color: c.texto3)),
+            child: Text('RAKÜN Studio 0.6', style: RkType.mono12.copyWith(color: c.texto3)),
           ),
         ]),
       ),

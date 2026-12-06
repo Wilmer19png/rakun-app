@@ -57,6 +57,14 @@ Después: Fase 7 (calidad) y Fase 8 (entrega: keystore, APK firmado, guía).
 Nota: el emulador y el servidor del prototipo se cerraron por falta de memoria (no es un fallo); no reabrir sin pedirlo.
 
 ## Estado actual · 2026-11-30 (lo más reciente primero)
+**DESCARGA DE LA APP + APK FIRMADO (2026-12-06):** Wilmer eligió: aviso discreto en pie de página + bloque en el portal
+web; archivo en Supabase Storage (bucket público `app`, SQL `rakun-web/supabase/fase21.sql`, SIN correr); APK firmado ya.
+Llave: `C:\Users\wburi\rakun-llaves\rakun-studio.jks` + key.properties (copia en android/key.properties, ignorado). Si se
+pierde, no se pueden publicar actualizaciones → Wilmer debe respaldar esa carpeta. Versión 0.6.0+6. APK universal = 65,9 MB
+(> 50 MB del plan gratis) → se publica `--split-per-abi` arm64: build/app/outputs/flutter-apk/RAKUN-Studio.apk (23 MB).
+Web: rama LOCAL `fase-21/descarga-app` (commit 00c5e10, SIN push). Enlace fijo:
+https://ajbydapzrtfagmcpglte.supabase.co/storage/v1/object/public/app/RAKUN-Studio.apk. Falta: probar el APK release en un
+teléfono, que Wilmer corra fase21.sql, suba el APK y decida publicar la rama web.
 **ARREGLOS 2026-12-06 (rama fase-7/portal, commit 763d011):** casillas en ventanitas fallaban al cerrarse
 («TextEditingController used after being disposed», p. ej. «Otra» forma de pago) → `soltarAlCerrar()` en
 lib/core/utils/soltar.dart (8 lugares); «Otra» vacía = cancelar. Recuperar contraseña: el código está bien; falla el
