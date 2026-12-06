@@ -57,6 +57,11 @@ Después: Fase 7 (calidad) y Fase 8 (entrega: keystore, APK firmado, guía).
 Nota: el emulador y el servidor del prototipo se cerraron por falta de memoria (no es un fallo); no reabrir sin pedirlo.
 
 ## Estado actual · 2026-11-30 (lo más reciente primero)
+**ARREGLOS 2026-12-06 (rama fase-7/portal, commit 763d011):** casillas en ventanitas fallaban al cerrarse
+(«TextEditingController used after being disposed», p. ej. «Otra» forma de pago) → `soltarAlCerrar()` en
+lib/core/utils/soltar.dart (8 lugares); «Otra» vacía = cancelar. Recuperar contraseña: el código está bien; falla el
+envío del correo (Supabase sin SMTP, pendiente 2); ahora el mensaje sale en español. Error al cambiar tema: NO
+reproducido en pruebas (Más, 3 temas, letra grande) → falta que Wilmer diga en qué pantalla y qué dice el error.
 **ESTILO DE BLOQUES EN EL GESTOR (2026-11-30):** Wilmer aprobó la combinación portal+gestor en Hoy y pidió llevarla a todo: RkGrupo(icono:, color:, numero:) dibuja el encabezado de bloque (lib/design_system/bloques.dart); sin ícono queda el mono de siempre (listas de opciones). Hoy con 3 contadores. Tema claro forzado UNA vez para todos (clave rk-tema-claro-2026-11-30 en apariencia.dart).
 **ÍCONO + ENTRADA (2026-11-30):** ícono = solo el ojo sobre noche (tool/icono/generar_icono_test.dart + `dart run flutter_launcher_icons`, inset 0, fondo #010221); entrada con textura de la intro web y barra de carga real (entrada_page.dart, entradaListaProvider es Notifier). Probado en emulador.
 **PORTAL MONTADO (rama fase-7/portal, versión 0.5.0+5).** Wilmer escribió «Diseño aprobado» (variante B) y pidió fondo predeterminado claro (hecho: Apariencia.claro por defecto). Cliente → `/portal` (rutas.dart decidirRuta); equipo no entra al portal. lib/features/portal/{domain,data,presentation}. Contacto = wa.me/573504461460 y rakundesigns@gmail.com (los públicos de la web). 235 pruebas OK (goldens portal-*). FALTA: probar con cuenta de cliente real y fusionar a main.
