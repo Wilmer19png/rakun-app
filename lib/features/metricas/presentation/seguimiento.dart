@@ -16,6 +16,7 @@ import '../../cotizaciones/domain/js.dart';
 import '../data/metricas_repo.dart';
 import '../domain/campanas.dart';
 import '../domain/metas.dart';
+import '../../../core/utils/soltar.dart';
 
 const _semana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
@@ -283,7 +284,7 @@ Future<void> marcarTarea(BuildContext context, WidgetRef ref, Map<String, dynami
             ],
           ),
         );
-        ctl.dispose();
+        soltarAlCerrar([ctl]);
         if (nota == null) return;
       }
       await repo.cambiarTarea(f['id'] as String, {

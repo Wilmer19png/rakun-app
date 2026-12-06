@@ -15,6 +15,7 @@ import '../../agenda/domain/agenda.dart';
 import '../data/portal_repo.dart';
 import '../domain/portal.dart';
 import 'portal_widgets.dart';
+import '../../../core/utils/soltar.dart';
 
 /// Una grabación o reunión del cliente como fila con bloque de fecha.
 class FilaEventoPortal extends ConsumerWidget {
@@ -267,8 +268,7 @@ Future<void> pedirReunion(BuildContext context, WidgetRef ref) async {
       ]);
     }),
   );
-  tema.dispose();
-  cuando.dispose();
+  soltarAlCerrar([tema, cuando]);
 }
 
 /// Botón contorneado alto con el ícono en cuadrito de color (Foto · Galería · Calendario…).

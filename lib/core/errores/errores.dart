@@ -7,6 +7,8 @@ String textoDeError(Object? error) {
   if (has(r'invalid login credentials')) return 'El correo o la contraseña no coinciden.';
   if (has(r'email not confirmed')) return 'Aún no has activado tu cuenta. Revisa el enlace que te enviamos.';
   if (has(r'rate limit|too many')) return 'Demasiados intentos. Espera unos minutos y vuelve a intentar.';
+  // Supabase sin correo propio (SMTP) no logra mandar invitaciones ni enlaces de contraseña.
+  if (has(r'error sending .*email')) return 'No se pudo enviar el correo. Avísale a RAKÜN para revisar el envío de correos.';
   if (has(r'password should be at least|weak')) return 'La contraseña es muy corta: usa al menos 8 caracteres.';
   if (has(r'same.*password|different from the old')) return 'Usa una contraseña distinta a la anterior.';
   if (has(r'failed host lookup|socketexception|network|failed to fetch|connection')) {

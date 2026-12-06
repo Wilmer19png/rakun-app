@@ -13,6 +13,7 @@ import '../../../design_system/componentes.dart';
 import '../../../design_system/tipografia.dart';
 import '../../../design_system/tokens.dart';
 import '../../seccion/presentation/seccion_pendiente_page.dart';
+import '../../../core/utils/soltar.dart';
 
 /// Más: perfil, el resto de infoSecciones según permisos, y la cuenta (apariencia, clave, salir).
 class MasPage extends ConsumerWidget {
@@ -129,7 +130,7 @@ Future<void> cambiarClaveHoja(BuildContext context, WidgetRef ref) async {
         ]);
       }),
     );
-    ctrl.dispose();
+    soltarAlCerrar([ctrl]);
 }
 
 class _Avatar extends StatelessWidget {

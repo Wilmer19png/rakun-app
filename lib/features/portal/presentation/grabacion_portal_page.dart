@@ -13,6 +13,7 @@ import '../../agenda/domain/agenda.dart';
 import '../data/portal_repo.dart';
 import '../domain/portal.dart';
 import 'portal_widgets.dart';
+import '../../../core/utils/soltar.dart';
 
 /// Ficha de una grabación para el cliente (openShoots de portal.js).
 class GrabacionPortalPage extends ConsumerStatefulWidget {
@@ -71,7 +72,7 @@ class _GrabacionPortalPageState extends ConsumerState<GrabacionPortalPage> {
         ]);
       }),
     );
-    ctrl.dispose();
+    soltarAlCerrar([ctrl]);
   }
 
   @override

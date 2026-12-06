@@ -19,6 +19,7 @@ import '../../cotizaciones/domain/comisiones.dart';
 import '../../cotizaciones/domain/js.dart';
 import '../../cotizaciones/domain/pagos.dart';
 import '../domain/dinero.dart';
+import '../../../core/utils/soltar.dart';
 
 /// Lo que se lee para el panel (las mismas consultas que moneyPanel de la web).
 class DatosDinero {
@@ -258,8 +259,7 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
       final v = n0(valor.text.replaceAll(RegExp(r'\D'), ''));
       await _guardarTarea(t['id'] as String, {'pay_amount': v == 0 ? null : limpio(v), 'pay_note': nota.text.trim().isEmpty ? null : nota.text.trim()});
     }
-    nota.dispose();
-    valor.dispose();
+    soltarAlCerrar([nota, valor]);
   }
 
   /// El pago de un mes de Redes (desde el mes 2): el pago y la comisión mensual, en un solo paso (fase20.sql).
@@ -307,7 +307,7 @@ class _DineroProyectoState extends ConsumerState<DineroProyecto> {
       pie: Builder(builder: (ctx) => FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('GUARDAR EL PAGO'))),
     );
     final v = n0(monto.text.replaceAll(RegExp(r'\D'), ''));
-    monto.dispose();
+    soltarAlCerrar([monto]);
     if (ok != true || !mounted) return;
     if (v <= 0) return setState(() => _msg = 'Escribe el monto.');
     setState(() => _msg = 'Guardando…');
