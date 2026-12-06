@@ -38,7 +38,7 @@ Es la fuente de las fases, reglas y puntos `ALTO`.
 - Hay un repo Git vacío accidental en `C:\Users\wburi\.git` (sin commits ni remoto). No tocar sin permiso de Wilmer.
 
 ## PENDIENTES (Wilmer, 2026-11-30: «déjalo en pendientes») · retomar desde aquí
-Rama de trabajo: `fase-7/portal` (subida, SIN fusionar a main). APK: build/app/outputs/flutter-apk/RAKUN-Studio-0.5-prueba.apk.
+Todo fusionado a main (2026-12-06). APK publicado: build/app/outputs/flutter-apk/RAKUN-Studio.apk (0.6, firmado).
 De Wilmer:
 1. Probar el APK 0.5 en su teléfono: ícono (ojo sobre noche), entrada con barra, tema claro, Hoy con contadores y
    secciones numeradas, Proyectos con tarjetas desplegables, y el portal con la cuenta de ejemplo → si todo bien,
@@ -57,6 +57,9 @@ Después: Fase 7 (calidad) y Fase 8 (entrega: keystore, APK firmado, guía).
 Nota: el emulador y el servidor del prototipo se cerraron por falta de memoria (no es un fallo); no reabrir sin pedirlo.
 
 ## Estado actual · 2026-11-30 (lo más reciente primero)
+**PUBLICADO 2026-12-06 (Wilmer: «fusiona ya todo»):** web main 8db2ef9 (fase 21, Netlify ya sirve el pie y el bloque del portal);
+app: fase-7/portal (incluye demo/profesor-y-portal) fusionada a main 9eb04df, 244 pruebas OK. No quedan ramas sin fusionar.
+Pendiente: que Wilmer pruebe el APK 0.6 release en su teléfono.
 **DESCARGA DE LA APP + APK FIRMADO (2026-12-06):** Wilmer eligió: aviso discreto en pie de página + bloque en el portal
 web; archivo en Supabase Storage (bucket público `app`, SQL `rakun-web/supabase/fase21.sql`, SIN correr); APK firmado ya.
 Llave: `C:\Users\wburi\rakun-llaves\rakun-studio.jks` + key.properties (copia en android/key.properties, ignorado). Si se
