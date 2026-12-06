@@ -64,7 +64,7 @@ pierde, no se pueden publicar actualizaciones → Wilmer debe respaldar esa carp
 (> 50 MB del plan gratis) → se publica `--split-per-abi` arm64: build/app/outputs/flutter-apk/RAKUN-Studio.apk (23 MB).
 Web: rama LOCAL `fase-21/descarga-app` (commit 00c5e10, SIN push). Enlace fijo:
 https://ajbydapzrtfagmcpglte.supabase.co/storage/v1/object/public/app/RAKUN-Studio.apk. Falta: probar el APK release en un
-teléfono, que Wilmer corra fase21.sql, suba el APK y decida publicar la rama web.
+teléfono y que Wilmer decida publicar la rama web. 2026-12-06: bucket creado y APK SUBIDO (enlace responde 200, 24.234.964 bytes = mismo archivo).
 **ARREGLOS 2026-12-06 (rama fase-7/portal, commit 763d011):** casillas en ventanitas fallaban al cerrarse
 («TextEditingController used after being disposed», p. ej. «Otra» forma de pago) → `soltarAlCerrar()` en
 lib/core/utils/soltar.dart (8 lugares); «Otra» vacía = cancelar. Recuperar contraseña: el código está bien; falla el
