@@ -15,7 +15,8 @@ RAKÜN Studio es la versión para celular del **gestor interno** de la página w
 solicitudes, clientes, proyectos, parrillas, grabaciones, reuniones, documentos, cotizaciones y pagos,
 equipo y métricas. Cada persona ve solo lo que sus permisos le dejan ver.
 
-Más adelante, esta misma app tendrá también el **portal de clientes**. Por ahora es solo para el equipo.
+La misma app tiene también el **portal de clientes**: si entra una cuenta de cliente, va a su portal
+(Inicio, Parrilla, Agenda, Documentos y Cuenta) y no puede abrir el gestor.
 
 ## 2. Cómo se relaciona con la página web
 
@@ -105,7 +106,8 @@ rakun-app/
 │   ├── app.dart      tema (oscuro/claro), idioma español y navegación
 │   ├── core/         config, conexión y sesión, permisos (copia de perms.js), errores en español, navegación
 │   ├── design_system/ colores, letras, tema Material, componentes, el ojo (puerto de eye.js)
-│   └── features/     una carpeta por sección (entrada, hoy, más, galería…; en la Fase 6, el resto)
+│   └── features/     una carpeta por sección (hoy, solicitudes, clientes, proyectos, agenda, portal…),
+│                     cada una con data/ (consultas a Supabase), domain/ (modelos y reglas) y presentation/ (pantallas)
 ├── assets/           fuentes (Knuckle Down, Jost, JetBrains Mono + licencias) e isotipo/onda
 ├── android/          proyecto Android (nombre "RAKÜN Studio", id com.rakundesigns.app)
 ├── test/             pruebas: permisos con paridad contra la web, rutas y capturas visuales
@@ -132,7 +134,38 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 
 ## 7. Generar el APK e instalarlo
 
-*Se completará en la Fase 6 (APK de prueba) y la Fase 8 (versión firmada).*
+**Versión actual:** `0.6.0+6` (en `pubspec.yaml`). Nombre visible **RAKÜN Studio**, id `com.rakundesigns.app`,
+ícono = el ojo de RAKÜN sobre fondo noche (`assets/icono/`, se regenera con `dart run flutter_launcher_icons`).
+
+**Firma.** El APK de release se firma con la llave del estudio. La llave y sus contraseñas **no están en Git**:
+- `android/key.properties` (ignorado) apunta a un archivo `.jks` guardado fuera del repositorio.
+- Formato de `key.properties`: `storeFile=…`, `storePassword=…`, `keyAlias=…`, `keyPassword=…`.
+- Sin `key.properties` (otro computador), Gradle firma con la llave de depuración para poder probar; ese APK
+  **no** sirve para actualizar la app instalada.
+- Si la llave se pierde, no se pueden publicar actualizaciones: guardar una copia de respaldo fuera del equipo.
+
+**Compilar** (release, un APK por arquitectura; el universal pesa ~66 MB):
+
+```powershell
+flutter build apk --release --split-per-abi --dart-define-from-file=env.json
+copy build\app\outputs\flutter-apk\app-arm64-v8a-release.apk build\app\outputs\flutter-apk\RAKUN-Studio.apk
+```
+
+**Comprobar la firma** (Android SDK build-tools; necesita `JAVA_HOME`):
+
+```powershell
+apksigner verify --print-certs build\app\outputs\flutter-apk\RAKUN-Studio.apk
+# Debe decir: Verifies · Signer #1 certificate DN: CN=RAKUN Visual Design, O=RAKUN Visual Design, L=Pereira, C=CO
+```
+
+**Instalar:**
+- En el celular: descargar desde
+  https://ajbydapzrtfagmcpglte.supabase.co/storage/v1/object/public/app/RAKUN-Studio.apk
+  (también desde el pie de la página web), abrirlo y permitir "Instalar apps de origen desconocido".
+- Por cable: `adb install -r build\app\outputs\flutter-apk\RAKUN-Studio.apk`.
+- El APK `arm64` sirve en casi todos los Android actuales; para el emulador x86_64 usar `app-x86_64-release.apk`.
+
+La etiqueta de Git `v0.6.0` marca el commit con el que se compiló el APK entregado.
 
 ## 8. Solución de problemas
 
@@ -144,7 +177,7 @@ La llave `service_role`/secreta **nunca** va en la app: si alguien la pone, la a
 | El prototipo muestra errores al abrir `design/index.html` con doble clic | Chrome bloquea los scripts de una página abierta como archivo (`file://`) | Abrirlo con `design/ABRIR-PROTOTIPO.cmd` (servidor local en http://localhost:5173) |
 | La primera compilación de la app instaló **CMake 3.22.1** sola | Uno de los paquetes lo necesita; Gradle lo descarga | Nada que hacer: tarda ~3 min la primera vez, luego ~20 s |
 | El isotipo salía **negro** en la app | El SVG oficial pone los colores en `<style>` y `flutter_svg` no lo aplica | Copia para la app con los colores en cada forma: `node tool/svg_sin_estilos.mjs entrada.svg assets/brand/rakun-isotipo.svg` |
-| Blanco con logo de Flutter al abrir | Pantalla nativa de la plantilla | Fondo noche en `android/app/src/main/res` (el ícono propio llega en la Fase 8) |
+| Blanco con logo de Flutter al abrir | Pantalla nativa de la plantilla | Fondo noche en `android/app/src/main/res` e ícono propio con `flutter_launcher_icons` |
 | `adb shell screencap -p /sdcard/c.png` falla en Git Bash | Git Bash convierte `/sdcard/...` en una ruta de Windows | Anteponer `MSYS_NO_PATHCONV=1` o usar PowerShell |
 | Las capturas automáticas (golden) cambiaban en cada corrida | El ojo mira al azar | Se toman con "reducir movimiento" activado: el ojo queda quieto |
 | La captura de pantalla del emulador salía dañada | En PowerShell, `adb exec-out screencap -p > archivo.png` altera los bytes | `adb shell screencap -p /sdcard/c.png` y luego `adb pull /sdcard/c.png` |
